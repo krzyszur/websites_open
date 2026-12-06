@@ -1,6 +1,6 @@
 # Stek z polędwicy wołowej / Beef tenderloin steak
 
-**PL** – Jednostronicowy przepis (PL + EN): przygotowanie, smażenie, dokończenie w piekarniku 180°C, tabela temperatur wg stopnia wysmażenia (z wyborem stopnia), odpoczynek (5–10 min, w piekarniku ok. 50–60°C) oraz warianty (reverse sear, polędwica wieprzowa). Jeden plik HTML, działa offline, bez bibliotek i bez śledzenia.
+**PL** – Jednostronicowy przepis (PL + EN): plan w skrócie, przygotowanie, smażenie, dokończenie w piekarniku 180°C z czasami wg stopnia wysmażenia, tabela temperatur, odpoczynek krok po kroku, trzy ilustracje SVG (przekroje, położenie sondy, odpoczynek na kratce), odpoczynek (5–10 min, w piekarniku ok. 50–60°C) oraz warianty (reverse sear, polędwica wieprzowa). Jeden plik HTML, działa offline, bez bibliotek i bez śledzenia.
 
 **EN** – A single-page recipe (PL + EN): prep, searing, finishing in a 180°C oven, a doneness temperature table (with a doneness picker), resting (5–10 min, in an oven at about 50–60°C) and variations (reverse sear, pork tenderloin). One HTML file, works offline, no libraries, no tracking.
 

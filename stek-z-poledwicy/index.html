@@ -43,7 +43,38 @@ li{margin:4px 0}
   </div>
 </header>
 
+<style>
+.tl{list-style:none;margin:8px 0 0;padding:0 0 0 18px;border-left:3px solid var(--acc2)}
+.tl li{position:relative;margin:0 0 14px;padding-left:10px}
+.tl li::before{content:"";position:absolute;left:-26px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--acc);border:3px solid var(--card)}
+.tl b{display:block;font-size:17px}
+figure{margin:14px 0 4px;text-align:center}
+figure svg{width:100%;max-width:360px;height:auto}
+figcaption{color:var(--mut);font-size:13px;margin-top:2px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink);font-size:12px}
+svg .mut{fill:var(--mut)}
+.xs circle.hl{stroke:var(--acc);stroke-width:3}
+.xs text.hl{font-weight:700;fill:var(--acc)}
+.t3{min-width:150px}
+</style>
 <main>
+
+<section id="plan">
+  <h2 lang="pl">Plan w skrócie</h2>
+  <h2 lang="en">At a glance</h2>
+  <ol class="tl" lang="pl">
+    <li><b>30–45 min</b>mięso w temperaturze pokojowej, osuszone</li>
+    <li><b>2–3 min z każdej strony</b>smażenie na mocno rozgrzanej patelni, na końcu ok. 1 min polewania masłem</li>
+    <li><b>ok. 4–16 min w 180°C</b>piekarnik, zależnie od stopnia wysmażenia (tabela niżej); decyduje sonda</li>
+    <li><b>5–10 min</b>odpoczynek na kratce, luźno przykryty folią</li>
+  </ol>
+  <ol class="tl" lang="en">
+    <li><b>30–45 min</b>meat at room temperature, patted dry</li>
+    <li><b>2–3 min per side</b>sear on a very hot pan, then about 1 min of butter basting</li>
+    <li><b>about 4–16 min at 180°C</b>oven, depending on doneness (table below); the probe decides</li>
+    <li><b>5–10 min</b>rest on a rack, loosely tented with foil</li>
+  </ol>
+</section>
 
 <section id="prep">
   <h2 lang="pl">1. Przygotowanie</h2>
@@ -102,6 +133,8 @@ th{color:var(--mut);font-weight:600;font-size:13px}
   <h2 lang="en">3. Finishing in the oven</h2>
   <p lang="pl">Przy grubym steku przełóż patelnię lub stek na kratce do piekarnika nagrzanego do <b>180°C</b>. Najlepiej mierzyć temperaturę wewnątrz termometrem sondą. Wybierz stopień wysmażenia:</p>
   <p lang="en">For a thick steak, move the pan or the steak on a rack into an oven preheated to <b>180°C (355°F)</b>. Measure the inside temperature with a probe thermometer. Choose a doneness:</p>
+  <p class="note" lang="pl">Czasy dotyczą steka 4–5 cm, obsmażonego po 2–3 minuty z każdej strony i włożonego do piekarnika od razu. Są orientacyjne: grubość, temperatura startowa mięsa i piekarnik robią różnicę, więc sprawdzaj sondą już po ok. 4 minutach. Stek cieńszy niż ok. 3 cm zwykle w ogóle nie potrzebuje piekarnika.</p>
+  <p class="note" lang="en">Times are for a 4–5 cm steak seared 2–3 minutes per side and moved to the oven straight away. They are approximate: thickness, starting temperature and your oven all matter, so check with the probe from about 4 minutes. A steak thinner than about 3 cm usually does not need the oven at all.</p>
 
   <div class="pick" role="group" aria-label="Doneness">
     <button type="button" data-d="0" aria-pressed="false">Rare</button>
@@ -111,49 +144,106 @@ th{color:var(--mut);font-weight:600;font-size:13px}
   </div>
 
   <div class="panel" data-p="0">
-    <div class="big"><div><b>46–48°C</b><span lang="pl">wyjmij z piekarnika</span><span lang="en">take out of the oven</span></div><div><b>≈ 50–52°C</b><span lang="pl">po odpoczynku</span><span lang="en">after resting</span></div></div>
+    <div class="big"><div><b>46–48°C</b><span lang="pl">wyjmij z piekarnika</span><span lang="en">take out of the oven</span></div><div><b>≈ 50–52°C</b><span lang="pl">po odpoczynku</span><span lang="en">after resting</span></div><div class="t3"><b>4–5 min</b><span lang="pl">w piekarniku 180°C</span><span lang="en">in the 180°C oven</span></div></div>
     <span lang="pl">Czerwony, chłodniejszy środek, bardzo miękki.</span><span lang="en">Red, cooler centre, very soft.</span>
   </div>
   <div class="panel on" data-p="1">
-    <div class="big"><div><b>50–52°C</b><span lang="pl">wyjmij z piekarnika</span><span lang="en">take out of the oven</span></div><div><b>≈ 54–56°C</b><span lang="pl">po odpoczynku</span><span lang="en">after resting</span></div></div>
+    <div class="big"><div><b>50–52°C</b><span lang="pl">wyjmij z piekarnika</span><span lang="en">take out of the oven</span></div><div><b>≈ 54–56°C</b><span lang="pl">po odpoczynku</span><span lang="en">after resting</span></div><div class="t3"><b>6–8 min</b><span lang="pl">w piekarniku 180°C</span><span lang="en">in the 180°C oven</span></div></div>
     <span lang="pl">Ciepły, czerwony środek, soczysty. Klasyczny wybór dla polędwicy.</span><span lang="en">Warm red centre, juicy. The classic choice for tenderloin.</span>
   </div>
   <div class="panel" data-p="2">
-    <div class="big"><div><b>55–57°C</b><span lang="pl">wyjmij z piekarnika</span><span lang="en">take out of the oven</span></div><div><b>≈ 58–60°C</b><span lang="pl">po odpoczynku</span><span lang="en">after resting</span></div></div>
+    <div class="big"><div><b>55–57°C</b><span lang="pl">wyjmij z piekarnika</span><span lang="en">take out of the oven</span></div><div><b>≈ 58–60°C</b><span lang="pl">po odpoczynku</span><span lang="en">after resting</span></div><div class="t3"><b>9–11 min</b><span lang="pl">w piekarniku 180°C</span><span lang="en">in the 180°C oven</span></div></div>
     <span lang="pl">Różowy środek, jędrniejszy.</span><span lang="en">Pink centre, firmer.</span>
   </div>
   <div class="panel" data-p="3">
-    <div class="big"><div><b>62°C</b><span lang="pl">wyjmij z piekarnika</span><span lang="en">take out of the oven</span></div><div><b>≈ 65°C</b><span lang="pl">po odpoczynku</span><span lang="en">after resting</span></div></div>
+    <div class="big"><div><b>62°C</b><span lang="pl">wyjmij z piekarnika</span><span lang="en">take out of the oven</span></div><div><b>≈ 65°C</b><span lang="pl">po odpoczynku</span><span lang="en">after resting</span></div><div class="t3"><b>13–16 min</b><span lang="pl">w piekarniku 180°C</span><span lang="en">in the 180°C oven</span></div></div>
     <span lang="pl">Szary środek, najsuchszy. Polędwica jest chuda, więc łatwo ją wysuszyć.</span><span lang="en">Grey centre, driest. Tenderloin is lean, so it dries out easily.</span>
   </div>
 
   <table>
-    <thead><tr><th lang="pl">Stopień</th><th lang="en">Doneness</th><th lang="pl">Wyjmij przy</th><th lang="en">Take out at</th><th lang="pl">Po odpoczynku</th><th lang="en">After resting</th></tr></thead>
+    <thead><tr><th lang="pl">Stopień</th><th lang="en">Doneness</th><th lang="pl">Wyjmij przy</th><th lang="en">Take out at</th><th lang="pl">Po odpoczynku</th><th lang="en">After resting</th><th lang="pl">Czas w 180°C</th><th lang="en">Time at 180°C</th></tr></thead>
     <tbody>
-      <tr><td>Rare</td><td>46–48°C</td><td>≈ 50–52°C</td></tr>
-      <tr><td>Medium rare</td><td>50–52°C</td><td>≈ 54–56°C</td></tr>
-      <tr><td>Medium</td><td>55–57°C</td><td>≈ 58–60°C</td></tr>
-      <tr><td>Well done</td><td>62°C</td><td>≈ 65°C</td></tr>
+      <tr><td>Rare</td><td>46–48°C</td><td>≈ 50–52°C</td><td>4–5 min</td></tr>
+      <tr><td>Medium rare</td><td>50–52°C</td><td>≈ 54–56°C</td><td>6–8 min</td></tr>
+      <tr><td>Medium</td><td>55–57°C</td><td>≈ 58–60°C</td><td>9–11 min</td></tr>
+      <tr><td>Well done</td><td>62°C</td><td>≈ 65°C</td><td>13–16 min</td></tr>
     </tbody>
   </table>
   <p class="note" lang="pl">Stek dogrzewa się jeszcze o 3–5°C po wyjęciu, więc wyjmuj go trochę wcześniej.</p>
   <p class="note" lang="en">The steak keeps rising by 3–5°C after it comes out, so take it out a little early.</p>
+
+  <figure class="xs">
+    <svg id="xs" viewBox="0 0 340 118" role="img" aria-label="Cross-sections of a steak by doneness"></svg>
+    <figcaption lang="pl">Przekroje steka wg stopnia wysmażenia (ilustracja poglądowa).</figcaption>
+    <figcaption lang="en">Steak cross-sections by doneness (schematic illustration).</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 320 150" role="img" aria-label="Probe thermometer in the centre of the steak">
+      <rect x="60" y="45" width="190" height="62" rx="26" fill="#5b3523"/>
+      <rect x="66" y="51" width="178" height="50" rx="22" fill="#a97a5e"/>
+      <rect x="74" y="57" width="162" height="38" rx="18" fill="#e49a92"/>
+      <line x1="285" y1="76" x2="150" y2="76" stroke="#8a929b" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="150" cy="76" r="4" fill="#d83a2f"/>
+      <rect x="282" y="66" width="30" height="20" rx="6" fill="#4a5560"/>
+      <line x1="38" y1="45" x2="38" y2="107" stroke="var(--mut)" stroke-width="1.5"/>
+      <line x1="33" y1="45" x2="43" y2="45" stroke="var(--mut)" stroke-width="1.5"/>
+      <line x1="33" y1="107" x2="43" y2="107" stroke="var(--mut)" stroke-width="1.5"/>
+      <text x="22" y="80" text-anchor="middle" transform="rotate(-90 22 80)" class="mut">4–5 cm</text>
+      <text lang="pl" x="150" y="28" text-anchor="middle">końcówka sondy w samym środku</text>
+      <text lang="en" x="150" y="28" text-anchor="middle">probe tip right in the centre</text>
+      <line x1="150" y1="33" x2="150" y2="68" stroke="var(--mut)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <text lang="pl" x="160" y="132" text-anchor="middle" class="mut">wbij od boku, w najgrubszą część, nie dotykaj patelni</text>
+      <text lang="en" x="160" y="132" text-anchor="middle" class="mut">insert from the side into the thickest part, avoid the pan</text>
+    </svg>
+    <figcaption lang="pl">Gdzie mierzyć temperaturę.</figcaption>
+    <figcaption lang="en">Where to measure the temperature.</figcaption>
+  </figure>
 </section>
 
 <section id="rest">
   <h2 lang="pl">4. Odpoczynek</h2>
   <h2 lang="en">4. Resting</h2>
-  <p lang="pl">Po smażeniu stek powinien odpocząć <b>5–10 minut</b>, żeby soki się rozeszły i nie wypłynęły po przekrojeniu. Dwie opcje:</p>
-  <p lang="en">After cooking, let the steak rest for <b>5–10 minutes</b> so the juices redistribute and do not run out when you cut. Two options:</p>
-  <ul lang="pl">
-    <li>Na kratce lub desce, luźno przykryty folią. To najprostsze rozwiązanie.</li>
-    <li>W piekarniku o temperaturze <b>ok. 50–60°C</b> (najniższe ustawienie albo wyłączony, ale jeszcze ciepły). To tylko utrzymuje ciepło i już nie gotuje mięsa.</li>
-  </ul>
-  <ul lang="en">
-    <li>On a rack or board, loosely covered with foil. The simplest option.</li>
-    <li>In an oven at <b>about 50–60°C (120–140°F)</b> (lowest setting, or switched off but still warm). This only keeps the steak warm and no longer cooks it.</li>
-  </ul>
-  <p class="note" lang="pl">Nie zostawiaj steku w piekarniku o temperaturze 180°C, bo się przesuszy.</p>
+  <p lang="pl">Przez 5–10 minut po wyjęciu soki rozchodzą się w mięsie, więc po przekrojeniu nie wypływają na deskę. Dłuższy czas (8–10 minut) wybieraj dla steka 4–5 cm.</p>
+  <p lang="en">For 5–10 minutes after cooking the juices redistribute through the meat, so they do not run out onto the board when you cut. Go for the longer end (8–10 minutes) with a 4–5 cm steak.</p>
+
+  <figure>
+    <svg viewBox="0 36 320 136" role="img" aria-label="Steak resting on a wire rack under loose foil">
+      <rect x="40" y="140" width="240" height="14" rx="4" fill="#b08968"/>
+      <line x1="62" y1="124" x2="258" y2="124" stroke="#8a929b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="72" y1="124" x2="72" y2="140" stroke="#8a929b" stroke-width="3"/>
+      <line x1="130" y1="124" x2="130" y2="140" stroke="#8a929b" stroke-width="3"/>
+      <line x1="190" y1="124" x2="190" y2="140" stroke="#8a929b" stroke-width="3"/>
+      <line x1="248" y1="124" x2="248" y2="140" stroke="#8a929b" stroke-width="3"/>
+      <rect x="116" y="96" width="88" height="26" rx="13" fill="#5b3523"/>
+      <rect x="121" y="101" width="78" height="16" rx="8" fill="#e49a92"/>
+      <path d="M84 122 Q160 24 236 122" fill="rgba(170,178,186,.28)" stroke="#aab0b7" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M96 90 q4 -9 0 -18 M160 52 q4 -9 0 -18" stroke="var(--mut)" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".0"/>
+      <text lang="pl" x="160" y="58" text-anchor="middle">folia luźno, nie zaciskaj</text>
+      <text lang="en" x="160" y="58" text-anchor="middle">foil loose, do not seal</text>
+      <text lang="pl" x="160" y="168" text-anchor="middle" class="mut">kratka nad deską lub blachą</text>
+      <text lang="en" x="160" y="168" text-anchor="middle" class="mut">rack over a board or tray</text>
+      <text x="262" y="100" class="mut" text-anchor="middle">5–10 min</text>
+    </svg>
+    <figcaption lang="pl">Stek odpoczywa na kratce, pod luźnym „namiotem” z folii.</figcaption>
+    <figcaption lang="en">The steak rests on a rack under a loose foil tent.</figcaption>
+  </figure>
+
+  <ol class="steps" lang="pl">
+    <li>Od razu przełóż stek z patelni lub blachy na kratkę nad deską albo talerzem. W gorącej żeliwnej patelni dalej by się smażył.</li>
+    <li>Przykryj go folią luźno, jak namiotem, z przerwami po bokach. Szczelna folia zaparza skorupkę.</li>
+    <li>Odczekaj 5–10 minut. Nie nakłuwaj i nie dociskaj mięsa. Wewnątrz temperatura jeszcze wzrośnie o 3–5°C.</li>
+    <li>Alternatywa: ustaw piekarnik na <b>ok. 50–60°C</b> (najniższe ustawienie albo wyłączony, ale jeszcze ciepły), włóż kratkę ze stekiem i odczekaj tyle samo. To tylko utrzymuje ciepło i już nie gotuje.</li>
+    <li>Na koniec polej stek sosem z patelni, dopraw pieprzem i pokrój w poprzek włókien.</li>
+  </ol>
+  <ol class="steps" lang="en">
+    <li>Move the steak straight from the pan or tray onto a rack over a board or plate. In a hot cast-iron pan it would keep cooking.</li>
+    <li>Cover it loosely with foil, like a tent, leaving gaps at the sides. Sealed foil steams the crust.</li>
+    <li>Wait 5–10 minutes. Do not poke or press the meat. The inside will still rise by 3–5°C.</li>
+    <li>Alternative: set the oven to <b>about 50–60°C (120–140°F)</b> (lowest setting, or switched off but still warm), put in the rack with the steak and wait the same time. It only keeps the steak warm and no longer cooks it.</li>
+    <li>Finally spoon over the pan juices, add pepper and slice across the grain.</li>
+  </ol>
+  <p class="note" lang="pl">Nie zostawiaj steka w piekarniku o temperaturze 180°C, bo się przesuszy.</p>
   <p class="note" lang="en">Do not leave the steak in a 180°C oven, it will dry out.</p>
 </section>
 
@@ -181,12 +271,28 @@ th{color:var(--mut);font-weight:600;font-size:13px}
   var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
   setLang(saved || ((navigator.language || 'pl').slice(0, 2) === 'pl' ? 'pl' : 'en'));
 
+  var L=[[['#5b3523',40],['#a97a5e',37],['#df8f86',34],['#c13c37',24]],
+         [['#5b3523',40],['#a97a5e',37],['#e49a92',31],['#c9443f',17]],
+         [['#5b3523',40],['#a97a5e',36],['#e8aaa2',28],['#d9776f',10]],
+         [['#5b3523',40],['#9a8576',36],['#b9aca1',32]]];
+  var names=['Rare','Medium rare','Medium','Well done'], xs=document.getElementById('xs'), NS='http://www.w3.org/2000/svg';
+  function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  L.forEach(function(layers,i){
+    var cx=44+i*84, g=mk('g',{'data-i':i});
+    layers.forEach(function(l){g.appendChild(mk('circle',{cx:cx,cy:48,r:l[1],fill:l[0]}));});
+    g.appendChild(mk('circle',{cx:cx,cy:48,r:40,fill:'none','data-r':1}));
+    var t=mk('text',{x:cx,y:108,'text-anchor':'middle'}); t.textContent=names[i];
+    g.appendChild(t); xs.appendChild(g);
+  });
+  function hl(d){xs.querySelectorAll('g').forEach(function(g){var on=g.getAttribute('data-i')===String(d);
+    g.querySelector('circle[data-r]').classList.toggle('hl',on); g.querySelector('text').classList.toggle('hl',on);});}
+  hl(1);
   var btns = document.querySelectorAll('.pick button'), panels = document.querySelectorAll('.panel');
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
       var d = b.getAttribute('data-d');
       btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      panels.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-p') === d); });
+      panels.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-p') === d); }); hl(d);
     });
   });
 })();
