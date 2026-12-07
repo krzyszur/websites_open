@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obrazy nad pianinem</title>
+<meta name="claude:search" content="Interaktywny planer zawieszania obrazów na ścianie nad pianinem, oparty na skanie 3D ściany. Przeciąga się oprawione obrazy w skali 1:1 w centymetrach, wyrównuje je, wybiera układy i odczytuje, gdzie wbić gwoździe. Widok ściany z frontu jako wyprostowane zdjęcie, rzut ze skanu lub schemat, z panelem wymiarów obok. Inaczej: planer galerii, gallery wall planner, kalkulator wieszania ramek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: spokojny, rzemieślniczy, jak rysunek montażowy stolarza
+   IDEA: arkusz elewacji ściany z wymiarami i znacznikami gwoździ
+   PICTURE: ściana w skali 1:1 cm (skan 3D lub schemat), obrazy do przeciągania
+   COLOUR and TYPE: ciepła biel ściany, grafit pianina, czerwień gwoździ jako akcent; Manrope
+   LAYOUT: ściana jako główna płaszczyzna, panel narzędzi z prawej, pod spodem na telefonie */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#16181a);--panel:light-dark(#fff,#202326);--ink:light-dark(#1d1f21,#ecebe7);--mut:light-dark(#6b6e72,#9a9ea3);--line:light-dark(#dedad3,#33373b);--acc:#d23a2a;--sel:#2d6fd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{padding:18px max(3vw,16px) 6px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+header p{margin:0;color:var(--mut);font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:10px max(3vw,16px) 30px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#3a3c3e;border-radius:10px;overflow:hidden;position:relative;touch-action:none}
+.stage svg{display:block;width:100%;height:auto;max-height:82vh;user-select:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+button,select,input{font:inherit;font-size:15px;color:var(--ink)}
+button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--mut)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:800}
+.fr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:8px;border-radius:8px;border:1px solid transparent;cursor:pointer}
+.fr.sel{border-color:var(--sel);background:light-dark(#eef3fc,#1d2a3d)}
+.fr img{width:54px;height:66px;object-fit:contain;background:#0001}
+.fr b{display:block;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.row label{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:4px}
+input[type=number]{width:64px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:transparent;font-size:15px}
+select{padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{color:var(--mut);font-weight:600}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.nail{color:var(--acc);font-weight:800}
+.grid2{display:flex;flex-wrap:wrap;gap:6px}
+@media(prefers-reduced-motion:no-preference){.fg{transition:filter .15s}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Obrazy nad pianinem</h1>
+  <p>Ściana w skali 1:1 ze skanu 3D. Przeciągnij obraz; strzałki przesuwają o 1 cm (Shift: 5 cm), Alt wyłącza przyciąganie.</p>
+</header>
+<main>
+  <section>
+    <div class="stage" id="stage"><svg id="svg" viewBox="-16 0 285 301" aria-label="Elewacja ściany z obrazami"></svg></div>
+    <div class="bar">
+      <button id="bgPhoto" class="on">Tło: zdjęcie</button><button id="bgScan">Tło: skan</button><button id="bgPlan">Tło: schemat</button>
+      <button id="tGuides" class="on">Linie pomocnicze</button><button id="tNails" class="on">Gwoździe</button>
+      <button id="undo">Cofnij</button>
+    </div>
+    <p class="note">Wymiary ściany, pianina, kinkietu i gniazdek ze skanu LiDAR (±2 cm); tło „zdjęcie” to frontalna fotografia wyprostowana do tej samej skali (zgodność ze skanem ±2 cm, górna część ściany dopełniona). Wymiary ram zmierzone: duży 52×72 cm, małe 31,4×41,4 cm (można zmienić w panelu obok).</p>
+  </section>
+  <aside>
+    <div class="card"><h2>Gotowe układy</h2><div class="grid2" id="presets"></div>
+      <div class="row" style="margin-top:10px"><label>Odstęp między ramami <input type="number" id="gap" value="8" min="0" max="40"> cm</label><label>Nad pianinem <input type="number" id="lift" value="22" min="0" max="120"> cm</label></div>
+    </div>
+    <div class="card"><h2>Ramy</h2><div id="frames"></div></div>
+    <div class="card"><h2>Wyrównaj</h2><div class="grid2">
+      <button data-al="top">Góry</button><button data-al="mid">Środki</button><button data-al="bot">Doły</button>
+      <button data-al="dist">Rozstaw równo</button><button data-al="center">Wyśrodkuj nad pianinem</button></div></div>
+    <div class="card"><h2>Gdzie wbić gwoździe</h2><div id="out"></div>
+      <p class="note">X — od lewej krawędzi ściany (narożnik przy framudze), Y — od podłogi. Gwóźdź = górna krawędź ramy minus „spadek” zawieszki.</p>
+      <div class="row"><button id="copy">Kopiuj wymiary</button><span id="copied" class="note"></span></div></div>
+  </aside>
+</main>
+<script>
+{
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('svg');
+const H=295.5; const Y=y=>H-y; // wall cm (y up from floor) -> svg
+const WALL={w:242,h:284}, PIANO={x:24,w:131,h:83}, LAMP={x:107,w:66,y:210,h:6}, SWITCH={x:5,y:123,w:9,h:16};
+const SOCKETS=[{x:12,y:27},{x:226,y:25}];
+const PC=PIANO.x+PIANO.w/2;
+const DEF=[
+ {id:'big',name:'Duży — postać na krześle',img:'img/big.jpg',w:52,h:72,frame:'#b9bcbf',drop:2,hooks:1,spread:30},
+ {id:'sl',name:'Mały lewy — portret',img:'img/small_left.jpg',w:31.4,h:41.4,frame:'#d9dbdc',drop:2,hooks:1,spread:20},
+ {id:'sr',name:'Mały prawy — portret',img:'img/small_right.jpg',w:31.4,h:41.4,frame:'#d9dbdc',drop:2,hooks:1,spread:20}];
+let st, hist=[], sel='big', opt={bg:'photo',guides:true,nails:true};
+const save=()=>{try{localStorage.setItem('obrazy-v2',JSON.stringify(st))}catch(e){}};
+const push=()=>{hist.push(JSON.stringify(st));if(hist.length>80)hist.shift()};
+const r1=v=>Math.round(v*10)/10;
+function load(){try{const s=JSON.parse(localStorage.getItem('obrazy-v2'));if(s&&s.frames&&s.frames.length===3)return s}catch(e){}return null}
+const F=id=>st.frames.find(f=>f.id===id);
+const gap=()=>+document.getElementById('gap').value||0, lift=()=>+document.getElementById('lift').value||0;
+
+// ---------- presets ----------
+const PRE={
+ 'Rząd, środki w linii':()=>row(['big','sl','sr'],'mid'),
+ 'Rząd, doły w linii':()=>row(['big','sl','sr'],'bot'),
+ 'Duży w środku':()=>row(['sl','big','sr'],'mid'),
+ 'Duży + kolumna':()=>{const b=F('big'),a=F('sl'),c=F('sr'),g=gap();const colW=Math.max(a.w,c.w),colH=a.h+g+c.h;
+   const tw=b.w+g+colW,x0=PC-tw/2,midY=PIANO.h+lift()+Math.max(b.h,colH)/2;
+   b.x=x0;b.y=midY-b.h/2;a.x=x0+b.w+g+(colW-a.w)/2;a.y=midY-colH/2+c.h+g;c.x=x0+b.w+g+(colW-c.w)/2;c.y=midY-colH/2},
+ 'Kolumna + duży':()=>{PRE['Duży + kolumna']();const b=F('big'),a=F('sl'),c=F('sr'),g=gap(),colW=Math.max(a.w,c.w);const x0=b.x;
+   a.x=x0+(colW-a.w)/2;c.x=x0+(colW-c.w)/2;b.x=x0+colW+g}
+};
+function row(ids,mode){const fs=ids.map(F),g=gap(),tw=fs.reduce((s,f)=>s+f.w,0)+g*(fs.length-1);let x=PC-tw/2;
+ const mh=Math.max(...fs.map(f=>f.h)),base=PIANO.h+lift();
+ for(const f of fs){f.x=x;x+=f.w+g;f.y=mode==='bot'?base:base+(mh-f.h)/2}}
+const pre=document.getElementById('presets');
+pre.innerHTML=Object.keys(PRE).map(k=>`<button data-p="${k}">${k}</button>`).join('');
+pre.onclick=e=>{const k=e.target.dataset.p;if(!k)return;push();PRE[k]();round();render()};
+function round(){for(const f of st.frames){f.x=r1(f.x);f.y=r1(f.y)}}
+
+// ---------- drawing ----------
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+let gWall,gGuide,gFrames,gSnap,gDim;
+function base(){svg.innerHTML='';
+ el('defs',{}).innerHTML=`<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx=".6" dy="1.2" stdDeviation="1.1" flood-opacity=".35"/></filter>
+ <pattern id="hat" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#0002" stroke-width="1"/></pattern>`;
+ gWall=el('g',{});gGuide=el('g',{});gFrames=el('g',{});gDim=el('g',{});gSnap=el('g',{})}
+function wall(){gWall.innerHTML='';
+ if(opt.bg!=='plan'){el('image',{href:opt.bg==='photo'?'img/wall_photo.jpg':'img/wall_scan.jpg',x:-16,y:0,width:285,height:301,preserveAspectRatio:'none'},gWall);return}
+ el('rect',{x:-16,y:0,width:285,height:301,fill:'#2f3133'},gWall);
+ el('rect',{x:0,y:Y(WALL.h),width:WALL.w,height:WALL.h,fill:'#ece9e3'},gWall);
+ el('ellipse',{cx:LAMP.x+LAMP.w/2,cy:Y(LAMP.y),rx:55,ry:32,fill:'url(#glow)'},gWall);
+ el('rect',{x:LAMP.x,y:Y(LAMP.y+LAMP.h),width:LAMP.w,height:LAMP.h,fill:'#f7f7f5',stroke:'#aaa',"stroke-width":.3},gWall);
+ el('rect',{x:-16,y:Y(WALL.h),width:16,height:WALL.h,fill:'#7a5a3c'},gWall);
+ el('rect',{x:WALL.w,y:Y(245),width:27,height:245,fill:'#c9a77a'},gWall);
+ el('rect',{x:WALL.w,y:Y(245),width:3,height:245,fill:'#f3f1ec'},gWall);
+ el('rect',{x:0,y:Y(8),width:WALL.w,height:8,fill:'#f6f5f2',stroke:'#ccc',"stroke-width":.2},gWall);
+ el('rect',{x:SWITCH.x,y:Y(SWITCH.y+SWITCH.h),width:SWITCH.w,height:SWITCH.h,rx:1,fill:'#f4f1ea',stroke:'#bbb',"stroke-width":.3},gWall);
+ for(const s of SOCKETS)el('rect',{x:s.x-4,y:Y(s.y+4),width:8,height:8,rx:1,fill:'#f4f1ea',stroke:'#bbb',"stroke-width":.3},gWall);
+ el('rect',{x:PIANO.x,y:Y(PIANO.h),width:PIANO.w,height:PIANO.h-6,fill:'#241a17'},gWall);
+ el('rect',{x:PIANO.x-1,y:Y(PIANO.h),width:PIANO.w+2,height:3,fill:'#33261f'},gWall);
+ el('rect',{x:PIANO.x+4,y:Y(PIANO.h-14),width:PIANO.w-8,height:1,fill:'#a88d5a'},gWall);
+ el('rect',{x:-16,y:Y(0),width:285,height:6,fill:'#c38b4b'},gWall)}
+function guides(){gGuide.innerHTML='';if(!opt.guides)return;
+ const L=(x1,y1,x2,y2,c,d)=>el('line',{x1,y1:Y(y1),x2,y2:Y(y2),stroke:c,"stroke-width":.35,"stroke-dasharray":d||'2 1.5'},gGuide);
+ const T=(x,y,t,c,a)=>{const e=el('text',{x,y:Y(y),fill:c,"font-size":4.6,"font-family":'Manrope,sans-serif',"text-anchor":a||'start',"paint-order":'stroke',stroke:'#0007',"stroke-width":.6},gGuide);e.textContent=t};
+ L(PC,PIANO.h,PC,WALL.h-5,'#4fa3ff');T(PC+1,WALL.h-9,'oś pianina','#9cc8ff');
+ L(0,145,WALL.w,145,'#ffb347','3 2');T(2,146.5,'145 cm — linia wzroku','#ffd08a');
+ L(0,PIANO.h,WALL.w,PIANO.h,'#ffffff88','1 1');
+ L(0,LAMP.y-3,WALL.w,LAMP.y-3,'#ff7a7a','1 2');T(WALL.w-2,LAMP.y-2,'spód kinkietu','#ffb0b0','end');
+ const b=bbox();if(b){el('rect',{x:b.x0,y:Y(b.y1),width:b.x1-b.x0,height:b.y1-b.y0,fill:'none',stroke:'#4fa3ff88',"stroke-width":.3,"stroke-dasharray":'1 1'},gGuide);
+  const off=r1((b.x0+b.x1)/2-PC);T((b.x0+b.x1)/2,b.y0-4.5,off===0?'grupa na osi pianina':`środek grupy ${off>0?'+':''}${off} cm od osi`,'#cfe4ff','middle')}}
+function bbox(){const fs=st.frames;if(!fs.length)return null;return{x0:Math.min(...fs.map(f=>f.x)),x1:Math.max(...fs.map(f=>f.x+f.w)),y0:Math.min(...fs.map(f=>f.y)),y1:Math.max(...fs.map(f=>f.y+f.h))}}
+const nails=f=>{const ny=f.y+f.h-f.drop,cx=f.x+f.w/2;return f.hooks===2?[[cx-f.spread/2,ny],[cx+f.spread/2,ny]]:[[cx,ny]]};
+function frames(){gFrames.innerHTML='';
+ for(const f of st.frames){const g=el('g',{class:'fg','data-id':f.id,style:'cursor:grab',filter:'url(#sh)'},gFrames);
+  el('image',{href:f.img,x:f.x,y:Y(f.y+f.h),width:f.w,height:f.h,preserveAspectRatio:'none'},g);
+  el('rect',{x:f.x,y:Y(f.y+f.h),width:f.w,height:f.h,fill:'none',stroke:f.id===sel?'#2d6fd6':'#0000',"stroke-width":.8},g);}
+ if(opt.nails)for(const f of st.frames)for(const [x,y] of nails(f)){el('circle',{cx:x,cy:Y(y),r:.9,fill:'#d23a2a',stroke:'#fff',"stroke-width":.3},gFrames)}
+ dims()}
+function dims(){gDim.innerHTML='';const f=F(sel);if(!f)return;
+ const T=(x,y,t)=>{const e=el('text',{x,y:Y(y),fill:'#fff',"font-size":4.4,"font-weight":700,"text-anchor":'middle',"paint-order":'stroke',stroke:'#1a3d77',"stroke-width":1.1,"font-family":'Manrope,sans-serif'},gDim);e.textContent=t};
+ const V=(x,y0,y1)=>{if(y1-y0<.5)return;el('line',{x1:x,x2:x,y1:Y(y0),y2:Y(y1),stroke:'#2d6fd6',"stroke-width":.4,"marker-start":'',"stroke-dasharray":'0'},gDim);T(x,(y0+y1)/2-1,`${r1(y1-y0)}`)};
+ const Hh=(y,x0,x1)=>{if(x1-x0<.5)return;el('line',{x1:x0,x2:x1,y1:Y(y),y2:Y(y),stroke:'#2d6fd6',"stroke-width":.4},gDim);T((x0+x1)/2,y+1.2,`${r1(x1-x0)}`)};
+ const cx=f.x+f.w/2; const over=f.x+f.w>PIANO.x&&f.x<PIANO.x+PIANO.w;
+ V(cx,over?PIANO.h:0,f.y);
+ const yy=f.y+f.h/2;let L=0,R=WALL.w;
+ for(const o of st.frames){if(o===f||o.y>f.y+f.h||o.y+o.h<f.y)continue;if(o.x+o.w<=f.x+.01)L=Math.max(L,o.x+o.w);if(o.x>=f.x+f.w-.01)R=Math.min(R,o.x)}
+ Hh(yy,L,f.x);Hh(yy,f.x+f.w,R);V(cx,f.y+f.h,LAMP.y)}
+function render(){wall();guides();frames();panel();out();save()}
+
+// ---------- panel ----------
+const fl=document.getElementById('frames');
+function panel(){fl.innerHTML=st.frames.map(f=>`<div class="fr${f.id===sel?' sel':''}" data-id="${f.id}"><img src="${f.img}" alt=""><div><b>${f.name}</b>
+ <div class="row"><label>szer.<input type="number" data-k="w" value="${f.w}" step="0.5" min="5"></label><label>wys.<input type="number" data-k="h" value="${f.h}" step="0.5" min="5"></label></div>
+ <div class="row"><label>X<input type="number" data-k="x" value="${f.x}" step="1"></label><label>Y<input type="number" data-k="y" value="${f.y}" step="1"></label></div>
+ <div class="row"><label>zawieszki<select data-k="hooks"><option value="1"${f.hooks==1?' selected':''}>1</option><option value="2"${f.hooks==2?' selected':''}>2</option></select></label>
+ <label>spadek<input type="number" data-k="drop" value="${f.drop}" step="0.5" min="0"></label>${f.hooks==2?`<label>rozstaw<input type="number" data-k="spread" value="${f.spread}" step="1" min="1"></label>`:''}</div></div></div>`).join('')}
+fl.addEventListener('click',e=>{const d=e.target.closest('.fr');if(d&&e.target.tagName!=='INPUT'&&e.target.tagName!=='SELECT'){sel=d.dataset.id;render()}});
+fl.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const f=F(e.target.closest('.fr').dataset.id);push();
+ let v=+e.target.value;if(k==='w'||k==='h'){const c=k==='w'?f.x+f.w/2:f.y+f.h/2;f[k]=v;if(k==='w')f.x=r1(c-v/2)}else f[k]=v;sel=f.id;render()});
+
+const o=document.getElementById('out');
+function rows(){return st.frames.map(f=>({f,n:nails(f).map(([x,y])=>[r1(x),r1(y)])}))}
+function out(){const pt=st.frames.filter(f=>f.x+f.w>PIANO.x&&f.x<PIANO.x+PIANO.w);
+ o.innerHTML=`<table><tr><th>Rama</th><th>gwóźdź X</th><th>gwóźdź Y</th><th>dół ramy</th><th>góra</th></tr>`+
+ rows().map(({f,n})=>n.map(([x,y],i)=>`<tr><td>${i?'':f.name.split(' — ')[0]}</td><td class="nail">${x}</td><td class="nail">${y}</td><td>${i?'':r1(f.y)}</td><td>${i?'':r1(f.y+f.h)}</td></tr>`).join('')).join('')+`</table>`+
+ (()=>{const b=bbox();return `<p class="note">Grupa: ${r1(b.x1-b.x0)} × ${r1(b.y1-b.y0)} cm, środek na wys. ${r1((b.y0+b.y1)/2)} cm; najniższa rama ${r1(b.y0-PIANO.h)} cm nad pianinem; najwyższa ${r1(LAMP.y-b.y1)} cm pod kinkietem.${overlap()?' <b style="color:var(--acc)">Ramy na siebie nachodzą.</b>':''}</p>`})()}
+function overlap(){const fs=st.frames;for(let i=0;i<fs.length;i++)for(let j=i+1;j<fs.length;j++){const a=fs[i],b=fs[j];if(a.x<b.x+b.w-.1&&b.x<a.x+a.w-.1&&a.y<b.y+b.h-.1&&b.y<a.y+a.h-.1)return true}return false}
+document.getElementById('copy').onclick=async()=>{const t=rows().map(({f,n})=>`${f.name} (${f.w}×${f.h} cm): rama od ${r1(f.y)} do ${r1(f.y+f.h)} cm nad podłogą, lewa krawędź ${r1(f.x)} cm od narożnika; gwóźdź: `+n.map(([x,y])=>`X ${x} cm, Y ${y} cm`).join(' oraz ')).join('\n');
+ const s=document.getElementById('copied');try{await navigator.clipboard.writeText(t);s.textContent='Skopiowano'}catch(e){s.textContent='Schowek niedostępny'}};
+
+// ---------- align ----------
+document.querySelector('[data-al]').parentElement.onclick=e=>{const a=e.target.dataset.al;if(!a)return;push();const fs=st.frames,f0=F(sel);
+ if(a==='top')for(const f of fs)f.y=f0.y+f0.h-f.h;
+ if(a==='bot')for(const f of fs)f.y=f0.y;
+ if(a==='mid')for(const f of fs)f.y=f0.y+f0.h/2-f.h/2;
+ if(a==='dist'){const s=[...fs].sort((p,q)=>p.x-q.x),g=gap();for(let i=1;i<s.length;i++)s[i].x=s[i-1].x+s[i-1].w+g}
+ if(a==='center'){const b=bbox(),d=PC-(b.x0+b.x1)/2,dy=PIANO.h+lift()-b.y0;for(const f of fs){f.x+=d;f.y+=dy}}
+ round();render()};
+
+// ---------- drag ----------
+let drag=null;
+const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return{x:q.x,y:H-q.y}};
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.fg');if(!g)return;sel=g.dataset.id;const f=F(sel),p=pt(e);push();
+ drag={f,dx:p.x-f.x,dy:p.y-f.y};svg.setPointerCapture(e.pointerId);render();e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),f=drag.f;let x=Math.round(p.x-drag.dx),y=Math.round(p.y-drag.dy);
+ gSnap.innerHTML='';if(!e.altKey){const s=snap(f,x,y);x=s.x;y=s.y}f.x=x;f.y=y;guides();frames()});
+const end=()=>{if(!drag)return;drag=null;gSnap.innerHTML='';render()};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+function snap(f,x,y){const T=1.5,xs=[[PC,'c']],ys=[[PIANO.h+lift(),'b'],[145,'c']];
+ for(const o of st.frames){if(o===f)continue;xs.push([o.x,'e'],[o.x+o.w,'e'],[o.x+o.w/2,'c'],[o.x-gap(),'r'],[o.x+o.w+gap(),'l']);ys.push([o.y,'e'],[o.y+o.h,'e'],[o.y+o.h/2,'c'])}
+ let bx=null,by=null;
+ for(const [v,k] of xs){for(const [c,off] of [[x,0],[x+f.w,f.w],[x+f.w/2,f.w/2]]){const d=Math.abs(c-v);if(d<T&&(!bx||d<bx.d))bx={d,x:v-off,v}}}
+ for(const [v] of ys){for(const [c,off] of [[y,0],[y+f.h,f.h],[y+f.h/2,f.h/2]]){const d=Math.abs(c-v);if(d<T&&(!by||d<by.d))by={d,y:v-off,v}}}
+ if(bx){x=r1(bx.x);el('line',{x1:bx.v,x2:bx.v,y1:0,y2:301,stroke:'#ff4fd8',"stroke-width":.3},gSnap)}
+ if(by){y=r1(by.y);el('line',{x1:-16,x2:269,y1:Y(by.v),y2:Y(by.v),stroke:'#ff4fd8',"stroke-width":.3},gSnap)}
+ return{x,y}}
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();undo();return}
+ if(['INPUT','SELECT'].includes(document.activeElement.tagName))return;const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!m)return;
+ e.preventDefault();const f=F(sel),k=e.shiftKey?5:1;push();f.x=r1(f.x+m[0]*k);f.y=r1(f.y+m[1]*k);render()});
+function undo(){const s=hist.pop();if(s){st=JSON.parse(s);render()}}
+document.getElementById('undo').onclick=undo;
+const tog=(id,fn)=>document.getElementById(id).onclick=fn;
+const bgBtn=()=>{for(const b of ['Photo','Scan','Plan'])document.getElementById('bg'+b).classList.toggle('on',opt.bg===b.toLowerCase());};
+tog('bgPhoto',()=>{opt.bg='photo';bgBtn();render()});tog('bgScan',()=>{opt.bg='scan';bgBtn();render()});tog('bgPlan',()=>{opt.bg='plan';bgBtn();render()});
+tog('tGuides',e=>{opt.guides=!opt.guides;e.target.classList.toggle('on',opt.guides);render()});
+tog('tNails',e=>{opt.nails=!opt.nails;e.target.classList.toggle('on',opt.nails);render()});
+
+st=load()||{frames:DEF.map(f=>({...f,x:0,y:0}))};
+if(!load()){PRE['Rząd, środki w linii']();round()}
+base();render();
+}
+</script>
+</body>
+</html>

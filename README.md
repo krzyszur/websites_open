@@ -10,6 +10,7 @@
 |---|---|---|
 | [`gabinet/`](gabinet/) | 3D layout planner for a small study + guest room: 15 layouts, day/night mode, collision and passage checks. | Planer 3D małego gabinetu z pokojem gościnnym: 15 układów, tryb dzień/noc, kontrola kolizji i przejść. |
 | [`mikroperforacja-laser/`](mikroperforacja-laser/) | Laser micro-perforation calculator for SS 304, Cu and Al sheet: wavelength, pulse duration and energy, drilling method, time and machine class. | Kalkulator mikroperforacji laserowej blach SS 304, Cu i Al: długość fali, czas i energia impulsu, metoda wiercenia, czas i klasa maszyny. |
+| [`obrazy-nad-pianinem/`](obrazy-nad-pianinem/) | Planner for hanging three framed pictures above a piano on a true-scale wall photo (LiDAR-measured). | Planer zawieszenia trzech obrazów nad pianinem na zdjęciu ściany w skali 1:1 (wymiary z LiDAR). |
 | [`stek-z-poledwicy/`](stek-z-poledwicy/) | Beef tenderloin steak recipe (PL/EN): prep, searing, oven finish at 180°C, doneness temperature table, resting. | Przepis na stek z polędwicy wołowej (PL/EN): przygotowanie, smażenie, dokończenie w piekarniku 180°C, tabela temperatur, odpoczynek. |
 
 ## Structure / Struktura
