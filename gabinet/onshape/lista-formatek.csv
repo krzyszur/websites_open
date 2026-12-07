@@ -1,0 +1,9 @@
+id;element;dlugosc_mm;szerokosc_mm;grubosc_mm;szt;material;obrzeze;uwagi
+POL-N;Półka ściana N (narożnik NE);440;320;25;4;płyta laminowana biała / sklejka;front 2 mm + bok od okna;wchodzi w narożnik
+POL-E;Półka ściana E;1228;320;25;4;płyta laminowana biała / sklejka;front 2 mm + koniec S;szczelina 2 mm do półki N
+BIU-01;Blat A pod oknem (wariant ciągły);2720;700;38;1;blat dąb;front + bok W;wymiar do ściany E potwierdzić na miejscu
+BIU-01C;Blat C we wnęce (wariant ze sklepu);887;700;38;1;blat dąb;front + bok W;zamiast BIU-01
+BIU-02;Blat B przedłużenie przy ścianie E;850;700;38;1;blat dąb;bok W (front) + koniec S;styk z blatem A łącznikiem do blatów
+BIU-03;Bok W biurka;702;660;30;1;płyta laminowana biała;widoczne;tylko wariant ciągły
+BIU-04;Bok S przedłużenia;702;660;30;1;płyta laminowana biała;widoczne;
+KAT;Kątownik płaskownik 4-5 mm 200 x 290;;;;24;stal malowana proszkowo;;2 x N + 4 x E na każdym z 4 poziomów (zakup)

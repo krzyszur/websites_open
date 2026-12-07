@@ -1,6 +1,6 @@
 # Gabinet – 3D room layout planner / Planer pokoju 3D
 
-[Open the page / Otwórz stronę](index.html) · [Menu](../index.html) · [Source / Kod źródłowy](src/)
+[Open the page / Otwórz stronę](index.html) · [Menu](../index.html) · [Source / Kod źródłowy](src/) · [Onshape: layout 6 / układ 6](onshape/)
 
 ## English
 
