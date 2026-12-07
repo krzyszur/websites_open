@@ -57,12 +57,12 @@ const sofaBed = (id, label, closed, open, extra = {}) => [
   { id: id + 'o', type: 'sofabed', label: `${label} – rozłożona`, ...open, h: 0.50, color: C.sofa, mode: 'night', ...extra },
 ];
 
-// wspólne dla wszystkich układów: biurko L pod oknem + wnęka po prawej, półki L na kątownikach, szuflady pod blatem
+// wspólne dla wszystkich układów: blat ścienny na wspornikach przy ścianie E (jak półka) + prostopadłe biurko dostawiane pod oknem,
+// półki L na kątownikach, kontener z szufladami na kółkach pod blatem ściennym
 const workzone = () => [
-  desk('dm', 'Biurko 272×70 pod oknem i we wnęce (blat ciągły)', 0.72, 0.0, 2.72, 0.70, { panels: ['W'], monitor: { x: 1.45 } }),
-  desk('dr', 'Przedłużenie blatu 70×85 przy ścianie E', 2.74, 0.70, 0.70, 0.85, { panels: ['S'], pad: true }),
-  { id: 'szu1', type: 'drawers', label: 'Szuflady pod blatem 80×60 (przybory, papier A3)', x: 2.60, y: 0.05, w: 0.80, d: 0.60, h: 0.11, z0: 0.61, color: C.white, underDesk: true },
-  { id: 'szu2', type: 'drawers', label: 'Szuflady pod blatem 62×70 (rysunki, dokumenty)', x: 2.78, y: 0.74, w: 0.62, d: 0.72, h: 0.11, z0: 0.61, color: C.white, underDesk: true },
+  desk('dm', 'Biurko dostawiane 200×70 pod oknem (na wymiar, prostopadle do blatu ściennego)', 0.737, 0.0, 2.00, 0.70, { panels: ['W', 'E'], monitor: { x: 1.60 } }),
+  desk('dr', 'Blat ścienny 155×70 przy ścianie E – na 4 wspornikach, bez nóg (jak półka)', 2.74, 0.0, 0.70, 1.55, { panels: [], wallBrackets: 'E', pad: true }),
+  { id: 'szu1', type: 'drawers', label: 'Kontener z szufladami na kółkach 43×58×60 pod blatem ściennym (przybory, papier A3)', x: 2.84, y: 0.95, w: 0.58, d: 0.43, h: 0.60, z0: 0.0, color: C.white, underDesk: true },
   { id: 'lsh', type: 'lshelf', label: 'Półki w kształcie L na kątownikach (dokumenty + drukarka), skrócone, żeby zostawić miejsce na obrazki przy oknie', arms: [{ x: 3.00, y: 0.0, w: 0.44, d: 0.32 }, { x: 3.12, y: 0.32, w: 0.32, d: 1.23 }], z0: 1.10, h: 1.05, shelves: 4, printerShelf: true, color: C.white, docs: true },
   { id: 'prn', type: 'printer', label: 'Drukarka 42×32×20 na półce', x: 3.01, y: 0.0, w: 0.42, d: 0.32, h: 0.20, z0: 1.12, color: 0x3a3d42, onShelf: true },
   chair('c1', 1.45, 0.80),
@@ -71,14 +71,13 @@ const workzone = () => [
   picture('pnr', 'N', 2.78, 0.30, 0.40, 1.45, 2),      // obrazek na prawo od okna (przed półkami)
 ];
 
-// wariant biurka: 'full' = blat ciągły na wymiar; 'store' = biurko ze sklepu 160×70 pod oknem + blat na wymiar we wnęce, zlicowane
+// wariant biurka dostawianego: 'full' = na wymiar 200×70; 'store' = gotowe ze sklepu 180×70 (blat ścienny bez zmian)
 export function applyDeskVariant(L, variant) {
   if (variant !== 'store') return L;
   const items = [];
   for (const it of L.items) {
     if (it.id === 'dm') {
-      items.push(desk('dm', 'Biurko ze sklepu 180×70 pod oknem (kończy się na krawędzi wnęki okna)', 0.753, 0.0, 1.80, 0.70, { panels: ['W', 'E'], monitor: { x: 1.55 }, color: 0xd8d0c2 }));
-      items.push(desk('dn', 'Blat na wymiar we wnęce 89×70 (zlicowany z biurkiem, od krawędzi wnęki okna)', 2.553, 0.0, 0.887, 0.70, { panels: [], seam: 'W' }));
+      items.push(desk('dm', 'Biurko dostawiane ze sklepu 180×70 pod oknem (prostopadle do blatu ściennego)', 0.937, 0.0, 1.80, 0.70, { panels: ['W', 'E'], monitor: { x: 1.70 }, color: 0xd8d0c2 }));
     } else items.push(it);
   }
   return { ...L, items };

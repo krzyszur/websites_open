@@ -237,6 +237,10 @@ function deskUnit(it, g) {
     box(0.07, 0.07, 0.07, 0xc0504d, mx - 0.78, 0.775, y0 + 0.30, g, { noEdge: true });     // kubek na przybory
   }
   if (it.seam === 'W') pbox(x0, x0 + 0.004, y0, y1, 0.74, 0.7415, 0x3a3a3a, g, { noEdge: true });
+  if (it.wallBrackets === 'E') {   // wsporniki z płaskownika pod blatem ściennym: pion 30 cm na ścianie E + ramię pod blatem
+    const arm = it.w - 0.06, n = 4, ys = Array.from({ length: n }, (_, k) => y0 + 0.08 + k * (it.d - 0.16) / (n - 1));
+    for (const yc of ys) { pbox(x1 - 0.006, x1, yc - 0.02, yc + 0.02, 0.405, 0.705, 0x26282b, g); pbox(x1 - arm, x1 - 0.006, yc - 0.02, yc + 0.02, 0.699, 0.705, 0x26282b, g); }
+  }
   if (it.pad) box(0.60, 0.008, 0.42, 0xffffff, x0 + 0.34, 0.744, (y0 + y1) / 2 + 0.05, g, { noEdge: true }); // duży arkusz do rysowania
 }
 
