@@ -29,7 +29,7 @@ export const DEF = {
   t: 18,                 // płyta korpusu
   T: 28,                 // blat (siedzisko, klapa)
   Ws: 440,               // światło komory stacji
-  strip: 0,              // stały pas blatu przy ścianie nad stacją (0 = klapa na całą głębokość, zawias na listwie przyściennej)
+  strip: 0,              // stały pas blatu przy ścianie nad stacją (0 = klapa na całą głębokość, zawias na górnej krawędzi plecków)
   lidDeg: 88,            // maks. otwarcie klapy
   rackTop: 200,          // górna powierzchnia rusztu
   rod: 12,               // rurka nierdzewna Ø12×1
@@ -49,17 +49,18 @@ export function build(p0 = {}) {
   // --- korpus (rysowane dla wariantu A, potem lustrzane dla B) ---
   add({ id: 'P1', name: 'Bok przy stacji (zewn.)', kind: 'panel', x: [x0, x0 + t], y: [0, D], z: [0, hp] });
   const xs0 = x0 + t, xs1 = xs0 + Ws;   // światło komory stacji
-  add({ id: 'P2', name: 'Przegroda wisząca stacja / buty', kind: 'panel', x: [xs1, xs1 + t], y: [0, D - t], z: [p.partBot, hp] });
+  add({ id: 'P2', name: 'Przegroda wisząca stacja / buty', kind: 'panel', x: [xs1, xs1 + t], y: [t, D - t], z: [p.partBot, hp] });
   add({ id: 'P3', name: 'Bok przy ruszcie (zewn.)', kind: 'panel', x: [xR - t, xR], y: [0, D], z: [0, hp] });
   const xr0 = xs1 + t, xr1 = xR - t;    // światło sekcji z rusztem
   // jednolity front na całą długość między bokami – przechodzi przed przegrodą i usztywnia korpus jak belka
   add({ id: 'DF', name: 'Front jednolity (stały)', kind: 'door', fixed: true, x: [x0 + t, xR - t], y: [D - t, D], z: [p.doorBot, hp] });
-  add({ id: 'AB', name: 'Listwa tylna (kotwiona do ściany)', kind: 'panel', x: [xr0, xr1], y: [0, t], z: [hp - p.apronB, hp] });
+  // plecy z deski: od rusztu do góry, od boku do boku – zamykają skrzynię (boki + front + plecy), bez kotew do ściany
+  add({ id: 'BK', name: 'Plecy (deska)', kind: 'panel', x: [x0 + t, xR - t], y: [0, t], z: [p.rackTop - p.rod - 8, hp] });
   add({ id: 'CL', name: 'Listwa nośna siedziska na przegrodzie', kind: 'panel', x: [xr0, xr0 + t], y: [t, D - t], z: [hp - 40, hp] });
   // --- blaty ---
   const xm = xs1 + t / 2;             // podział klapa | siedzisko: środek przegrody
   if (p.strip > 0) add({ id: 'BS', name: 'Pas stały nad stacją (pod zawiasy)', kind: 'top', x: [x0, xm - 1.5], y: [0, p.strip], z: [hp, H] });
-  add({ id: 'LW', name: 'Listwa przyścienna pod zawias klapy', kind: 'panel', x: [xs0, xs1], y: [0, t], z: [hp - 20, hp] });
+
   add({ id: 'K', name: 'Klapa nad stacją (2)', kind: 'lid', x: [x0, xm - 1.5], y: [p.strip + 2, D], z: [hp, H], hinge: { y: p.strip + 1, z: H } });
   const cushion = 50;
   add({ id: 'S', name: p.front === 'drop' ? 'Siedzisko nad rusztem' : 'Siedzisko-klapa nad rusztem', kind: 'top', x: [xm + 1.5, xR], y: p.front === 'drop' ? [0, D] : [2, D], z: [hp, H], round: 20, hinge: p.front === 'drop' ? null : { y: 1, z: H } });
@@ -98,12 +99,7 @@ export function build(p0 = {}) {
     [geo.xs0, geo.xs1] = [geo.xs1, geo.xs0]; [geo.xr0, geo.xr1] = [geo.xr1, geo.xr0];
     geo.flatsX = geo.flatsX.map(m);
   }
-  // kotwy do ściany: listwa tylna nad butami i listwa przyścienna nad stacją
-  const anchors = [];
-  const ar = [Math.min(geo.xr0, geo.xr1), Math.max(geo.xr0, geo.xr1)], as = [Math.min(geo.xs0, geo.xs1), Math.max(geo.xs0, geo.xs1)];
-  const nA = Math.max(2, Math.round((ar[1] - ar[0]) / 250));
-  for (let i = 0; i < nA; i++) anchors.push({ x: ar[0] + (ar[1] - ar[0]) * (i + 0.5) / nA, z: hp - p.apronB / 2 });
-  anchors.push({ x: as[0] + 80, z: hp - 10 }, { x: as[1] - 80, z: hp - 10 });
+  const anchors = []; // bez kotew – sztywność daje skrzynia z plecami
   geo.anchors = anchors;
   geo.parts = parts;
   geo.checks = checks(geo);
@@ -117,16 +113,16 @@ function checks(g) {
   const warn = (title, val, note) => out.push({ st: 'warn', title, val, note });
   const side = (p.Ws - STATION.w) / 2;
   ok(side >= 20, 'Stacja – luz po bokach', `${side.toFixed(0)} mm z każdej strony`, `komora ${p.Ws} mm, stacja ${STATION.w} mm`);
-  const backGap = g.stBack;
-  ok(backGap >= 25, 'Stacja – miejsce z tyłu na kabel i listwę', `${backGap.toFixed(0)} mm`, `listwa przypodłogowa ~${SITE.skirting.t} mm`);
+  const backGap = g.stBack - p.t;
+  ok(backGap >= 20, 'Stacja – miejsce między plecami a stacją na kabel', `${backGap.toFixed(0)} mm`, `listwa przypodłogowa ~${SITE.skirting.t} mm`);
 ok(p.D - p.t - (g.stBack + STATION.dWithRobot) >= 4, 'Stacja + robot za frontem', `${(p.D - p.t - g.stBack - STATION.dWithRobot).toFixed(0)} mm luzu do frontu`, `głębokość ${p.D} mm = ${g.stBack} (za stacją) + ${STATION.dWithRobot} (stacja z robotem) + luz + ${p.t} (front)`);
   const topGap = g.hp - STATION.h;
   const lidY = p.strip + 1 + p.T, lidCos = (p.strip + 1) + (p.D - p.strip - 2) * Math.cos(p.lidDeg * Math.PI / 180);
   ok(g.stBack - lidY >= 5 && lidCos >= 0, 'Wyjmowanie zbiorników do góry', `klapa otwarta ${p.lidDeg}° zajmuje pas do ${lidY} mm od ściany, stacja zaczyna się ${g.stBack} mm od ściany`, 'zbiorniki czystej i brudnej wody są w górnej części stacji – nad całą stacją nie ma stałego blatu; ogranicznik klapy (podnośnik) ustaw na ok. 88°, aby nie uderzała w ścianę');
   ok(topGap >= 15, 'Stacja – luz nad stacją (klapa zamknięta)', `${topGap} mm`, `boki ${g.hp} mm, stacja ${STATION.h} mm`);
   ok(p.Ws >= ROBOT.w + 60 && p.doorBot - ROBOT.h >= 40, 'Wyjazd robota ze stacji', `szczelina ${p.Ws} × ${p.doorBot} mm, robot ${ROBOT.w} × ${ROBOT.h} mm`, 'front stacji zakryty, robot wyjeżdża szczeliną pod frontem; przed ostatecznym montażem sprawdź dokowanie z założonym frontem (sygnał naprowadzania idzie nisko, przez szczelinę)');
-  ok(true, 'Przegroda wisząca – podparcie', 'front jednolity + listwa tylna + listwa nośna', 'przegroda nie sięga podłogi; jej dolna krawędź jest równo z dolną krawędzią frontu, więc nie wystaje. Trzyma ją front jednolity (klej + kołki Ø8 co ~100 mm), listwa tylna i listwa przyścienna kotwione do ściany oraz listwa nośna siedziska');
-  ok(g.anchors.length >= 4, 'Kotwy do ściany', `${g.anchors.length} szt.`, 'listwa tylna nad butami i listwa przyścienna nad stacją przykręcone do ściany kołkami rozporowymi / kotwami 8×80 – tylna krawędź siedziska i klapy nie może się zapaść, a przegroda nie ma nóżki');
+  ok(true, 'Przegroda wisząca – podparcie', 'front jednolity + plecy + listwa nośna', 'przegroda nie sięga podłogi i kończy się równo z frontem; jest wklejona na kołki Ø8 między front a plecy, a od góry podpiera siedzisko');
+  ok(true, 'Sztywność bez mocowania do ściany', 'skrzynia: 2 boki + front + plecy', `plecy (deska ${18} mm od rusztu do góry, od boku do boku) i jednolity front tworzą z bokami zamkniętą skrzynię; tylna krawędź obu klap opiera się na plecach, więc ławka nie musi być kotwiona do ściany. Pod rusztem plecy nie schodzą – robot ma tam wolną drogę, a listwa przypodłogowa nie przeszkadza`);
   ok(p.partBot - ROBOT.h >= 30, 'Przejazd pod przegrodą', `${p.partBot} mm (robot ${ROBOT.h} mm)`, 'przegroda bez nóżki – robot przejeżdża ze stacji prosto pod ruszt, nie musi wyjeżdżać przed ławkę');
   const underMid = g.zFlatBot;
   ok(underMid - ROBOT.h >= 40, 'Robot pod rusztem', `${underMid} mm prześwitu, robot ${ROBOT.h} mm (zapas ${(underMid - ROBOT.h).toFixed(0)} mm)`, 'pod rusztem nic nie stoi na podłodze – robot myje całą powierzchnię pod ławką');
@@ -134,7 +130,7 @@ ok(p.D - p.t - (g.stBack + STATION.dWithRobot) >= 4, 'Stacja + robot za frontem'
   ok(shoe >= 200, 'Wysokość na buty nad rusztem', `${shoe} mm`, 'mieszczą się półbuty, sneakersy i botki do ok. 28 cm; wysokie kozaki – nie');
   ok(p.doorBot - ROBOT.h >= 40, 'Szczelina pod frontem sekcji z butami', `${p.doorBot} mm (robot ${ROBOT.h} mm)`, 'robot wjeżdża pod ruszt od frontu i myje podłogę, na którą spada brud z butów');
   const fh = g.hp - 2 - p.doorBot;
-  ok(true, 'Komora z butami – otwierana od góry', p.front === 'drop' ? `front opada do poziomu, wystaje ${fh} mm przed ławkę na wys. ${p.doorBot} mm` : `siedzisko podnosi się do ${p.lidDeg}° jak klapa stacji, front stały`, p.front === 'drop' ? 'zawiasy dolne do klap opadających + rozpórka z hamulcem; otwarty front może służyć jako półka do odstawienia butów; komora stacji otwiera się klapą od góry' : 'zawias fortepianowy na listwie tylnej + 2 siłowniki gazowe (klapa ok. 6–7 kg); buty wkłada się od góry; nic nie wystaje w przejście');
+  ok(true, 'Komora z butami – otwierana od góry', p.front === 'drop' ? `front opada do poziomu, wystaje ${fh} mm przed ławkę na wys. ${p.doorBot} mm` : `siedzisko podnosi się do ${p.lidDeg}° jak klapa stacji, front stały`, p.front === 'drop' ? 'zawiasy dolne do klap opadających + rozpórka z hamulcem; otwarty front może służyć jako półka do odstawienia butów; komora stacji otwiera się klapą od góry' : 'zawias fortepianowy na górnej krawędzi plecków + 2 siłowniki gazowe (klapa ok. 6–7 kg); buty wkłada się od góry; nic nie wystaje w przejście');
   const pairs = Math.floor((Math.abs(g.xr1 - g.xr0)) / 190);
   ok(pairs >= 3, 'Pojemność rusztu', `${pairs} ${pairs > 1 && pairs < 5 ? 'pary' : 'par'} (ok. 19 cm na parę)`, `ruszt ${Math.abs(g.xr1 - g.xr0).toFixed(0)} × ${(p.D - 75)} mm`);
   ok(SITE.doorLeft.y0 - p.D >= 80, 'Drzwi w lewej ścianie', `${SITE.doorLeft.y0 - p.D} mm między frontem ławki a skrzydłem`, `zawias drzwi ok. ${SITE.doorLeft.y0} mm od narożnika – skrzydło nie zahacza o ławkę (±20 mm, skan)`);
@@ -152,7 +148,7 @@ ok(p.D - p.t - (g.stBack + STATION.dWithRobot) >= 4, 'Stacja + robot za frontem'
     const run = Math.abs(ox - stCx) + (g.hp - 40 - SITE.outletZ) + (g.hp - 40);
     warn('Kabel stacji do gniazdka', `ok. ${(run / 1000).toFixed(1)} m trasy`, outside
       ? `gniazdko ${ox.toFixed(0)} mm od narożnika – ${Math.round(Math.min(Math.abs(ox - bx[0]), Math.abs(ox - bx[1])))} mm za końcem ławki. Kabel: białą listwą kablową nad listwą przypodłogową do ławki, otwór Ø30 w boku z tyłu u góry, uchwytami pod siedziskiem, otwór Ø30 w przegrodzie, w dół za stację. Sprawdź długość przewodu stacji`
-      : `gniazdko w sekcji rusztu (${ox.toFixed(0)} mm od narożnika). Kabel: z gniazdka w górę do listwy tylnej, uchwytami pod siedziskiem, otwór Ø30 w przegrodzie, w dół za stację. Sprawdź długość przewodu stacji`);
+      : `gniazdko w sekcji rusztu (${ox.toFixed(0)} mm od narożnika). Kabel: z gniazdka przez otwór Ø30 w plecach, uchwytami pod siedziskiem, otwór Ø30 w przegrodzie, w dół za stację. Sprawdź długość przewodu stacji`);
   }
   const diff = SITE.wallUser - SITE.wallScan;
   ok(g.free >= 0, 'Wolna ściana obok ławki', `${Math.round(g.free)} mm`, `ławka ${g.L} mm na ścianie ${p.wall} mm (pomiar ${SITE.wallUser}, skan ${SITE.wallScan} – przy krótkiej ławce rozbieżność zmienia tylko wolny odcinek ściany)`);
@@ -169,19 +165,18 @@ function cutList(g) {
   const mat = 'jasne drewno lite (jesion / klon / buk), klejone na szerokość, olej-wosk bezbarwny 18';
   const top = 'jasne drewno lite (ten sam gatunek) 28';
   r('Boki zewnętrzne', by('P1').z[1], p.D, 18, 2, mat, `wycięcie ${SITE.skirting.t + 5}×${SITE.skirting.h + 5} z tyłu u dołu na listwę`);
-  r('Przegroda wisząca stacja / buty', Hh(by('P2')), p.D - p.t, 18, 1, mat, `bez nóżki – dolna krawędź ${p.partBot} mm nad podłogą; 15 otworów Ø12 gł. 10 mm na rurki; w wariancie A otwór Ø30 na kabel z tyłu u góry`);
+  r('Przegroda wisząca stacja / buty', Hh(by('P2')), p.D - 2 * p.t, 18, 1, mat, `bez nóżki – dolna krawędź ${p.partBot} mm nad podłogą; 15 otworów Ø12 gł. 10 mm na rurki; w wariancie A otwór Ø30 na kabel z tyłu u góry`);
   const hw = 'zawiasy dolne do klapy opadającej + rozpórka z hamulcem';
   r('Front jednolity (stały)', L(by('DF')), Hh(by('DF')), 18, 1, mat, `jedna deska klejona, słoje poziomo, gładki bez otworów; wpuszczany między boki, przed przegrodą; dolna krawędź ${p.doorBot} mm nad podłogą (szczelina dla robota); klej + kołki Ø8 do boków i przegrody`);
-  r('Listwa tylna (do ściany)', L(by('AB')), p.apronB, 18, 1, mat, `kotwiona do ściany (${Math.max(2, Math.round(L(by('AB')) / 250))} × kołek rozporowy 8×80), na niej zawias siedziska`);
+  r('Plecy (deska)', L(by('BK')), Hh(by('BK')), 18, 1, mat, 'od rusztu do góry, między bokami; kołki Ø8 + klej do boków i przegrody; na górnej krawędzi zawiasy fortepianowe obu klap; otwory Ø30 na kabel i Ø20 wentylacyjne (niewidoczne)');
   r('Listwa nośna na przegrodzie', Wd(by('CL')), 40, 18, 1, mat, 'klej + wkręty');
-  r('Klapa z butami (siedzisko)', L(by('S')), p.D, p.T, 1, top, (g.p.variant === 'A' ? 'narożnik od strony przejścia R20, krawędzie fazowane 2 mm' : 'krawędzie fazowane 2 mm (R20 na narożniku klapy od strony przejścia)') + (g.p.front === 'drop' ? '' : '; podnoszone: zawias fortepianowy na listwie tylnej + 2 siłowniki gazowe, uchwyt-wpust z przodu'));
+  r('Klapa z butami (siedzisko)', L(by('S')), p.D, p.T, 1, top, (g.p.variant === 'A' ? 'narożnik od strony przejścia R20, krawędzie fazowane 2 mm' : 'krawędzie fazowane 2 mm (R20 na narożniku klapy od strony przejścia)') + (g.p.front === 'drop' ? '' : '; podnoszone: zawias fortepianowy na górnej krawędzi plecków + 2 siłowniki gazowe, uchwyt-wpust z przodu'));
   if (by('BS')) r('Pas stały nad stacją', L(by('BS')), p.strip, p.T, 1, top, 'tu przykręcone zawiasy klapy');
-  r('Listwa przyścienna pod zawias klapy', L(by('LW')), 20, 18, 1, mat, 'przykręcona do ściany i boków; na niej zawias fortepianowy klapy');
   r('Klapa nad stacją', L(by('K')), Wd(by('K')), p.T, 1, top, 'wyfrezowany uchwyt na palce w krawędzi przedniej; 2 siłowniki gazowe');
   r('Poducha na rzep', L(by('PD')), Wd(by('PD')), 50, 1, 'pianka HR 50 mm + tkanina obiciowa', 'jedna poducha na klapie z butami; rzep (taśma 50 mm) przyklejony/przypięty do klapy i spodu poduchy');
   const steel = [];
   steel.push({ name: 'Siłownik gazowy do klap (sprężyna gazowa z okuciami)', len: '—', n: 4, note: '2 × klapa stacji (ok. 60–80 N), 2 × klapa z butami (ok. 100–120 N, z poduchą); dobór siły u dostawcy' });
-  steel.push({ name: 'Kołek rozporowy / kotwa 8×80 + wkręt 6×100', len: '—', n: g.anchors.length, note: 'listwa tylna i listwa przyścienna do ściany; przed wierceniem sprawdź przewody' });
+  steel.push({ name: 'Kątownik meblowy ukryty (opcjonalnie)', len: '—', n: 2, note: 'tylko jeśli chcesz zablokować przesuwanie po płytkach; ławka nie wymaga kotwienia' });
   steel.push({ name: `Rurka ze stali nierdzewnej Ø${p.rod}×1 (AISI 304, szlif)`, len: Math.round(g.rackLen), n: g.nRods, note: `rozstaw ${g.pitch.toFixed(1)} mm osiowo; końce wsunięte po 10 mm w otwory Ø${p.rod} w przegrodzie i boku (montaż razem z korpusem), zaślepki/klej na końcach` });
 
 

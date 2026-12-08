@@ -376,7 +376,7 @@ function svgFront(g) {
   s += `<text x="${X((st.x[0] + st.x[1]) / 2)}" y="${Y(360)}" text-anchor="middle" fill="#555">stacja 381×451</text>`;
   const rc = g.robotDock; s += `<rect x="${X(rc.x - ROBOT.w / 2)}" y="${Y(ROBOT.h)}" width="${ROBOT.w * sc}" height="${ROBOT.h * sc}" rx="4" fill="#fafafa" stroke="#888"/>`;
   for (const q of g.parts) {
-    if (q.kind === 'panel' && q.id !== 'AB' && q.id !== 'CL' && q.id !== 'LW') s += R(q, 'pnl');
+    if (q.kind === 'panel' && q.id !== 'BK' && q.id !== 'CL') s += R(q, 'pnl');
     if (q.kind === 'door') s += R(q, 'dr');
     if (q.kind === 'cushion') s += `<rect x="${X(Math.min(...q.x))}" y="${Y(q.z[1])}" width="${Math.abs(q.x[1] - q.x[0]) * sc}" height="${(q.z[1] - q.z[0]) * sc}" rx="6" fill="#c9c3b8" stroke="#8a8478"/>`;
     if (q.kind === 'top' || q.kind === 'lid') s += R(q, 'oak');
@@ -422,7 +422,7 @@ function svgSection(g, where) {
       s += `<polygon class="oak" points="${c.map(([y, z]) => `${X(y)},${Y(z)}`).join(' ')}"/>`;
     }
     s += `<rect class="dr" x="${X(D - 18)}" y="${Y(p.front === 'drop' ? g.hp - 2 : g.hp)}" width="${18 * sc}" height="${((p.front === 'drop' ? g.hp - 2 : g.hp) - p.doorBot) * sc}"/><text x="${X(D) + 3}" y="${Y(g.hp - 40)}" class="dt" fill="#555">front</text>`;
-    s += `<rect class="pnl" x="${X(0)}" y="${Y(g.hp)}" width="${18 * sc}" height="${p.apronB * sc}"/>`;
+    { const bk = g.parts.find((q) => q.id === 'BK'); s += `<rect class="pnl" x="${X(0)}" y="${Y(bk.z[1])}" width="${18 * sc}" height="${(bk.z[1] - bk.z[0]) * sc}"/>`; }
     for (const y of g.rods) s += `<circle cx="${X(y)}" cy="${Y(p.rackTop - p.rod / 2)}" r="${p.rod / 2 * sc}" fill="#fff" stroke="#6b7280" stroke-width="1.5"/>`;
     s += `<rect x="${X(80)}" y="${Y(ROBOT.h)}" width="${ROBOT.d * sc}" height="${ROBOT.h * sc}" rx="4" fill="#fafafa" stroke="#888"/><text x="${X(80 + ROBOT.d / 2)}" y="${Y(ROBOT.h / 2) + 3}" text-anchor="middle" fill="#666">robot 90</text>`;
     s += `<path d="M${X(120)} ${Y(p.rackTop)} l0 ${-60 * sc} l${70 * sc} ${-10 * sc} l${190 * sc} 0 l${10 * sc} ${30 * sc} l${-5 * sc} ${40 * sc} z" fill="#7a4b2a" opacity=".6"/>`;
@@ -440,7 +440,7 @@ function svgSection(g, where) {
     s += `<rect class="dr" x="${X(D - 18)}" y="${Y(g.hp - 2)}" width="${18 * sc}" height="${(g.hp - 2 - p.doorBot) * sc}"/>` + dimV(D + 50, 0, p.doorBot, `${p.doorBot}`);
     s += `<text x="${X(b0 + 200)}" y="${Y(330)}" text-anchor="middle" fill="#555">zbiorniki ↑</text><text x="${X(b0 + 280)}" y="${Y(60)}" text-anchor="middle" fill="#666">robot</text>`;
     if (p.strip > 0) s += `<rect class="oak" x="${X(0)}" y="${Y(H)}" width="${p.strip * sc}" height="${p.T * sc}"/>`;
-    s += `<rect class="pnl" x="${X(0)}" y="${Y(g.hp)}" width="${18 * sc}" height="${20 * sc}"/>`;
+    { const bk = g.parts.find((q) => q.id === 'BK'); s += `<rect class="pnl" x="${X(0)}" y="${Y(bk.z[1])}" width="${18 * sc}" height="${(bk.z[1] - bk.z[0]) * sc}"/>`; }
     s += `<rect class="oak" x="${X(p.strip + 2)}" y="${Y(H)}" width="${(D - p.strip - 2) * sc}" height="${p.T * sc}" opacity=".35" stroke-dasharray="3 2"/>`;
     // klapa otwarta
     const L = D - p.strip - 2;
