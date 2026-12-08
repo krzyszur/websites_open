@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ławka na buty ze stacją Roborock Saros 20 Flow</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1d2127;--mut:#6b7280;--acc:#2f6fed;--line:#e3e6ea;--ok:#1d7a46;--warn:#b45309;--bad:#b42318}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:100vh}
+#stageWrap{position:relative;min-width:0;overflow:hidden}
+#stage{position:absolute;inset:0}
+.hud{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:3;max-width:calc(100% - 24px)}
+.hud .grp{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--ink)}
+button:hover{border-color:#b9c0ca}
+label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap}
+select,input[type=number]{font:inherit;border:1px solid var(--line);border-radius:6px;padding:3px 4px;background:#fff}
+input[type=number]{width:80px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg label{padding:5px 12px;border-right:1px solid var(--line);background:#fff}
+.seg label:last-child{border-right:0}
+.seg input{display:none}
+.seg label:has(input:checked){background:var(--acc);color:#fff}
+.hint{position:absolute;left:12px;bottom:10px;color:var(--mut);font-size:12px;background:rgba(255,255,255,.85);padding:4px 8px;border-radius:8px;z-index:3}
+aside{background:var(--card);border-left:1px solid var(--line);overflow:auto;padding:16px 18px 28px}
+h1{font-size:18px;margin:0 0 2px}
+.sub{color:var(--mut);font-size:12.5px;margin-bottom:10px}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:18px 0 6px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+p{margin:6px 0}
+#metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.m{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.m b{display:block;font-size:16px}.m span{color:var(--mut);font-size:12px;line-height:1.25;display:block}
+#checks{list-style:none;padding:0;font-size:13px}#checks li{padding:4px 0;border-bottom:1px dashed var(--line)}#checks li span{color:var(--mut);font-size:12px}
+#checks li.ok b{color:var(--ok)}#checks li.warn b{color:var(--warn)}#checks li.bad b{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500;font-size:12px}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right;white-space:nowrap}
+td small{display:block;color:var(--mut);font-size:11.5px}
+.fig svg{width:100%;height:auto;background:#fafafa;border:1px solid var(--line);border-radius:10px;display:block}
+.fig{margin:6px 0 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pnl{fill:#f4f2ee;stroke:#555;stroke-width:1}.oak{fill:#d6aa72;stroke:#7a5530;stroke-width:1}.stl{fill:#2c2f33}.stn{fill:#eceff3;stroke:#777}
+.dr{fill:#fbfaf8;stroke:#555;stroke-width:1}.dm{stroke:#d1411f;stroke-width:1}.dt{fill:#d1411f;font-size:10px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;font-size:13px;align-items:start}
+.legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#d1411f;color:#fff;font-size:12px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:6px}.photos img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.sk img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.var{background:#eef3fe;border:1px solid #c9d8fb;border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}
+.note{font-size:12px;color:var(--mut);margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.wallrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:13px}
+.dlabel{font:600 11px system-ui;background:#fff;color:#d1411f;border:1px solid #d1411f;border-radius:6px;padding:0 5px}
+.olabel{font:600 10px system-ui;background:#2f7ee6;color:#fff;border-radius:9px;padding:1px 6px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.olabel.st{background:#d1411f}
+a{color:var(--acc)}
+#stage canvas{touch-action:none;display:block}
+@media (max-width:900px){
+ html,body{height:auto;font-size:15px}
+ .app{display:block;height:auto}
+ #stageWrap{position:sticky;top:0;z-index:20;height:48vh;height:48svh;min-height:260px;border-bottom:1px solid var(--line);background:#e9ecf0}
+ aside{border-left:0;padding:12px 14px 40px;overflow:visible}
+ .hud{left:6px;right:6px;top:6px;max-width:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .hud::-webkit-scrollbar{display:none}
+ .hud .grp{flex:0 0 auto;padding:4px 6px;gap:6px}
+ .hud button,.hud .seg label,.hud label{min-height:36px;display:inline-flex;align-items:center;font-size:13px}
+ .hint{display:none}
+ select,input[type=number]{font-size:16px}
+ .two{grid-template-columns:1fr}
+}
+@media print{.app{display:block;height:auto}#stageWrap{height:60vh}aside{overflow:visible}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="stageWrap">
+    <div id="stage"></div>
+    <div class="hud">
+      <div class="grp"><div class="seg"><label><input type="radio" name="variant" value="A" checked>stacja po lewej</label><label><input type="radio" name="variant" value="B">po prawej</label></div></div>
+      <div class="grp"><div class="seg"><label><input type="radio" name="front" value="drop" checked>A: fronty jak zmywarka</label><label><input type="radio" name="front" value="lift">B: klapy do góry</label></div></div>
+      <div class="grp"><label><input type="checkbox" id="cLid">klapa otwarta</label><label><input type="checkbox" id="cDoor">fronty otwarte</label><label><input type="checkbox" id="cRobot">robot sprząta</label><label><input type="checkbox" id="cShoes" checked>buty</label><label><input type="checkbox" id="cDim" checked>wymiary</label></div>
+      <div class="grp"><button data-cam="persp">Perspektywa</button><button data-cam="front">Front</button><button data-cam="side">Z boku</button><button data-cam="top">Z góry</button><button data-cam="lid">Klapa</button>
+        <label>ściany <select id="sWall"><option value="full">pełne</option><option value="low">niskie</option></select></label><button id="shot" title="Zapisz obraz PNG">PNG</button></div>
+    </div>
+    <div class="hint">Przeciągnij – obrót · kółko – zoom · prawy przycisk – przesunięcie</div>
+  </div>
+  <aside>
+    <h1>Ławka na buty ze stacją Roborock</h1>
+    <div class="sub">Przedpokój, ściana między narożnikiem wewnętrznym a zewnętrznym · stacja Roborock Saros 20 Flow w ławce · ruszt z prętów, przez który piasek i błoto spadają na podłogę, którą myje robot</div>
+
+    <div class="two">
+      <div class="sk"><img src="img/szkic.jpg" alt="Szkic odręczny ławki: 1 – stacja, 2 – klapa, 3 – ruszt"></div>
+      <div class="legend">
+        <b>1</b><span>Komora na stację dokującą – zakryta frontem, bez dna; robot wyjeżdża szczeliną 16 cm pod frontem.</span>
+        <b>2</b><span>Podnoszona klapa nad całą stacją (dąb 28 mm, zawias przy ścianie) – zbiorniki wody i worek wyjmuje się z góry stacji.</span>
+        <b>3</b><span>Wyjmowany ruszt z prętów stalowych Ø10 za frontem – buty stoją na prętach, brud spada na podłogę. Pod frontem szczelina 16 cm: robot wjeżdża i myje podłogę pod rusztem.</span>
+        <b>A</b><span>Fronty opadające jak drzwi zmywarki (zawias u dołu).</span>
+        <b>B</b><span>Fronty podnoszone jak klapa nad stacją (zawias u góry).</span>
+      </div>
+    </div>
+
+    <div class="wallrow">Długość ławki: <input type="number" id="lenv" step="10" min="800" max="1615"> mm</div>
+    <div class="wallrow">Długość ściany: <input type="number" id="wallv" step="1" min="1300" max="2000"> mm
+      <button data-wall="1622">1622 (pomiar)</button><button data-wall="1551">1551 (skan)</button></div>
+    <div id="varDesc" class="var"></div>
+    <div id="metrics"></div>
+
+    <h3>Kontrole wymiarów</h3>
+    <ul id="checks"></ul>
+
+    <h3>Widok z przodu</h3>
+    <div class="fig" id="front"></div>
+    <div class="two"><div class="fig" id="secRack"></div><div class="fig" id="secSt"></div></div>
+    <h3>Rzut z góry (przedpokój)</h3>
+    <div class="fig" id="plan"></div>
+
+    <h3>Formatki – drewno (mm)</h3>
+    <table><thead><tr><th>Element</th><th>dł. × szer. × gr.</th><th>szt.</th></tr></thead><tbody id="cut"></tbody></table>
+    <h3>Ruszt i stal (mm)</h3>
+    <table><thead><tr><th>Element</th><th>dł.</th><th>szt.</th></tr></thead><tbody id="steel"></tbody></table>
+
+    <h3>Okucia i drobne</h3>
+    <ul>
+      <li>Zawias fortepianowy ok. 450 mm na listwie przyściennej + 2 podnośniki/kompasy do klap z hamulcem (klapa ok. 4,5 kg), ogranicznik na ok. 88°.</li>
+      <li>Fronty, wersja A (jak zmywarka): na każdy front 2 zawiasy dolne do klap opadających + rozpórka/podnośnik z hamulcem, uchwyt-wpust u góry, magnes.</li>
+      <li>Fronty, wersja B (klapa do góry): na każdy front zawiasy górne + mały podnośnik do klap montowany pod blatem, uchwyt-wpust u dołu.</li>
+      <li>Kątowniki montażowe do ściany (2 × bok, 3 × listwa tylna), kołki do betonu/cegły – <b>sprawdź przed wierceniem, czy nie ma przewodów nad gniazdkiem</b>.</li>
+      <li>Konfirmaty lub kołki + klej do korpusu; blaty mocowane od spodu wkrętami w otworach owalnych (praca drewna).</li>
+      <li>Stopki filcowe / ślizgi 2–3 mm pod boki (płytki) i maskownica silikonowa przy listwie.</li>
+      <li>Uchwyty kablowe pod siedziskiem, przelotki Ø30 w boku i przegrodzie, biała listwa kablowa 15×30 nad listwą przypodłogową (wariant A).</li>
+    </ul>
+
+    <h3>Montaż – kolejność</h3>
+    <ol>
+      <li>Ustal długość ławki i zmierz ścianę taśmą; wpisz wyniki wyżej – formatki przeliczą się same.</li>
+      <li>Skręć korpus (boki, przegroda, listwa tylna, listwa nośna, listwa przyścienna) – sprawdź przekątne.</li>
+      <li>Dosuń do ściany (wycięcia na listwę przypodłogową), wypoziomuj, przykręć listwę tylną i boki kątownikami do ściany.</li>
+      <li>Przykręć kątowniki aluminiowe pod ruszt, włóż ruszt (spawany: pręty na trzech płaskownikach).</li>
+      <li>Poprowadź kabel stacji, wstaw stację (30 mm od ściany), przykręć siedzisko, klapę (zawias + podnośniki) i oba fronty; ustaw szczelinę pod frontami 160 mm i sprawdź dokowanie robota z zamkniętym frontem.</li>
+      <li>Uruchom robota: dokowanie i wyjazd z komory, przejazd pod rusztem. W aplikacji możesz ustawić strefę „pod ławką” do częstszego mycia.</li>
+    </ol>
+
+
+    <div class="note"><b>Skąd dane.</b> Robot 352 × 353 × 89,8 mm, stacja 381 × 454 × 451 mm, robot + stacja 381 × 456 × 451 mm (dane techniczne Roborock Saros 20 Flow podane przez właściciela). Długość ściany 1622 mm – pomiar właściciela; skan LiDAR daje 1551 mm (przekrój siatki na wys. 1 m, narożnik–narożnik), – ławka ma stałą długość (domyślnie 1100 mm), więc rozbieżność zmienia tylko wolny odcinek ściany obok niej. Ze skanu (±20–30 mm): drzwi w lewej ścianie 620–1420 mm od narożnika, zawias przy narożniku, wys. 2150 mm; gniazdko ok. 225 mm od narożnika zewnętrznego, środek na wys. ok. 290 mm; wysokość pomieszczenia 2830 mm. Listwa przypodłogowa 15 × 70 mm – przyjęta. Kształt stacji wg zdjęcia producenta (płyta z najazdem, tylna wieża, górny blok ze zbiornikami nad robotem) – proporcje przybliżone. Kierunek otwierania drzwi – do sprawdzenia na miejscu.<br><br>
+    <b>Jak powstała:</b> szkic odręczny, zdjęcia (niepublikowane) i skan LiDAR (OBJ) → przekroje i rozwinięcia ścian skanu w Pythonie (NumPy, Matplotlib, Pillow) → parametryczny model ławki z kontrolami wymiarów → widok 3D w three.js spakowany esbuild do jednego pliku (narzędzia z projektu <a href="../gabinet/">gabinet</a>). Projekt i kod: Claude (Anthropic, Claude Opus 5.5) w Claude Code. To koncepcja do omówienia ze stolarzem, nie dokumentacja wykonawcza.
+    <br><br><a href="../index.html">← wszystkie projekty</a></div>
+  </aside>
+</div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

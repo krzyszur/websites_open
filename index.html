@@ -243,6 +243,42 @@ body[data-lang="en"] [lang="pl"]{display:none}
 
     <a class="open" href="obrazy-nad-pianinem/"><span lang="pl">Otwórz planer</span><span lang="en">Open the planner</span></a>
   </article>
+  <article class="card" id="lawka-na-buty">
+    <h2 lang="pl">Ławka na buty ze stacją robota Roborock</h2>
+    <h2 lang="en">Shoe bench with a built-in Roborock dock</h2>
+    <div class="meta" lang="pl">Grudzień 2026 · jeden plik HTML + szkic · działa offline · strona po polsku</div>
+    <div class="meta" lang="en">December 2026 · single HTML file + sketch · works offline · page in Polish</div>
+
+    <p lang="pl">Projekt ławki do przedpokoju (1,1 m na ścianie 1,62 m) z komorą na stację dokującą Roborock Saros 20 Flow, podnoszoną klapą do wymiany wody i worka oraz rusztem ze stalowych prętów; stacja i buty są zakryte frontami (opadającymi jak w zmywarce lub podnoszonymi), a robot wyjeżdża i wjeżdża pod ruszt szczeliną pod frontami i myje podłogę, na którą spada błoto. Model 3D z animacją klapy i robota, dwa warianty ustawienia stacji, długość ściany jako parametr, automatyczne kontrole wymiarów, rysunki z wymiarami, lista formatek, stali i okuć.</p>
+    <p lang="en">A hallway bench (1.1 m on a 1.62 m wall) with a compartment for the Roborock Saros 20 Flow dock, a lift-up lid for water tanks and the dust bag, and a steel-rod shoe rack; the dock and shoes sit behind fronts (drop-down like a dishwasher or lift-up), and the robot drives through a gap under the fronts to clean the floor where the mud falls. 3D model with lid and robot animation, two dock positions, wall length as a parameter, automatic clearance checks, dimensioned drawings, cut list, steel and hardware lists.</p>
+
+    <div class="tags"><span>three.js</span><span>furniture</span><span>LiDAR scan</span><span>robot vacuum</span><span>no dependencies at runtime</span></div>
+
+    <h3 lang="pl">Jak powstała</h3>
+    <h3 lang="en">How it was made</h3>
+    <ul lang="pl">
+      <li>Dane: szkic odręczny, 3 zdjęcia, skan LiDAR (OBJ), wymiary robota i stacji z danych technicznych.</li>
+      <li>Ze skanu (przekroje i rozwinięcia ścian w Pythonie) odczytano drzwi, gniazdko i wysokość; skan pokazał też rozbieżność długości ściany (1551 vs 1622 mm), którą strona wyraźnie zaznacza.</li>
+      <li>Parametryczny model ławki z kontrolami i listą formatek; widok 3D w three.js spakowany esbuild – narzędzia z projektu „Gabinet”.</li>
+    </ul>
+    <ul lang="en">
+      <li>Inputs: a hand sketch, 3 photos, a LiDAR scan (OBJ), robot and dock dimensions from the spec sheet.</li>
+      <li>Door, outlet and ceiling height were read from the scan (mesh slices and wall unwraps in Python); the scan also revealed a wall-length mismatch (1551 vs 1622 mm), which the page flags.</li>
+      <li>A parametric bench model with checks and a cut list; 3D view in three.js bundled with esbuild – tooling reused from the “Gabinet” project.</li>
+    </ul>
+
+    <h3 lang="pl">Użyte narzędzia</h3>
+    <h3 lang="en">Tools used</h3>
+    <ul>
+      <li><b>Claude</b> (Anthropic, Claude Opus 5.5) in <b>Claude Code</b> – <span lang="pl">projekt, analiza skanu, kod, testy</span><span lang="en">design, scan analysis, code, testing</span></li>
+      <li><b>three.js 0.160</b> + <b>esbuild</b>, <b>Node.js</b>, <b>Python</b> (NumPy, Matplotlib, Pillow)</li>
+    </ul>
+
+    <p class="note" lang="pl">Uwaga: to koncepcja, nie dokumentacja wykonawcza. Przed cięciem zmierz ścianę ponownie i sprawdź, jak otwiera się pokrywa stacji. Opis: <a href="https://github.com/krzyszur/websites_open/blob/main/lawka-na-buty/README.md">lawka-na-buty/README.md</a>.</p>
+    <p class="note" lang="en">Note: a concept, not construction documentation. Re-measure the wall and check how the dock lid opens before cutting. Write-up: <a href="https://github.com/krzyszur/websites_open/blob/main/lawka-na-buty/README.md">lawka-na-buty/README.md</a>.</p>
+
+    <a class="open" href="lawka-na-buty/"><span lang="pl">Otwórz projekt</span><span lang="en">Open the project</span></a>
+  </article>
 </main>
 
 <footer>
