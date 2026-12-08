@@ -64,7 +64,7 @@ export function build(p0 = {}) {
   add({ id: 'K', name: 'Klapa nad stacją (2)', kind: 'lid', x: [x0, xm - 1.5], y: [p.strip + 2, D], z: [hp, H], hinge: { y: p.strip + 1, z: H } });
   const cushion = 50;
   add({ id: 'S', name: p.front === 'drop' ? 'Siedzisko nad rusztem' : 'Siedzisko-klapa nad rusztem', kind: 'top', x: [xm + 1.5, xR], y: p.front === 'drop' ? [0, D] : [2, D], z: [hp, H], round: 20, hinge: p.front === 'drop' ? null : { y: 1, z: H } });
-  { const S = parts.find((q) => q.id === 'S'); add({ id: 'PD', name: 'Poducha na rzep', kind: 'cushion', x: [S.x[0] + 8, S.x[1] - 8], y: [10, D - 8], z: [H, H + cushion] }); }
+  { const S = parts.find((q) => q.id === 'S'); add({ id: 'PD', name: 'Poducha na rzep (cała długość)', kind: 'cushion', x: [x0 + 5, xR - 5], y: [10, D - 8], z: [H, H + cushion] }); }
   // --- ruszt (3) z rurek nierdzewnych ---
 
   const rackLen = xr1 - xr0 + 20; // rurki wchodzą po 10 mm w otwory w przegrodzie i boku
@@ -130,6 +130,7 @@ ok(p.D - p.t - (g.stBack + STATION.dWithRobot) >= 4, 'Stacja + robot za frontem'
   ok(shoe >= 200, 'Wysokość na buty nad rusztem', `${shoe} mm`, 'mieszczą się półbuty, sneakersy i botki do ok. 28 cm; wysokie kozaki – nie');
   ok(p.doorBot - ROBOT.h >= 40, 'Szczelina pod frontem sekcji z butami', `${p.doorBot} mm (robot ${ROBOT.h} mm)`, 'robot wjeżdża pod ruszt od frontu i myje podłogę, na którą spada brud z butów');
   const fh = g.hp - 2 - p.doorBot;
+  ok(true, 'Poducha na całą długość', `${Math.round(g.L - 10)} mm, podnosi się z klapą z butami`, 'kolejność: najpierw klapa z butami (z poduchą), potem klapa stacji; siłowniki klapy z butami dobierz z zapasem na masę poduchy (ok. 1,5–2 kg)');
   ok(true, 'Komora z butami – otwierana od góry', p.front === 'drop' ? `front opada do poziomu, wystaje ${fh} mm przed ławkę na wys. ${p.doorBot} mm` : `siedzisko podnosi się do ${p.lidDeg}° jak klapa stacji, front stały`, p.front === 'drop' ? 'zawiasy dolne do klap opadających + rozpórka z hamulcem; otwarty front może służyć jako półka do odstawienia butów; komora stacji otwiera się klapą od góry' : 'zawias fortepianowy na górnej krawędzi plecków + 2 siłowniki gazowe (klapa ok. 6–7 kg); buty wkłada się od góry; nic nie wystaje w przejście');
   const pairs = Math.floor((Math.abs(g.xr1 - g.xr0)) / 190);
   ok(pairs >= 3, 'Pojemność rusztu', `${pairs} ${pairs > 1 && pairs < 5 ? 'pary' : 'par'} (ok. 19 cm na parę)`, `ruszt ${Math.abs(g.xr1 - g.xr0).toFixed(0)} × ${(p.D - 75)} mm`);
@@ -173,7 +174,7 @@ function cutList(g) {
   r('Klapa z butami (siedzisko)', L(by('S')), p.D, p.T, 1, top, (g.p.variant === 'A' ? 'narożnik od strony przejścia R20, krawędzie fazowane 2 mm' : 'krawędzie fazowane 2 mm (R20 na narożniku klapy od strony przejścia)') + (g.p.front === 'drop' ? '' : '; podnoszone: zawias fortepianowy na górnej krawędzi plecków + 2 siłowniki gazowe, uchwyt-wpust z przodu'));
   if (by('BS')) r('Pas stały nad stacją', L(by('BS')), p.strip, p.T, 1, top, 'tu przykręcone zawiasy klapy');
   r('Klapa nad stacją', L(by('K')), Wd(by('K')), p.T, 1, top, 'wyfrezowany uchwyt na palce w krawędzi przedniej; 2 siłowniki gazowe');
-  r('Poducha na rzep', L(by('PD')), Wd(by('PD')), 50, 1, 'pianka HR 50 mm + tkanina obiciowa', 'jedna poducha na klapie z butami; rzep (taśma 50 mm) przyklejony/przypięty do klapy i spodu poduchy');
+  r('Poducha na rzep', L(by('PD')), Wd(by('PD')), 50, 1, 'pianka HR 50 mm + tkanina obiciowa', 'jedna poducha na całą długość ławki, przypięta rzepem (taśma 50 mm) tylko do klapy z butami – podnosi się razem z nią; nad stacją tylko leży na klapie. Obie klapy mają wspólną oś zawiasów, więc poducha nie zahacza o klapę stacji. Do serwisu stacji najpierw podnieś klapę z butami (razem z poduchą), potem klapę stacji');
   const steel = [];
   steel.push({ name: 'Siłownik gazowy do klap (sprężyna gazowa z okuciami)', len: '—', n: 4, note: '2 × klapa stacji (ok. 60–80 N), 2 × klapa z butami (ok. 100–120 N, z poduchą); dobór siły u dostawcy' });
   steel.push({ name: 'Kątownik meblowy ukryty (opcjonalnie)', len: '—', n: 2, note: 'tylko jeśli chcesz zablokować przesuwanie po płytkach; ławka nie wymaga kotwienia' });

@@ -510,8 +510,8 @@ function renderPanel() {
 // ---------- UI ----------
 function rebuild() { G = build(state); buildRoom(); buildBench(); renderPanel(); }
 document.querySelectorAll('input[name=variant]').forEach((r) => r.addEventListener('change', (e) => { state.variant = e.target.value; rebuild(); }));
-$('cLid').addEventListener('change', (e) => { state.lid = e.target.checked; });
-$('cDoor').addEventListener('change', (e) => { state.door = e.target.checked; });
+$('cLid').addEventListener('change', (e) => { state.lid = e.target.checked; if (state.lid && !state.door) { state.door = true; $('cDoor').checked = true; } });
+$('cDoor').addEventListener('change', (e) => { state.door = e.target.checked; if (!state.door && state.lid) { state.lid = false; $('cLid').checked = false; } }); // poducha leży też na klapie stacji
 document.querySelectorAll('input[name=front]').forEach((r) => r.addEventListener('change', (e) => { state.front = e.target.value; rebuild(); }));
 $('lenv').addEventListener('change', (e) => { state.len = Math.max(800, Math.min(state.wall - 7, +e.target.value || DEF.len)); rebuild(); });
 $('cRobot').addEventListener('change', (e) => { state.robotOut = e.target.checked; });
