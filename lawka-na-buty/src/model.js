@@ -12,7 +12,7 @@ export const SITE = {
   ceiling: 2830,
   doorLeft: { y0: 620, y1: 1420, h: 2150 },  // drzwi w lewej ścianie, zawias przy narożniku (skan ±20 mm)
   outletFromCorner: 225, outletZ: 290, outletSize: 85, // gniazdko: środek 225 mm od narożnika zewn., wys. środka 290 mm (skan ±30 mm)
-  skirting: { h: 70, t: 15 },     // listwa przypodłogowa (przyjęte, sprawdzić)
+  skirting: { h: 80, t: 15 },     // listwa przypodłogowa 80×15 (pomiar właściciela)
   passageFront: null,
 };
 
@@ -35,6 +35,7 @@ export const DEF = {
   rod: 12,               // rurka nierdzewna Ø12×1
   rodPitch: 30,          // rozstaw prętów
   doorBot: 160,          // dolna krawędź drzwiczek = górna krawędź szczeliny dla robota
+  skirtGap: 5,           // luz technologiczny podcięcia nad i przed listwą
   apronB: 80,            // listwa tylna (mocowana do ściany)
 };
 
@@ -47,10 +48,11 @@ export function build(p0 = {}) {
   const parts = [];
   const add = (o) => (parts.push(o), o);
   // --- korpus (rysowane dla wariantu A, potem lustrzane dla B) ---
-  add({ id: 'P1', name: 'Bok przy stacji (zewn.)', kind: 'panel', x: [x0, x0 + t], y: [0, D], z: [0, hp] });
+  const notch = { y: SITE.skirting.t + p.skirtGap, z: SITE.skirting.h + p.skirtGap }; // podcięcie boków na listwę przy tylnej ścianie
+  add({ id: 'P1', name: 'Bok przy stacji (zewn.)', kind: 'panel', x: [x0, x0 + t], y: [0, D], z: [0, hp], notch });
   const xs0 = x0 + t, xs1 = xs0 + Ws;   // światło komory stacji
   add({ id: 'P2', name: 'Przegroda wisząca stacja / buty', kind: 'panel', x: [xs1, xs1 + t], y: [t, D - t], z: [p.partBot, hp] });
-  add({ id: 'P3', name: 'Bok przy ruszcie (zewn.)', kind: 'panel', x: [xR - t, xR], y: [0, D], z: [0, hp] });
+  add({ id: 'P3', name: 'Bok przy ruszcie (zewn.)', kind: 'panel', x: [xR - t, xR], y: [0, D], z: [0, hp], notch });
   const xr0 = xs1 + t, xr1 = xR - t;    // światło sekcji z rusztem
   // jednolity front na całą długość między bokami – przechodzi przed przegrodą i usztywnia korpus jak belka
   add({ id: 'DF', name: 'Front jednolity (stały)', kind: 'door', fixed: true, x: [x0 + t, xR - t], y: [D - t, D], z: [p.doorBot, hp] });
@@ -122,6 +124,7 @@ ok(p.D - p.t - (g.stBack + STATION.dWithRobot) >= 4, 'Stacja + robot za frontem'
   ok(topGap >= 15, 'Stacja – luz nad stacją (klapa zamknięta)', `${topGap} mm`, `boki ${g.hp} mm, stacja ${STATION.h} mm`);
   ok(p.Ws >= ROBOT.w + 60 && p.doorBot - ROBOT.h >= 40, 'Wyjazd robota ze stacji', `szczelina ${p.Ws} × ${p.doorBot} mm, robot ${ROBOT.w} × ${ROBOT.h} mm`, 'front stacji zakryty, robot wyjeżdża szczeliną pod frontem; przed ostatecznym montażem sprawdź dokowanie z założonym frontem (sygnał naprowadzania idzie nisko, przez szczelinę)');
   ok(true, 'Przegroda wisząca – podparcie', 'front jednolity + plecy + listwa nośna', 'przegroda nie sięga podłogi i kończy się równo z frontem; jest wklejona na kołki Ø8 między front a plecy, a od góry podpiera siedzisko');
+  ok(p.skirtGap >= 3, 'Podcięcie boków na listwę przypodłogową', `${SITE.skirting.t + p.skirtGap} × ${SITE.skirting.h + p.skirtGap} mm`, `listwa ${SITE.skirting.h}×${SITE.skirting.t} mm + ${p.skirtGap} mm luzu technologicznego (nierówna ściana i podłoga, silikon/akryl na listwie, praca drewna); boki dosuwają się do samej ściany. Przegroda (od ${p.partBot} mm) i plecy (od ${p.rackTop - p.rod - 8} mm) są nad listwą – nie wymagają podcięcia`);
   ok(true, 'Sztywność bez mocowania do ściany', 'skrzynia: 2 boki + front + plecy', `plecy (deska ${18} mm od rusztu do góry, od boku do boku) i jednolity front tworzą z bokami zamkniętą skrzynię; tylna krawędź obu klap opiera się na plecach, więc ławka nie musi być kotwiona do ściany. Pod rusztem plecy nie schodzą – robot ma tam wolną drogę, a listwa przypodłogowa nie przeszkadza`);
   ok(p.partBot - ROBOT.h >= 30, 'Przejazd pod przegrodą', `${p.partBot} mm (robot ${ROBOT.h} mm)`, 'przegroda bez nóżki – robot przejeżdża ze stacji prosto pod ruszt, nie musi wyjeżdżać przed ławkę');
   const underMid = g.zFlatBot;
@@ -165,7 +168,7 @@ function cutList(g) {
   const r = (name, a, b, th, n, mat, note = '') => rows.push({ name, a: Math.round(a), b: Math.round(b), th, n, mat, note });
   const mat = 'jasne drewno lite (jesion / klon / buk), klejone na szerokość, olej-wosk bezbarwny 18';
   const top = 'jasne drewno lite (ten sam gatunek) 28';
-  r('Boki zewnętrzne', by('P1').z[1], p.D, 18, 2, mat, `wycięcie ${SITE.skirting.t + 5}×${SITE.skirting.h + 5} z tyłu u dołu na listwę`);
+  r('Boki zewnętrzne', by('P1').z[1], p.D, 18, 2, mat, `podcięcie z tyłu u dołu ${by('P1').notch.y}×${by('P1').notch.z} mm (gł. × wys.) na listwę ${SITE.skirting.h}×${SITE.skirting.t} – w tym ${p.skirtGap} mm luzu; krawędzie podcięcia złamane/fazowane`);
   r('Przegroda wisząca stacja / buty', Hh(by('P2')), p.D - 2 * p.t, 18, 1, mat, `bez nóżki – dolna krawędź ${p.partBot} mm nad podłogą; 15 otworów Ø12 gł. 10 mm na rurki; w wariancie A otwór Ø30 na kabel z tyłu u góry`);
   const hw = 'zawiasy dolne do klapy opadającej + rozpórka z hamulcem';
   r('Front jednolity (stały)', L(by('DF')), Hh(by('DF')), 18, 1, mat, `jedna deska klejona, słoje poziomo, gładki bez otworów; wpuszczany między boki, przed przegrodą; dolna krawędź ${p.doorBot} mm nad podłogą (szczelina dla robota); klej + kołki Ø8 do boków i przegrody`);

@@ -33,7 +33,7 @@ Claude (Anthropic, Claude Opus 5.5) w Claude Code · three.js 0.160 · esbuild �
 - Pozycje drzwi i gniazdka ze skanu (±20–30 mm); kierunek otwierania drzwi nieznany (przy otwieraniu do przedpokoju zostaje 120 mm luzu).
 - Kształt stacji odwzorowany ze zdjęcia producenta (proporcje przybliżone); długość przewodu stacji nie sprawdzona.
 - Dokowanie przy zakrytym froncie (robot wjeżdża szczeliną 160 mm) i wilgoć przy suszeniu mopów – sprawdzić z robotem przed ostatecznym montażem.
-- Listwa przypodłogowa 15 × 70 mm przyjęta.
+- Listwa przypodłogowa 80 × 15 mm; boki mają z tyłu u dołu podcięcie 20 × 85 mm (5 mm luzu technologicznego).
 - To koncepcja do rozmowy ze stolarzem / ślusarzem, nie dokumentacja wykonawcza; brak obliczeń wytrzymałościowych poza oszacowaniem ugięcia prętów.
 
 ### Budowanie

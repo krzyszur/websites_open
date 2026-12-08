@@ -151,7 +151,10 @@ function buildBench() {
   benchGroup = new THREE.Group(); doorPivots = []; seatPivot = null;
   const g = G;
   for (const q of g.parts) {
-    if (q.kind === 'panel') benchGroup.add(box(q.x, q.y, q.z, M.body));
+    if (q.kind === 'panel' && q.notch) { // bok z podcięciem na listwę przypodłogową
+      benchGroup.add(box(q.x, [q.y[0], q.y[0] + q.notch.y], [q.notch.z, q.z[1]], M.body));
+      benchGroup.add(box(q.x, [q.y[0] + q.notch.y, q.y[1]], q.z, M.body));
+    } else if (q.kind === 'panel') benchGroup.add(box(q.x, q.y, q.z, M.body));
     else if (q.kind === 'door') {
       // wersja A: zawias u dołu (opada jak drzwi zmywarki); wersja B: zawias u góry (klapa do góry)
       const pv = new THREE.Group(), zh = q.z[0];
@@ -401,6 +404,14 @@ function svgFront(g) {
   return s + '</svg>';
 }
 
+function sidePoly(g, X, Y, sc) {
+  // bok w przekroju (w tle) z podcięciem na listwę + wymiar podcięcia
+  const D = g.p.D, hp = g.hp, n = g.parts.find((q) => q.id === 'P1').notch;
+  const pts = [[0, hp], [D, hp], [D, 0], [n.y, 0], [n.y, n.z], [0, n.z]];
+  let s = `<polygon class="pnl" points="${pts.map(([y, z]) => `${X(y)},${Y(z)}`).join(' ')}" opacity=".25"/>`;
+  s += `<text x="${X(n.y) + 3}" y="${Y(n.z / 2)}" class="dt" fill="#555">podcięcie ${n.y}×${n.z}</text>`;
+  return s;
+}
 function svgSection(g, where) {
   // przekrój poprzeczny (y-z): przez ruszt lub przez stację
   const p = g.p, D = p.D, H = p.H, sc = 0.5;
@@ -413,7 +424,7 @@ function svgSection(g, where) {
   const dimV = (y, z1, z2, t) => `<line class="dm" x1="${X(y)}" y1="${Y(z1)}" x2="${X(y)}" y2="${Y(z2)}"/><text x="${X(y) + 4}" y="${(Y(z1) + Y(z2)) / 2 + 3}" class="dt">${t}</text>`;
   const dimH = (y1, y2, z, t) => `<line class="dm" x1="${X(y1)}" y1="${Y(z)}" x2="${X(y2)}" y2="${Y(z)}"/><text x="${(X(y1) + X(y2)) / 2}" y="${Y(z) - 3}" text-anchor="middle" class="dt">${t}</text>`;
   if (where === 'rack') {
-    s += `<rect class="pnl" x="${X(0)}" y="${Y(g.hp)}" width="${D * sc}" height="${g.hp * sc}" opacity=".25"/>`;
+    s += sidePoly(g, X, Y, sc);
     if (p.front === 'drop') s += `<rect class="oak" x="${X(0)}" y="${Y(H)}" width="${D * sc}" height="${p.T * sc}"/>`;
     else {
       const ang = THREE.MathUtils.degToRad(LID_DEG), L = D - 2;
@@ -433,7 +444,7 @@ function svgSection(g, where) {
   } else {
     const ang = THREE.MathUtils.degToRad(LID_DEG);
     const hy = p.strip + 1, hz = H;
-    s += `<rect class="pnl" x="${X(0)}" y="${Y(g.hp)}" width="${D * sc}" height="${g.hp * sc}" opacity=".25"/>`;
+    s += sidePoly(g, X, Y, sc);
     const b0 = g.stBack;
     s += `<path class="stn" d="M${X(b0)} ${Y(0)} L${X(b0 + STATION.d)} ${Y(0)} L${X(b0 + STATION.d)} ${Y(12)} L${X(b0 + 100)} ${Y(12)} L${X(b0 + 100)} ${Y(152)} L${X(b0 + 330)} ${Y(152)} L${X(b0 + 335)} ${Y(STATION.h)} L${X(b0)} ${Y(STATION.h)} Z"/>`;
     s += `<rect x="${X(b0 + 99)}" y="${Y(ROBOT.h + 12)}" width="${ROBOT.d * sc}" height="${ROBOT.h * sc}" rx="4" fill="#fafafa" stroke="#888"/>`;
