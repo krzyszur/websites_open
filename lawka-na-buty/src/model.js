@@ -23,7 +23,7 @@ export const DEF = {
   gapL: 5,               // szczelina przy narożniku wewn. (docięcie/scribe)
   gapR: 2,               // od narożnika zewnętrznego
   D: 520,                // głębokość (stacja 40 mm od ściany + 456 + szczelina + front 18)
-  front: 'drop',         // fronty: 'drop' – wersja A, opadające jak drzwi zmywarki; 'lift' – wersja B, klapa podnoszona do góry
+  front: 'drop',         // komora z butami: 'drop' – wersja A, front opada jak drzwi zmywarki; 'lift' – wersja B, siedzisko podnoszone jak klapa stacji
   H: 500,                // wysokość siedziska
   t: 18,                 // płyta korpusu
   T: 28,                 // blat (siedzisko, klapa)
@@ -51,8 +51,8 @@ export function build(p0 = {}) {
   add({ id: 'P2', name: 'Przegroda stacja / ruszt', kind: 'panel', x: [xs1, xs1 + t], y: [0, D], z: [0, hp] });
   add({ id: 'P3', name: 'Bok przy ruszcie (zewn.)', kind: 'panel', x: [xR - t, xR], y: [0, D], z: [0, hp] });
   const xr0 = xs1 + t, xr1 = xR - t;    // światło sekcji z rusztem
-  add({ id: 'DS', name: 'Front komory stacji', kind: 'door', x: [xs0 + 2, xs1 - 2], y: [D - t, D], z: [p.doorBot, hp - 2] });
-  add({ id: 'DR', name: 'Front sekcji z butami', kind: 'door', x: [xr0 + 2, xr1 - 2], y: [D - t, D], z: [p.doorBot, hp - 2] });
+  add({ id: 'DS', name: 'Front komory stacji (stały)', kind: 'door', fixed: true, x: [xs0 + 2, xs1 - 2], y: [D - t, D], z: [p.doorBot, hp - 2] });
+  add({ id: 'DR', name: 'Front komory z butami', kind: 'door', fixed: p.front !== 'drop', x: [xr0 + 2, xr1 - 2], y: [D - t, D], z: [p.doorBot, p.front === 'drop' ? hp - 2 : hp] });
   add({ id: 'AB', name: 'Listwa tylna (kotwiona do ściany)', kind: 'panel', x: [xr0, xr1], y: [0, t], z: [hp - p.apronB, hp] });
   add({ id: 'CL', name: 'Listwa nośna siedziska na przegrodzie', kind: 'panel', x: [xr0, xr0 + t], y: [t, D - t], z: [hp - 40, hp] });
   // --- blaty ---
@@ -60,7 +60,7 @@ export function build(p0 = {}) {
   if (p.strip > 0) add({ id: 'BS', name: 'Pas stały nad stacją (pod zawiasy)', kind: 'top', x: [x0, xm - 1.5], y: [0, p.strip], z: [hp, H] });
   add({ id: 'LW', name: 'Listwa przyścienna pod zawias klapy', kind: 'panel', x: [xs0, xs1], y: [0, t], z: [hp - 20, hp] });
   add({ id: 'K', name: 'Klapa nad stacją (2)', kind: 'lid', x: [x0, xm - 1.5], y: [p.strip + 2, D], z: [hp, H], hinge: { y: p.strip + 1, z: H } });
-  add({ id: 'S', name: 'Siedzisko nad rusztem', kind: 'top', x: [xm + 1.5, xR], y: [0, D], z: [hp, H], round: 20 });
+  add({ id: 'S', name: p.front === 'drop' ? 'Siedzisko nad rusztem' : 'Siedzisko-klapa nad rusztem', kind: 'top', x: [xm + 1.5, xR], y: p.front === 'drop' ? [0, D] : [2, D], z: [hp, H], round: 20, hinge: p.front === 'drop' ? null : { y: 1, z: H } });
   // --- ruszt stalowy (3), wyjmowany ---
   const angle = 30, at = 3, flatH = 4;
   const rackLen = xr1 - xr0 - 4;
@@ -125,7 +125,7 @@ ok(p.D - p.t - (g.stBack + STATION.dWithRobot) >= 4, 'Stacja + robot za frontem'
   ok(shoe >= 200, 'Wysokość na buty nad rusztem', `${shoe} mm`, 'mieszczą się półbuty, sneakersy i botki do ok. 28 cm; wysokie kozaki – nie');
   ok(p.doorBot - ROBOT.h >= 40, 'Szczelina pod frontem sekcji z butami', `${p.doorBot} mm (robot ${ROBOT.h} mm)`, 'robot wjeżdża pod ruszt od frontu i myje podłogę, na którą spada brud z butów');
   const fh = g.hp - 2 - p.doorBot;
-  ok(true, p.front === 'drop' ? 'Fronty – wersja A (jak zmywarka)' : 'Fronty – wersja B (klapa do góry)', p.front === 'drop' ? `opadają do poziomu, wystają ${fh} mm przed ławkę na wys. ${p.doorBot} mm` : `podnoszą się do ok. 100°, wystają ok. ${fh} mm przed ławkę pod krawędzią siedziska`, p.front === 'drop' ? 'zawiasy dolne do klap opadających + rozpórka z hamulcem; otwarty front można zostawić jako półkę do odstawienia butów' : 'podnośnik do małych klap (np. typu „lift-up”, montaż pod blatem); klapa zostaje w górze, ale wystaje na wysokości siedzenia – zamykaj przed siadaniem');
+  ok(true, p.front === 'drop' ? 'Komora z butami – wersja A (front jak zmywarka)' : 'Komora z butami – wersja B (siedzisko do góry)', p.front === 'drop' ? `front opada do poziomu, wystaje ${fh} mm przed ławkę na wys. ${p.doorBot} mm` : `siedzisko podnosi się do ${p.lidDeg}° jak klapa stacji, front stały`, p.front === 'drop' ? 'zawiasy dolne do klap opadających + rozpórka z hamulcem; otwarty front może służyć jako półka do odstawienia butów; komora stacji otwiera się klapą od góry' : 'zawias fortepianowy na listwie tylnej + 2 podnośniki z hamulcem (klapa ok. 6–7 kg); buty wkłada się od góry; nic nie wystaje w przejście');
   const pairs = Math.floor((Math.abs(g.xr1 - g.xr0)) / 190);
   ok(pairs >= 3, 'Pojemność rusztu', `${pairs} ${pairs > 1 && pairs < 5 ? 'pary' : 'par'} (ok. 19 cm na parę)`, `ruszt ${Math.abs(g.xr1 - g.xr0).toFixed(0)} × ${(p.D - 75)} mm`);
   ok(SITE.doorLeft.y0 - p.D >= 80, 'Drzwi w lewej ścianie', `${SITE.doorLeft.y0 - p.D} mm między frontem ławki a skrzydłem`, `zawias drzwi ok. ${SITE.doorLeft.y0} mm od narożnika – skrzydło nie zahacza o ławkę (±20 mm, skan)`);
@@ -160,12 +160,12 @@ function cutList(g) {
   const mat = 'sklejka brzozowa / MDF lakier. 18';
   r('Boki zewnętrzne', by('P1').z[1], p.D, 18, 2, mat, `wycięcie ${SITE.skirting.t + 5}×${SITE.skirting.h + 5} z tyłu u dołu na listwę`);
   r('Przegroda stacja / ruszt', by('P2').z[1], p.D, 18, 1, mat, 'wycięcie na listwę; w wariancie A otwór Ø30 na kabel z tyłu u góry');
-  const hw = p.front === 'drop' ? 'zawiasy dolne do klapy opadającej + rozpórka z hamulcem' : 'zawiasy górne + podnośnik do klapy';
-  r('Front komory stacji', L(by('DS')), Hh(by('DS')), 18, 1, 'MDF lakier. / dąb 18', `wpuszczany, ${hw}, dolna krawędź ${p.doorBot} mm nad podłogą (szczelina dla robota), otwory wentylacyjne u góry`);
-  r('Front sekcji z butami', L(by('DR')), Hh(by('DR')), 18, 1, 'MDF lakier. / dąb 18', `jak front stacji: ${hw}`);
+  const hw = 'zawiasy dolne do klapy opadającej + rozpórka z hamulcem';
+  r('Front komory stacji (stały)', L(by('DS')), Hh(by('DS')), 18, 1, 'MDF lakier. / dąb 18', `wpuszczany, przykręcony od środka do boków, dolna krawędź ${p.doorBot} mm nad podłogą (szczelina dla robota), otwory wentylacyjne u góry`);
+  r(p.front === 'drop' ? 'Front komory z butami (opadający)' : 'Front komory z butami (stały)', L(by('DR')), Hh(by('DR')), 18, 1, 'MDF lakier. / dąb 18', p.front === 'drop' ? `${hw}, uchwyt-wpust u góry, otwory wentylacyjne` : 'przykręcony do boków, podpiera przednią krawędź siedziska-klapy; otwory wentylacyjne u góry');
   r('Listwa tylna (do ściany)', L(by('AB')), p.apronB, 18, 1, mat, '3 kołki/wkręty w ścianę');
   r('Listwa nośna na przegrodzie', Wd(by('CL')), 40, 18, 1, mat, 'klej + wkręty');
-  r('Siedzisko', L(by('S')), p.D, p.T, 1, 'blat dąb lity 28', g.p.variant === 'A' ? 'narożnik od strony przejścia R20, krawędzie fazowane 2 mm' : 'krawędzie fazowane 2 mm (R20 na narożniku klapy od strony przejścia)');
+  r('Siedzisko', L(by('S')), p.D, p.T, 1, 'blat dąb lity 28', (g.p.variant === 'A' ? 'narożnik od strony przejścia R20, krawędzie fazowane 2 mm' : 'krawędzie fazowane 2 mm (R20 na narożniku klapy od strony przejścia)') + (g.p.front === 'drop' ? '' : '; podnoszone: zawias fortepianowy na listwie tylnej + 2 podnośniki z hamulcem, uchwyt-wpust z przodu'));
   if (by('BS')) r('Pas stały nad stacją', L(by('BS')), p.strip, p.T, 1, 'blat dąb lity 28', 'tu przykręcone zawiasy klapy');
   r('Listwa przyścienna pod zawias klapy', L(by('LW')), 20, 18, 1, mat, 'przykręcona do ściany i boków; na niej zawias fortepianowy klapy');
   r('Klapa nad stacją', L(by('K')), Wd(by('K')), p.T, 1, 'blat dąb lity 28', 'wyfrezowany uchwyt na palce w krawędzi przedniej');

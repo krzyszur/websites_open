@@ -5,7 +5,6 @@ import { build, SITE, STATION, ROBOT, DEF } from './model.js';
 
 // ---------- stan ----------
 const LID_DEG = DEF.lidDeg; // maks. kąt otwarcia klapy (zawias przy ścianie – przy 90° klapa staje pionowo)
-const DOOR_DEG = { drop: 90, lift: 100 };
 const state = { wall: DEF.wall, len: DEF.len, variant: 'A', front: DEF.front, lid: false, door: false, robotOut: false, shoes: true, dims: true, walls: 'full' };
 let G = build(state);
 
@@ -67,7 +66,7 @@ M.floor.map.repeat.set(1, 1);
 
 const root = new THREE.Group(); scene.add(root);
 function drop(grp) { if (!grp) return; grp.traverse((o) => { if (o.isCSS2DObject && o.element.parentNode) o.element.parentNode.removeChild(o.element); }); root.remove(grp); }
-let benchGroup, lidPivot, doorPivots = [], robot, shoesGroup, dimsGroup, roomGroup, cableGroup;
+let benchGroup, lidPivot, seatPivot, doorPivots = [], robot, shoesGroup, dimsGroup, roomGroup, cableGroup;
 let lidAngle = 0, doorAngle = 0, robotT = 0;
 
 function box(x, y, z, m, opts = {}) {
@@ -147,13 +146,13 @@ function stationBoxes(st) {
 }
 function buildBench() {
   drop(benchGroup);
-  benchGroup = new THREE.Group(); doorPivots = [];
+  benchGroup = new THREE.Group(); doorPivots = []; seatPivot = null;
   const g = G;
   for (const q of g.parts) {
     if (q.kind === 'panel') benchGroup.add(box(q.x, q.y, q.z, M.body));
     else if (q.kind === 'door') {
       // wersja A: zawias u dołu (opada jak drzwi zmywarki); wersja B: zawias u góry (klapa do góry)
-      const pv = new THREE.Group(), zh = state.front === 'drop' ? q.z[0] : q.z[1];
+      const pv = new THREE.Group(), zh = q.z[0];
       pv.position.copy(V(0, q.y[1], zh));
       const cx = (q.x[0] + q.x[1]) / 2, n = Math.max(3, Math.floor((q.x[1] - q.x[0]) / 110));
       pv.add(box(q.x, [q.y[0] - q.y[1], 0], [q.z[0] - zh, q.z[1] - zh], M.body));
@@ -162,11 +161,20 @@ function buildBench() {
         pv.add(box([sx - 4, sx + 4], [0, 1], [q.z[1] - zh - 140, q.z[1] - zh - 30], M.stDark, { cast: false }));
       }
       const gx = cx; // uchwyt-wpust przy krawędzi otwierania
-      const gz = state.front === 'drop' ? q.z[1] - zh - 12 : q.z[0] - zh + 2;
-      pv.add(box([gx - 60, gx + 60], [-12, 1], [gz, gz + 10], M.oakEnd, { cast: false }));
-      doorPivots.push(pv); benchGroup.add(pv);
+      if (!q.fixed) { const gz = q.z[1] - zh - 12; pv.add(box([gx - 60, gx + 60], [-12, 1], [gz, gz + 10], M.oakEnd, { cast: false })); doorPivots.push(pv); }
+      benchGroup.add(pv);
     }
-    else if (q.kind === 'top' && q.id === 'S') benchGroup.add(roundedTop(q.x, q.y, q.z, q.round, state.variant === 'A'));
+    else if (q.kind === 'top' && q.id === 'S') {
+      const m = roundedTop(q.x, q.y, q.z, q.round, state.variant === 'A');
+      if (!q.hinge) benchGroup.add(m);
+      else { // wersja B: siedzisko-klapa z zawiasem przy ścianie
+        seatPivot = new THREE.Group(); seatPivot.position.copy(V(0, q.hinge.y, q.hinge.z));
+        m.position.sub(seatPivot.position); seatPivot.add(m);
+        const gx = (q.x[0] + q.x[1]) / 2;
+        seatPivot.add(box([gx - 60, gx + 60], [q.y[1] - q.hinge.y - 14, q.y[1] - q.hinge.y + 1], [q.z[0] - q.hinge.z - 1, q.z[0] - q.hinge.z + 12], M.oakEnd, { cast: false }));
+        benchGroup.add(seatPivot);
+      }
+    }
     else if (q.kind === 'top') benchGroup.add(box(q.x, q.y, q.z, M.oak));
     else if (q.kind === 'lid') {
       lidPivot = new THREE.Group();
@@ -268,13 +276,13 @@ function buildDims() {
 
 function applyState(instant) {
   dimsGroup.visible = state.dims;
-  dimsGroup.traverse((q) => { if (q.isCSS2DObject) q.element.style.display = state.dims ? '' : 'none'; });
+  dimsGroup.traverse((q) => { if (q.isCSS2DObject) q.visible = state.dims; });
   shoesGroup.visible = state.shoes;
   if (instant) { lidAngle = state.lid ? 1 : 0; doorAngle = state.door ? 1 : 0; robotT = state.robotOut ? 1 : 0; }
   poseLid(); poseDoor(); poseRobot();
 }
 function poseLid() { if (lidPivot) lidPivot.rotation.x = -lidAngle * THREE.MathUtils.degToRad(LID_DEG); }
-function poseDoor() { const a = doorAngle * THREE.MathUtils.degToRad(DOOR_DEG[state.front]); for (const pv of doorPivots) pv.rotation.x = state.front === 'drop' ? a : -a; }
+function poseDoor() { for (const pv of doorPivots) pv.rotation.x = doorAngle * THREE.MathUtils.degToRad(90); if (seatPivot) seatPivot.rotation.x = -doorAngle * THREE.MathUtils.degToRad(LID_DEG); }
 function poseRobot() {
   if (!robot) return;
   const g = G, d = g.robotDock;
@@ -376,8 +384,14 @@ function svgSection(g, where) {
   const dimH = (y1, y2, z, t) => `<line class="dm" x1="${X(y1)}" y1="${Y(z)}" x2="${X(y2)}" y2="${Y(z)}"/><text x="${(X(y1) + X(y2)) / 2}" y="${Y(z) - 3}" text-anchor="middle" class="dt">${t}</text>`;
   if (where === 'rack') {
     s += `<rect class="pnl" x="${X(0)}" y="${Y(g.hp)}" width="${D * sc}" height="${g.hp * sc}" opacity=".25"/>`;
-    s += `<rect class="oak" x="${X(0)}" y="${Y(H)}" width="${D * sc}" height="${p.T * sc}"/>`;
-    s += `<rect class="dr" x="${X(D - 18)}" y="${Y(g.hp - 2)}" width="${18 * sc}" height="${(g.hp - 2 - p.doorBot) * sc}"/><text x="${X(D) + 3}" y="${Y(g.hp - 40)}" class="dt" fill="#555">drzwiczki</text>`;
+    if (p.front === 'drop') s += `<rect class="oak" x="${X(0)}" y="${Y(H)}" width="${D * sc}" height="${p.T * sc}"/>`;
+    else {
+      const ang = THREE.MathUtils.degToRad(LID_DEG), L = D - 2;
+      s += `<rect class="oak" x="${X(2)}" y="${Y(H)}" width="${L * sc}" height="${p.T * sc}" opacity=".35" stroke-dasharray="3 2"/>`;
+      const c = [[1, 0], [L, 0], [L, -p.T], [1, -p.T]].map(([dy, dz]) => [1 + dy * Math.cos(ang) - dz * Math.sin(ang), H + dy * Math.sin(ang) + dz * Math.cos(ang)]);
+      s += `<polygon class="oak" points="${c.map(([y, z]) => `${X(y)},${Y(z)}`).join(' ')}"/>`;
+    }
+    s += `<rect class="dr" x="${X(D - 18)}" y="${Y(p.front === 'drop' ? g.hp - 2 : g.hp)}" width="${18 * sc}" height="${((p.front === 'drop' ? g.hp - 2 : g.hp) - p.doorBot) * sc}"/><text x="${X(D) + 3}" y="${Y(g.hp - 40)}" class="dt" fill="#555">front</text>`;
     s += `<rect class="pnl" x="${X(0)}" y="${Y(g.hp)}" width="${18 * sc}" height="${p.apronB * sc}"/>`;
     for (const y of g.rods) s += `<circle cx="${X(y)}" cy="${Y(p.rackTop - 5)}" r="${5 * sc}" fill="#2c2f33"/>`;
     s += `<rect class="stl" x="${X(g.rods[0] - 15)}" y="${Y(g.zFlatBot + 4)}" width="${(g.rods[g.rods.length - 1] - g.rods[0] + 30) * sc}" height="${4 * sc}"/>`;
@@ -428,11 +442,11 @@ function svgPlan(g) {
   s += `<path d="M${X(g.robotDock.x)} ${Y(p.D + 40)} l0 ${200 * sc}" stroke="#2f6fed" stroke-width="2" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#2f6fed"/></marker></defs>`;
   s += `<text x="${X(g.robotDock.x) + 6}" y="${Y(p.D + 200)}" fill="#2f6fed">wyjazd robota</text>`;
   s += `<rect x="${X(g.outletX - 42)}" y="${Y(-8)}" width="${85 * sc}" height="${8 * sc}" fill="#2f7ee6"/>`;
-  for (const dq of g.parts.filter((q) => q.kind === 'door')) {
+  for (const dq of g.parts.filter((q) => q.kind === 'door' && !q.fixed)) {
     const fh = dq.z[1] - dq.z[0], x0d = Math.min(...dq.x), wd = Math.abs(dq.x[1] - dq.x[0]);
     s += `<rect x="${X(x0d)}" y="${Y(p.D)}" width="${wd * sc}" height="${fh * sc}" fill="none" stroke="#8b8f96" stroke-dasharray="4 3"/>`;
   }
-  s += `<text x="${X((g.x0 + g.xR) / 2)}" y="${Y(p.D + 330) + 8}" text-anchor="middle" fill="#666">otwarte fronty (${p.front === 'drop' ? 'opadające' : 'podniesione'})</text>`;
+  if (p.front === 'drop') s += `<text x="${X((g.x0 + g.xR) / 2)}" y="${Y(p.D + 330) + 8}" text-anchor="middle" fill="#666">otwarty front komory z butami</text>`;
   s += `<text x="${X(W / 2 + 250)}" y="${Y(p.D + 700)}" text-anchor="middle" fill="#666">przedpokój – wolna przestrzeń</text>`;
   s += `<text x="${X(W + 70)}" y="${Y(-90)}" fill="#666">→ wejście / korytarz</text>`;
   s += `<line class="dm" x1="${X(-60)}" y1="${Y(p.D)}" x2="${X(-60)}" y2="${Y(d.y0)}"/><text x="${X(-55)}" y="${Y((p.D + d.y0) / 2) + 3}" class="dt">${d.y0 - p.D}</text>`;

@@ -76,8 +76,8 @@ a{color:var(--acc)}
     <div id="stage"></div>
     <div class="hud">
       <div class="grp"><div class="seg"><label><input type="radio" name="variant" value="A" checked>stacja po lewej</label><label><input type="radio" name="variant" value="B">po prawej</label></div></div>
-      <div class="grp"><div class="seg"><label><input type="radio" name="front" value="drop" checked>A: fronty jak zmywarka</label><label><input type="radio" name="front" value="lift">B: klapy do góry</label></div></div>
-      <div class="grp"><label><input type="checkbox" id="cLid">klapa otwarta</label><label><input type="checkbox" id="cDoor">fronty otwarte</label><label><input type="checkbox" id="cRobot">robot sprząta</label><label><input type="checkbox" id="cShoes" checked>buty</label><label><input type="checkbox" id="cDim" checked>wymiary</label></div>
+      <div class="grp"><div class="seg"><label><input type="radio" name="front" value="drop" checked>A: front butów jak zmywarka</label><label><input type="radio" name="front" value="lift">B: siedzisko do góry</label></div></div>
+      <div class="grp"><label><input type="checkbox" id="cLid">klapa stacji otwarta</label><label><input type="checkbox" id="cDoor">komora butów otwarta</label><label><input type="checkbox" id="cRobot">robot sprząta</label><label><input type="checkbox" id="cShoes" checked>buty</label><label><input type="checkbox" id="cDim" checked>wymiary</label></div>
       <div class="grp"><button data-cam="persp">Perspektywa</button><button data-cam="front">Front</button><button data-cam="side">Z boku</button><button data-cam="top">Z góry</button><button data-cam="lid">Klapa</button>
         <label>ściany <select id="sWall"><option value="full">pełne</option><option value="low">niskie</option></select></label><button id="shot" title="Zapisz obraz PNG">PNG</button></div>
     </div>
@@ -90,11 +90,11 @@ a{color:var(--acc)}
     <div class="two">
       <div class="sk"><img src="img/szkic.jpg" alt="Szkic odręczny ławki: 1 – stacja, 2 – klapa, 3 – ruszt"></div>
       <div class="legend">
-        <b>1</b><span>Komora na stację dokującą – zakryta frontem, bez dna; robot wyjeżdża szczeliną 16 cm pod frontem.</span>
+        <b>1</b><span>Komora na stację dokującą – zakryta stałym frontem, bez dna; robot wyjeżdża szczeliną 16 cm pod frontem. Serwis stacji tylko od góry, przez klapę (2).</span>
         <b>2</b><span>Podnoszona klapa nad całą stacją (dąb 28 mm, zawias przy ścianie) – zbiorniki wody i worek wyjmuje się z góry stacji.</span>
         <b>3</b><span>Wyjmowany ruszt z prętów stalowych Ø10 za frontem – buty stoją na prętach, brud spada na podłogę. Pod frontem szczelina 16 cm: robot wjeżdża i myje podłogę pod rusztem.</span>
-        <b>A</b><span>Fronty opadające jak drzwi zmywarki (zawias u dołu).</span>
-        <b>B</b><span>Fronty podnoszone jak klapa nad stacją (zawias u góry).</span>
+        <b>A</b><span>Komora z butami otwierana frontem opadającym jak drzwi zmywarki (zawias u dołu).</span>
+        <b>B</b><span>Komora z butami otwierana od góry – siedzisko podnoszone jak klapa nad stacją; front stały.</span>
       </div>
     </div>
 
@@ -121,8 +121,9 @@ a{color:var(--acc)}
     <h3>Okucia i drobne</h3>
     <ul>
       <li>Zawias fortepianowy ok. 450 mm na listwie przyściennej + 2 podnośniki/kompasy do klap z hamulcem (klapa ok. 4,5 kg), ogranicznik na ok. 88°.</li>
-      <li>Fronty, wersja A (jak zmywarka): na każdy front 2 zawiasy dolne do klap opadających + rozpórka/podnośnik z hamulcem, uchwyt-wpust u góry, magnes.</li>
-      <li>Fronty, wersja B (klapa do góry): na każdy front zawiasy górne + mały podnośnik do klap montowany pod blatem, uchwyt-wpust u dołu.</li>
+      <li>Wersja A: front komory z butami na 2 zawiasach dolnych do klap opadających + rozpórka z hamulcem, uchwyt-wpust u góry, magnes.</li>
+      <li>Wersja B: siedzisko nad butami na zawiasie fortepianowym (listwa tylna) + 2 podnośniki z hamulcem, ogranicznik ok. 88°.</li>
+      <li>Front komory stacji (oba warianty) stały – przykręcony od środka do boków.</li>
       <li>Kątowniki montażowe do ściany (2 × bok, 3 × listwa tylna), kołki do betonu/cegły – <b>sprawdź przed wierceniem, czy nie ma przewodów nad gniazdkiem</b>.</li>
       <li>Konfirmaty lub kołki + klej do korpusu; blaty mocowane od spodu wkrętami w otworach owalnych (praca drewna).</li>
       <li>Stopki filcowe / ślizgi 2–3 mm pod boki (płytki) i maskownica silikonowa przy listwie.</li>
@@ -135,7 +136,7 @@ a{color:var(--acc)}
       <li>Skręć korpus (boki, przegroda, listwa tylna, listwa nośna, listwa przyścienna) – sprawdź przekątne.</li>
       <li>Dosuń do ściany (wycięcia na listwę przypodłogową), wypoziomuj, przykręć listwę tylną i boki kątownikami do ściany.</li>
       <li>Przykręć kątowniki aluminiowe pod ruszt, włóż ruszt (spawany: pręty na trzech płaskownikach).</li>
-      <li>Poprowadź kabel stacji, wstaw stację (30 mm od ściany), przykręć siedzisko, klapę (zawias + podnośniki) i oba fronty; ustaw szczelinę pod frontami 160 mm i sprawdź dokowanie robota z zamkniętym frontem.</li>
+      <li>Poprowadź kabel stacji, wstaw stację (30 mm od ściany), przykręć klapę stacji, siedzisko (w wersji B na zawiasie) i fronty; ustaw szczelinę pod frontami 160 mm i sprawdź dokowanie robota z zamkniętym frontem.</li>
       <li>Uruchom robota: dokowanie i wyjazd z komory, przejazd pod rusztem. W aplikacji możesz ustawić strefę „pod ławką” do częstszego mycia.</li>
     </ol>
 
