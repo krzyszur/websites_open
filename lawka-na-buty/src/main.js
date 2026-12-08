@@ -37,9 +37,9 @@ const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness
 
 function woodTexture() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
-  const g = c.getContext('2d'); g.fillStyle = '#c99c66'; g.fillRect(0, 0, 512, 128);
+  const g = c.getContext('2d'); g.fillStyle = '#e8d3b0'; g.fillRect(0, 0, 512, 128);
   for (let i = 0; i < 90; i++) {
-    const y = Math.random() * 128; g.strokeStyle = `rgba(${110 + Math.random() * 40},${70 + Math.random() * 25},${35},${0.12 + Math.random() * 0.18})`;
+    const y = Math.random() * 128; g.strokeStyle = `rgba(${110 + Math.random() * 40},${70 + Math.random() * 25},${35},${0.05 + Math.random() * 0.07})`;
     g.lineWidth = 0.6 + Math.random() * 1.6; g.beginPath(); g.moveTo(0, y);
     for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x / 60 + i) * 2.5 + (Math.random() - .5) * 1.5);
     g.stroke();
@@ -57,12 +57,13 @@ const M = {
   wall: mat(0xf3f3f1), wallSide: mat(0xebebe8), skirt: mat(0xffffff, { roughness: 0.5 }),
   door: mat(0xf7f7f5, { roughness: 0.5 }), doorLine: new THREE.LineBasicMaterial({ color: 0x9a9a9a }),
   floor: mat(0xffffff, { map: tileTexture(), roughness: 0.6 }),
-  body: mat(0xf4f2ee, { roughness: 0.55 }), oak: mat(0xffffff, { map: woodTexture(), roughness: 0.6 }),
-  oakEnd: mat(0xb88a55), steel: mat(0x2c2f33, { metalness: 0.6, roughness: 0.35 }), alu: mat(0xb9bec4, { metalness: 0.7, roughness: 0.35 }),
+  oak: mat(0xffffff, { map: woodTexture(), roughness: 0.6 }),
+  oakEnd: mat(0xc9ab80), steel: mat(0x2c2f33, { metalness: 0.6, roughness: 0.35 }), alu: mat(0xb9bec4, { metalness: 0.7, roughness: 0.35 }),
   st: mat(0xf4f4f2, { roughness: 0.4 }), st2: mat(0xe6e6e3, { roughness: 0.4 }), stDark: mat(0x1d1f22, { roughness: 0.3 }), robot: mat(0xf6f6f6, { roughness: 0.35 }),
   socket: mat(0xffffff, { roughness: 0.4 }), cable: mat(0x222222),
 };
 M.floor.map.repeat.set(1, 1);
+M.body = M.oak; // cała szafka z jasnego, jednolitego drewna litego
 
 const root = new THREE.Group(); scene.add(root);
 function drop(grp) { if (!grp) return; grp.traverse((o) => { if (o.isCSS2DObject && o.element.parentNode) o.element.parentNode.removeChild(o.element); }); root.remove(grp); }
@@ -271,6 +272,8 @@ function buildDims() {
   dimsGroup.add(dimLine(V(xs[0], D + 20, 220), V(xs[1], D + 20, 220), `${p.Ws} światło`));
   const xr = (Math.min(g.xr0, g.xr1) + Math.max(g.xr0, g.xr1)) / 2;
   dimsGroup.add(dimLine(V(xr, D + 20, 0), V(xr, D + 20, p.rackTop), `ruszt ${p.rackTop}`));
+  const xrr = [Math.min(g.xr0, g.xr1), Math.max(g.xr0, g.xr1)];
+  dimsGroup.add(dimLine(V(xrr[0], D + 20, 420), V(xrr[1], D + 20, 420), `komora na buty ${Math.round(xrr[1] - xrr[0])}`));
   root.add(dimsGroup);
 }
 
@@ -292,9 +295,9 @@ function poseRobot() {
   const yOut = g.p.D + 260, yUnder = 280;
   let x, y, rot;
   const ease = (u) => u * u * (3 - 2 * u);
-  if (t < 0.4) { const u = ease(t / 0.4); x = d.x; y = d.y + (yOut - d.y) * u; rot = 0; }
-  else if (t < 0.75) { const u = ease((t - 0.4) / 0.35); x = d.x + (xr - d.x) * u; y = yOut; rot = (xr > d.x ? -1 : 1) * Math.PI / 2 * Math.min(1, u * 3); }
-  else { const u = ease((t - 0.75) / 0.25); x = xr; y = yOut + (yUnder - yOut) * u; rot = Math.PI * (u > 0.2 ? 1 : 0.5) * (xr > d.x ? -1 : 1); }
+  // przegroda wisząca: robot jedzie ze stacji bokiem prosto pod ruszt
+  if (t < 0.15) { const u = ease(t / 0.15); x = d.x; y = d.y + 20 * u; rot = (xr > d.x ? -1 : 1) * Math.PI / 2 * u; }
+  else { const u = ease((t - 0.15) / 0.85); x = d.x + (xr - d.x) * u; y = d.y + 20 + (yUnder - d.y - 20) * u; rot = (xr > d.x ? -1 : 1) * Math.PI / 2; }
   robot.position.copy(V(x, y, 0)); robot.rotation.y = rot;
 }
 
@@ -364,7 +367,7 @@ function svgFront(g) {
   s += dim(0, W, H + 120, `ściana ${fmt(W)}`);
   s += dim(g.x0, g.xR, H + 80, `ławka ${fmt(g.L)}`);
   const xs = [Math.min(g.xs0, g.xs1), Math.max(g.xs0, g.xs1)], xr = [Math.min(g.xr0, g.xr1), Math.max(g.xr0, g.xr1)];
-  s += dim(xs[0], xs[1], -40, `${p.Ws}`); s += dim(xr[0], xr[1], -40, `${fmt(xr[1] - xr[0])}`);
+  s += dim(xs[0], xs[1], -40, `${p.Ws}`); s += dim(xr[0], xr[1], -40, `komora na buty ${fmt(xr[1] - xr[0])}`);
   const xe = W + 30;
   s += vdim(xe, 0, H, `${H}`); s += vdim(xr[0] + 30, 0, p.doorBot, `${p.doorBot} szczelina`);
   s += `<text x="${X(ox)}" y="${Y(SITE.outletZ + 60)}" text-anchor="middle" fill="#2f7ee6">gniazdko</text>`;
@@ -393,8 +396,7 @@ function svgSection(g, where) {
     }
     s += `<rect class="dr" x="${X(D - 18)}" y="${Y(p.front === 'drop' ? g.hp - 2 : g.hp)}" width="${18 * sc}" height="${((p.front === 'drop' ? g.hp - 2 : g.hp) - p.doorBot) * sc}"/><text x="${X(D) + 3}" y="${Y(g.hp - 40)}" class="dt" fill="#555">front</text>`;
     s += `<rect class="pnl" x="${X(0)}" y="${Y(g.hp)}" width="${18 * sc}" height="${p.apronB * sc}"/>`;
-    for (const y of g.rods) s += `<circle cx="${X(y)}" cy="${Y(p.rackTop - 5)}" r="${5 * sc}" fill="#2c2f33"/>`;
-    s += `<rect class="stl" x="${X(g.rods[0] - 15)}" y="${Y(g.zFlatBot + 4)}" width="${(g.rods[g.rods.length - 1] - g.rods[0] + 30) * sc}" height="${4 * sc}"/>`;
+    for (const y of g.rods) s += `<circle cx="${X(y)}" cy="${Y(p.rackTop - p.rod / 2)}" r="${p.rod / 2 * sc}" fill="#fff" stroke="#6b7280" stroke-width="1.5"/>`;
     s += `<rect x="${X(80)}" y="${Y(ROBOT.h)}" width="${ROBOT.d * sc}" height="${ROBOT.h * sc}" rx="4" fill="#fafafa" stroke="#888"/><text x="${X(80 + ROBOT.d / 2)}" y="${Y(ROBOT.h / 2) + 3}" text-anchor="middle" fill="#666">robot 90</text>`;
     s += `<path d="M${X(120)} ${Y(p.rackTop)} l0 ${-60 * sc} l${70 * sc} ${-10 * sc} l${190 * sc} 0 l${10 * sc} ${30 * sc} l${-5 * sc} ${40 * sc} z" fill="#7a4b2a" opacity=".6"/>`;
     for (let i = 0; i < 4; i++) s += `<line x1="${X(160 + i * 60)}" y1="${Y(p.rackTop - 15)}" x2="${X(165 + i * 60)}" y2="${Y(110)}" stroke="#a0784f" stroke-dasharray="2 4"/>`;
@@ -458,6 +460,7 @@ function renderPanel() {
   const g = G, p = g.p;
   $('metrics').innerHTML = [
     [`${fmt(g.L)} × ${p.D} × ${p.H}`, 'ławka: długość × głębokość × wysokość siedziska (mm)'],
+    [`${fmt(Math.abs(g.xr1 - g.xr0))} mm`, 'komora na buty w świetle (szerokość)'],
     [`${p.Ws} × ${g.hp} mm`, 'komora stacji w świetle (szer. × wys.)'],
     [`${p.rackTop} / ${g.zFlatBot} mm`, 'ruszt: góra prętów / prześwit dla robota'],
     [`${pairsTxt(Math.floor(Math.abs(g.xr1 - g.xr0) / 190))}`, `butów na ruszcie (${fmt(Math.abs(g.xr1 - g.xr0))} mm), za frontem`],

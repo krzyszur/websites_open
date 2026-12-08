@@ -5,7 +5,7 @@
 ## Polski
 
 ### Co to jest
-Interaktywny projekt ławki na buty do przedpokoju (ściana 1622 mm między narożnikiem wewnętrznym a zewnętrznym) z wbudowaną stacją dokującą robota **Roborock Saros 20 Flow**. Według szkicu właściciela: **(1)** komora na stację, **(2)** podnoszona klapa nad stacją do wymiany wody i worka, **(3)** ruszt ze stalowych prętów, na którym stoją buty – piasek i błoto spadają na podłogę, którą myje robot. Ławka nie zajmuje całej ściany (domyślnie 1100 mm), a komora stacji i sekcja z butami są zakryte frontami ze szczeliną 160 mm u dołu, przez którą robot wyjeżdża ze stacji i wjeżdża pod ruszt. Komora stacji ma front stały i otwiera się zawsze klapą od góry. Komora z butami w dwóch wersjach: **A** – front opadający jak drzwi zmywarki, **B** – siedzisko podnoszone jak klapa nad stacją (front stały).
+Interaktywny projekt ławki na buty do przedpokoju (ściana 1622 mm między narożnikiem wewnętrznym a zewnętrznym) z wbudowaną stacją dokującą robota **Roborock Saros 20 Flow**. Według szkicu właściciela: **(1)** komora na stację, **(2)** podnoszona klapa nad stacją do wymiany wody i worka, **(3)** ruszt ze stalowych prętów, na którym stoją buty – piasek i błoto spadają na podłogę, którą myje robot. Ławka nie zajmuje całej ściany (domyślnie 1194 mm, komora na buty 700 mm), a komora stacji i sekcja z butami są zakryte frontami ze szczeliną 160 mm u dołu, przez którą robot wyjeżdża ze stacji i wjeżdża pod ruszt. Komora stacji ma front stały i otwiera się zawsze klapą od góry. Komora z butami w dwóch wersjach: **A** – front opadający jak drzwi zmywarki, **B** – siedzisko podnoszone jak klapa nad stacją (front stały).
 
 ### Co robi strona
 - Model 3D (three.js): ściana, drzwi w lewej ścianie, gniazdko, listwy, ławka, stacja (kształt wg zdjęcia producenta), robot, buty. Animacja klapy stacji, otwierania komory z butami (wersja A i B) i wyjazdu robota pod ruszt.
@@ -17,7 +17,7 @@ Interaktywny projekt ławki na buty do przedpokoju (ściana 1622 mm między naro
 - Lista formatek (drewno), stali i okuć oraz kolejność montażu.
 
 ### Główne wymiary (stacja po lewej)
-Ławka 1100 × 520 × 500 mm (siedzisko na 500 mm), obok 517 mm wolnej ściany · komora stacji 440 × 472 mm w świetle (stacja 381 × 454 × 451, 40 mm od ściany, 6 mm luzu do frontu) · klapa na całą głębokość, zawias na listwie przyściennej, otwarcie do 88° – zbiorniki wyjmuje się pionowo z góry stacji · ruszt: 15 prętów Ø10 co ~30 mm, góra na 170 mm, 302 mm na buty, 3 pary · fronty 436 × 310 mm (stacja, stały) i 602 × 310 mm (buty; w wersji B stały, 312 mm) z otworami wentylacyjnymi, dolna krawędź na 160 mm – szczelina dla robota (89,8 mm).
+Ławka 1194 × 520 × 500 mm (siedzisko na 500 mm), obok 423 mm wolnej ściany · cała szafka z jasnego, jednolitego drewna litego (jesion / klon / buk) · komora stacji 440 × 472 mm w świetle (stacja 381 × 454 × 451, 40 mm od ściany), front stały ze szczeliną 160 mm · **komora na buty 700 mm w świetle** · przegroda między komorami bez nóżki – kończy się 140 mm nad podłogą, robot przejeżdża pod nią prosto pod ruszt · ruszt: 15 rurek nierdzewnych Ø12×1 (AISI 304) dł. 720 mm, końce osadzone w przegrodzie i boku, góra na 170 mm, 302 mm na buty, 3 pary · klapy (stacja i – w wersji B – siedzisko) na zawiasie przy ścianie z siłownikami gazowymi, otwarcie do 88°.
 
 ### Jak powstała
 1. **Dane wejściowe** od właściciela: szkic odręczny (JPG), 3 zdjęcia (HEIC, tylko do analizy – nie są publikowane), skan LiDAR (OBJ + tekstura), wymiary robota i stacji, długość ściany 1622 mm.
