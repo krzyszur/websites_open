@@ -58,7 +58,7 @@ const M = {
   door: mat(0xf7f7f5, { roughness: 0.5 }), doorLine: new THREE.LineBasicMaterial({ color: 0x9a9a9a }),
   floor: mat(0xffffff, { map: tileTexture(), roughness: 0.6 }),
   oak: mat(0xffffff, { map: woodTexture(), roughness: 0.6 }),
-  oakEnd: mat(0xc9ab80), steel: mat(0x2c2f33, { metalness: 0.6, roughness: 0.35 }), alu: mat(0xb9bec4, { metalness: 0.7, roughness: 0.35 }),
+  oakEnd: mat(0xc9ab80), steel: mat(0xc9cdd2, { metalness: 0.85, roughness: 0.25 }), fabric: mat(0xc9c3b8, { roughness: 1 }), strut: mat(0x2b2d30, { metalness: 0.5, roughness: 0.4 }), chrome: mat(0xe2e5e8, { metalness: 0.95, roughness: 0.15 }), alu: mat(0xb9bec4, { metalness: 0.7, roughness: 0.35 }),
   st: mat(0xf4f4f2, { roughness: 0.4 }), st2: mat(0xe6e6e3, { roughness: 0.4 }), stDark: mat(0x1d1f22, { roughness: 0.3 }), robot: mat(0xf6f6f6, { roughness: 0.35 }),
   socket: mat(0xffffff, { roughness: 0.4 }), cable: mat(0x222222),
 };
@@ -67,6 +67,7 @@ M.body = M.oak; // cała szafka z jasnego, jednolitego drewna litego
 
 const root = new THREE.Group(); scene.add(root);
 function drop(grp) { if (!grp) return; grp.traverse((o) => { if (o.isCSS2DObject && o.element.parentNode) o.element.parentNode.removeChild(o.element); }); root.remove(grp); }
+let struts = [];
 let benchGroup, lidPivot, seatPivot, doorPivots = [], robot, shoesGroup, dimsGroup, roomGroup, cableGroup;
 let lidAngle = 0, doorAngle = 0, robotT = 0;
 
@@ -157,10 +158,6 @@ function buildBench() {
       pv.position.copy(V(0, q.y[1], zh));
       const cx = (q.x[0] + q.x[1]) / 2, n = Math.max(3, Math.floor((q.x[1] - q.x[0]) / 110));
       pv.add(box(q.x, [q.y[0] - q.y[1], 0], [q.z[0] - zh, q.z[1] - zh], M.body));
-      for (let i = 0; i < n; i++) { // otwory wentylacyjne u góry frontu
-        const sx = cx + (i - (n - 1) / 2) * 70;
-        pv.add(box([sx - 4, sx + 4], [0, 1], [q.z[1] - zh - 140, q.z[1] - zh - 30], M.stDark, { cast: false }));
-      }
       const gx = cx; // uchwyt-wpust przy krawędzi otwierania
       if (!q.fixed) { const gz = q.z[1] - zh - 12; pv.add(box([gx - 60, gx + 60], [-12, 1], [gz, gz + 10], M.oakEnd, { cast: false })); doorPivots.push(pv); }
       benchGroup.add(pv);
@@ -187,6 +184,11 @@ function buildBench() {
       const grip = box([(q.x[0] + q.x[1]) / 2 - 60, (q.x[0] + q.x[1]) / 2 + 60], [q.y[1] - q.hinge.y - 14, q.y[1] - q.hinge.y + 1], [q.z[0] - q.hinge.z - 1, q.z[0] - q.hinge.z + 12], M.oakEnd, { cast: false });
       lidPivot.add(grip);
       benchGroup.add(lidPivot);
+    } else if (q.kind === 'cushion') {
+      const geo = new THREE.BoxGeometry((q.x[1] - q.x[0]) / 1000, (q.z[1] - q.z[0]) / 1000, (q.y[1] - q.y[0]) / 1000, 1, 1, 1);
+      const m = new THREE.Mesh(geo, M.fabric); m.castShadow = m.receiveShadow = true;
+      m.position.copy(V((q.x[0] + q.x[1]) / 2, (q.y[0] + q.y[1]) / 2, (q.z[0] + q.z[1]) / 2));
+      if (seatPivot) { m.position.sub(seatPivot.position); seatPivot.add(m); } else benchGroup.add(m);
     } else if (q.kind === 'rod') {
       const len = (q.x[1] - q.x[0]) / 1000;
       const c = new THREE.Mesh(new THREE.CylinderGeometry(DEF.rod / 2000, DEF.rod / 2000, len, 12), M.steel);
@@ -201,6 +203,20 @@ function buildBench() {
       benchGroup.add(box(xv, q.y, q.z, M.alu));
     }
   }
+  // siłowniki gazowe (po 2 na klapę) – punkt stały na boku/przegrodzie, punkt ruchomy pod klapą
+  struts = [];
+  const K = g.parts.find((q) => q.id === 'K'), S = g.parts.find((q) => q.id === 'S');
+  const xs = [Math.min(g.xs0, g.xs1), Math.max(g.xs0, g.xs1)], xr = [Math.min(g.xr0, g.xr1), Math.max(g.xr0, g.xr1)];
+  const mkStrut = (pivot, x, hinge) => {
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.2, 12), M.strut);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 8), M.chrome);
+    body.castShadow = true; benchGroup.add(body, rod);
+    struts.push({ pivot, base: V(x, 70, G.hp - 190), local: new THREE.Vector3(x / 1000, (-G.p.T - 8) / 1000, 230 / 1000), body, rod });
+  };
+  if (lidPivot) { mkStrut(lidPivot, xs[0] + 12, K.hinge); mkStrut(lidPivot, xs[1] - 12, K.hinge); }
+  if (seatPivot) { mkStrut(seatPivot, xr[0] + 14, S.hinge); mkStrut(seatPivot, xr[1] - 14, S.hinge); }
+  // kotwy w listwach przy ścianie (łby wkrętów)
+  for (const a of g.anchors) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.004, 12), M.chrome); c.rotation.x = Math.PI / 2; c.position.copy(V(a.x, G.p.t + 2, a.z)); benchGroup.add(c); }
   // stacja
   const st = g.station;
   const stG = new THREE.Group();
@@ -284,8 +300,18 @@ function applyState(instant) {
   if (instant) { lidAngle = state.lid ? 1 : 0; doorAngle = state.door ? 1 : 0; robotT = state.robotOut ? 1 : 0; }
   poseLid(); poseDoor(); poseRobot();
 }
-function poseLid() { if (lidPivot) lidPivot.rotation.x = -lidAngle * THREE.MathUtils.degToRad(LID_DEG); }
-function poseDoor() { for (const pv of doorPivots) pv.rotation.x = doorAngle * THREE.MathUtils.degToRad(90); if (seatPivot) seatPivot.rotation.x = -doorAngle * THREE.MathUtils.degToRad(LID_DEG); }
+function poseStruts() {
+  const up = new THREE.Vector3(0, 1, 0);
+  for (const s of struts) {
+    const end = s.local.clone().applyEuler(s.pivot.rotation).add(s.pivot.position);
+    const dir = end.clone().sub(s.base), len = dir.length(); dir.normalize();
+    const q = new THREE.Quaternion().setFromUnitVectors(up, dir);
+    s.body.quaternion.copy(q); s.body.position.copy(s.base).addScaledVector(dir, 0.1);
+    s.rod.quaternion.copy(q); s.rod.scale.set(1, len, 1); s.rod.position.copy(s.base).addScaledVector(dir, len / 2);
+  }
+}
+function poseLid() { if (lidPivot) lidPivot.rotation.x = -lidAngle * THREE.MathUtils.degToRad(LID_DEG); poseStruts(); }
+function poseDoor() { for (const pv of doorPivots) pv.rotation.x = doorAngle * THREE.MathUtils.degToRad(90); if (seatPivot) seatPivot.rotation.x = -doorAngle * THREE.MathUtils.degToRad(LID_DEG); poseStruts(); }
 function poseRobot() {
   if (!robot) return;
   const g = G, d = g.robotDock;
@@ -351,7 +377,8 @@ function svgFront(g) {
   const rc = g.robotDock; s += `<rect x="${X(rc.x - ROBOT.w / 2)}" y="${Y(ROBOT.h)}" width="${ROBOT.w * sc}" height="${ROBOT.h * sc}" rx="4" fill="#fafafa" stroke="#888"/>`;
   for (const q of g.parts) {
     if (q.kind === 'panel' && q.id !== 'AB' && q.id !== 'CL' && q.id !== 'LW') s += R(q, 'pnl');
-    if (q.kind === 'door') { s += R(q, 'dr'); for (let i = 0; i < 5; i++) { const sx = (q.x[0] + q.x[1]) / 2 + (i - 2) * 70; s += `<rect x="${X(sx - 4)}" y="${Y(q.z[1] - 30)}" width="${8 * sc}" height="${110 * sc}" rx="2" fill="#555"/>`; } }
+    if (q.kind === 'door') s += R(q, 'dr');
+    if (q.kind === 'cushion') s += `<rect x="${X(Math.min(...q.x))}" y="${Y(q.z[1])}" width="${Math.abs(q.x[1] - q.x[0]) * sc}" height="${(q.z[1] - q.z[0]) * sc}" rx="6" fill="#c9c3b8" stroke="#8a8478"/>`;
     if (q.kind === 'top' || q.kind === 'lid') s += R(q, 'oak');
     if (q.kind === 'flat' || q.kind === 'angle') s += R({ x: q.x, z: q.z }, 'stl');
   }

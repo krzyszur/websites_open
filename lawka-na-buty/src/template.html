@@ -76,8 +76,7 @@ a{color:var(--acc)}
     <div id="stage"></div>
     <div class="hud">
       <div class="grp"><div class="seg"><label><input type="radio" name="variant" value="A" checked>stacja po lewej</label><label><input type="radio" name="variant" value="B">po prawej</label></div></div>
-      <div class="grp"><div class="seg"><label><input type="radio" name="front" value="drop" checked>A: front butów jak zmywarka</label><label><input type="radio" name="front" value="lift">B: siedzisko do góry</label></div></div>
-      <div class="grp"><label><input type="checkbox" id="cLid">klapa stacji otwarta</label><label><input type="checkbox" id="cDoor">komora butów otwarta</label><label><input type="checkbox" id="cRobot">robot sprząta</label><label><input type="checkbox" id="cShoes" checked>buty</label><label><input type="checkbox" id="cDim" checked>wymiary</label></div>
+      <div class="grp"><label><input type="checkbox" id="cLid">klapa stacji otwarta</label><label><input type="checkbox" id="cDoor">klapa z butami otwarta</label><label><input type="checkbox" id="cRobot">robot sprząta</label><label><input type="checkbox" id="cShoes" checked>buty</label><label><input type="checkbox" id="cDim" checked>wymiary</label></div>
       <div class="grp"><button data-cam="persp">Perspektywa</button><button data-cam="front">Front</button><button data-cam="side">Z boku</button><button data-cam="top">Z góry</button><button data-cam="lid">Klapa</button>
         <label>ściany <select id="sWall"><option value="full">pełne</option><option value="low">niskie</option></select></label><button id="shot" title="Zapisz obraz PNG">PNG</button></div>
     </div>
@@ -90,11 +89,10 @@ a{color:var(--acc)}
     <div class="two">
       <div class="sk"><img src="img/szkic.jpg" alt="Szkic odręczny ławki: 1 – stacja, 2 – klapa, 3 – ruszt"></div>
       <div class="legend">
-        <b>1</b><span>Komora na stację dokującą – zakryta stałym frontem, bez dna; przegroda bez nóżki (kończy się 14 cm nad podłogą), więc robot przejeżdża pod nią prosto pod ruszt; robot wyjeżdża szczeliną 16 cm pod frontem. Serwis stacji tylko od góry, przez klapę (2).</span>
+        <b>1</b><span>Komora na stację dokującą – zakryta jednolitym, gładkim frontem na całą długość ławki, bez dna; przegroda bez nóżki (kończy się równo z dolną krawędzią frontu, 16 cm nad podłogą), więc robot przejeżdża pod nią prosto pod ruszt; robot wyjeżdża szczeliną 16 cm pod frontem. Serwis stacji tylko od góry, przez klapę (2).</span>
         <b>2</b><span>Podnoszona klapa nad całą stacją (drewno lite 28 mm, zawias przy ścianie, 2 siłowniki gazowe) – zbiorniki wody i worek wyjmuje się z góry stacji.</span>
         <b>3</b><span>Ruszt z rurek ze stali nierdzewnej Ø12 mocowanych końcami w przegrodzie i boku, komora 700 mm za frontem – buty stoją na prętach, brud spada na podłogę. Pod frontem szczelina 16 cm: robot wjeżdża i myje podłogę pod rusztem.</span>
-        <b>A</b><span>Komora z butami otwierana frontem opadającym jak drzwi zmywarki (zawias u dołu).</span>
-        <b>B</b><span>Komora z butami otwierana od góry – siedzisko podnoszone jak klapa nad stacją; front stały.</span>
+
       </div>
     </div>
 
@@ -121,15 +119,25 @@ a{color:var(--acc)}
     <h3>Okucia i drobne</h3>
     <ul>
       <li><b>Klapa stacji:</b> zawias fortepianowy ok. 450 mm na listwie przyściennej + 2 siłowniki gazowe (sprężyny gazowe do klap, ok. 60–80 N każdy, klapa ok. 4,5 kg), skok ograniczający otwarcie do ok. 88°.</li>
-      <li>Wersja A: front komory z butami na 2 zawiasach dolnych do klap opadających + rozpórka z hamulcem, uchwyt-wpust u góry, magnes.</li>
-      <li><b>Wersja B – siedzisko nad butami:</b> zawias fortepianowy ok. 700 mm na listwie tylnej + 2 siłowniki gazowe (ok. 100–120 N każdy, klapa ok. 7 kg), otwarcie do ok. 88°. Dobór siły siłowników sprawdź u dostawcy dla masy i wymiaru klapy.</li>
-      <li>Front komory stacji (oba warianty) stały – przykręcony od środka do boków.</li>
+      <li><b>Klapa z butami (siedzisko):</b> zawias fortepianowy ok. 700 mm na listwie tylnej + 2 siłowniki gazowe (ok. 100–120 N każdy, klapa ok. 7 kg), otwarcie do ok. 88°. Dobór siły siłowników sprawdź u dostawcy dla masy i wymiaru klapy.</li>
+      <li><b>Poducha:</b> jedna, pianka HR 50 mm w tkaninie obiciowej, mocowana do klapy z butami na rzep (taśma 50 mm wzdłuż krawędzi).</li>
       <li>Kątowniki montażowe do ściany (2 × bok, 3 × listwa tylna), kołki do betonu/cegły – <b>sprawdź przed wierceniem, czy nie ma przewodów nad gniazdkiem</b>.</li>
       <li><b>Materiał:</b> cała szafka z jasnego, jednolitego drewna litego (jesion, klon lub buk; płyty klejone z lameli na całą szerokość), wykończenie olej-wosk bezbarwny lub lakier wodny matowy.</li>
       <li><b>Ruszt:</b> 15 rurek nierdzewnych Ø12×1 (AISI 304), końce wsunięte po 10 mm w otwory w przegrodzie i boku – rurki wkłada się przy skręcaniu korpusu.</li>
       <li>Konfirmaty lub kołki + klej do korpusu; blaty mocowane od spodu wkrętami w otworach owalnych (praca drewna).</li>
       <li>Stopki filcowe / ślizgi 2–3 mm pod boki (płytki) i maskownica silikonowa przy listwie.</li>
       <li>Uchwyty kablowe pod siedziskiem, przelotki Ø30 w boku i przegrodzie, biała listwa kablowa 15×30 nad listwą przypodłogową (wariant A).</li>
+    </ul>
+
+    <h3>Połączenia i kotwy do ściany</h3>
+    <ul>
+      <li><b>Front jednolity = belka:</b> jedna deska na całą długość, wpuszczona między boki i przechodząca przed przegrodą; klej + kołki Ø8 co ok. 100 mm w boki i w przednią krawędź przegrody. Usztywnia korpus i niesie przegrodę.</li>
+      <li><b>Przegroda wisząca:</b> nie sięga podłogi; trzymają ją front (kołki + klej), listwa tylna i listwa przyścienna (kołki Ø8 + klej, ew. Domino 8×40) oraz listwa nośna pod siedziskiem.</li>
+      <li><b>Boki ↔ listwy tylne:</b> kołki Ø8 + klej lub konfirmaty z zaślepkami od zewnątrz; przy drewnie litym słoje w bokach pionowo, w listwach i froncie poziomo.</li>
+      <li><b>Kotwy do ściany:</b> listwa tylna nad butami i listwa przyścienna nad stacją przykręcone do ściany kołkami rozporowymi/kotwami 8×80 (5 szt.) – tylna krawędź obu klap opiera się na ścianie, więc przy siadaniu nic się nie zapadnie. Dodatkowo 1 kątownik ukryty na bok (u góry, od środka). Przed wierceniem sprawdź przewody (gniazdko obok).</li>
+      <li><b>Zawiasy klap:</b> zawiasy fortepianowe przykręcone do listew przy ścianie; siłowniki gazowe mocowane do boku/przegrody (punkt stały) i spodu klapy (punkt ruchomy), po 2 na klapę.</li>
+      <li><b>Ruszt:</b> rurki nierdzewne Ø12 wsunięte po 10 mm w otwory w przegrodzie i boku (otwory wiercone razem, z szablonu), na końcach kropla kleju montażowego – brak spawania i kątowników.</li>
+      <li><b>Praca drewna:</b> klapy z drewna litego klejonego, z listwami przeciwpaczeniowymi pod spodem (wpust na jaskółczy ogon lub wkręty w otworach owalnych).</li>
     </ul>
 
     <h3>Montaż – kolejność</h3>
