@@ -1,0 +1,31 @@
+<div id="view-pid" class="view" hidden>
+  <div class="pidwrap">
+    <div class="pid-banner" role="note"><b>PROPOZYCJA, NIE PROJEKT WYKONAWCZY.</b> To szkic koncepcyjny układu gazowego (rewizja A), zrobiony na podstawie założeń z projektu i literatury. Numeracja przyrządów jest robocza, dobór elementów nie był sprawdzony przez specjalistę. Przed budową układ z wodorem wymaga przeglądu bezpieczeństwa (HAZOP, ocena ryzyka wybuchu ATEX) i uzgodnienia z dostawcami armatury.</div>
+    <div class="pid-bar">
+      <div class="pid-modes" role="group" aria-label="Stan układu">
+        <button type="button" data-mode="idle" aria-pressed="true">Postój</button>
+        <button type="button" data-mode="purge" aria-pressed="false">Płukanie N₂</button>
+        <button type="button" data-mode="run" aria-pressed="false">Praca: H₂/N₂ nawilżone</button>
+        <button type="button" data-mode="stop" class="warn" aria-pressed="false">Awaria / STOP</button>
+      </div>
+      <a class="pid-dl" href="uklad-gazowy-pid.pdf" download="Spiekarka-uklad-gazowy-PID-propozycja.pdf">Pobierz rysunek P&amp;ID (PDF)</a>
+    </div>
+    <p class="pid-status" id="pid-status" role="status"></p>
+    <div class="pid-fig"><!--SVG--></div>
+    <div class="pid-cols">
+      <div class="pid-card" id="pid-info" aria-live="polite">
+        <h3>Element</h3>
+        <p>Kliknij element na schemacie (albo przejdź do niego klawiszem Tab i naciśnij Enter), żeby zobaczyć jego funkcję, dane i uzasadnienie.</p>
+      </div>
+      <div class="pid-card" id="pid-calc">
+        <h3>Nastawy w trybie pracy</h3>
+        <label>H₂ (FIC-1)<input type="range" id="pid-h2" min="0.5" max="5" step="0.1" value="3"><output id="pid-h2o"></output></label>
+        <label>N₂ do mieszaniny (FIC-2)<input type="range" id="pid-n2" min="0" max="10" step="0.1" value="0"><output id="pid-n2o"></output></label>
+        <label>Punkt rosy Td (AIT-1)<input type="range" id="pid-td" min="0" max="40" step="1" value="10"><output id="pid-tdo"></output></label>
+        <div class="rd" id="pid-rd"></div>
+        <p class="pid-small">Obliczenia są orientacyjne: gaz nasycony w temperaturze kąpieli, ciśnienie 1 bar, wzór Magnusa. Czy taka wilgotność jest bezpieczna dla grzałki Mo i dla rdzenia katody, sprawdź w zakładce „Eksperyment” i w opisie modelu.</p>
+      </div>
+    </div>
+    <p class="pid-small">Rysunek w PDF pokazuje układ w stanie neutralnym (bez animacji i stanów zaworów) na arkuszu A3. Wersje: pdf i schemat powstały z tego samego źródła (<code>src/build_pid.py</code>).</p>
+  </div>
+</div>

@@ -4,6 +4,10 @@
 
 **EN** – An interactive simulator of firing an alumina (Al2O3) coating on a cathode core in a hydrogen furnace: furnace settings (temperature, time, H2/N2 flow and humidity), sample cross-section (rectangular core with rounded edges, coating, organic or Al(NO3)3 binder), T(t) chart, a boat with 9 samples and an optimisation tab (T×t process-window map, random search + Hooke–Jeeves). One HTML file, works offline (Google Fonts optional, system fallbacks).
 
+**PL** – Zakładka „Układ gazowy P&ID” to **propozycja** (rewizja A, nie projekt wykonawczy): interaktywny schemat z trybami Postój / Płukanie N₂ / Praca / Awaria, panelem opisu elementów i kalkulatorem punktu rosy. Rysunek do pobrania: [`uklad-gazowy-pid.pdf`](uklad-gazowy-pid.pdf) (A3, wektorowy).
+
+**EN** – The “Układ gazowy P&ID” tab is a **proposal** (revision A, not a construction design): an interactive diagram with Idle / N₂ purge / Run / Emergency-stop modes, a component info panel and a dew-point calculator. Downloadable drawing: [`uklad-gazowy-pid.pdf`](uklad-gazowy-pid.pdf) (A3, vector).
+
 ## Jak powstała / How it was made
 
 - Parametry procesu (1650±50 °C, 1–10 min, wilgotny H2) pochodzą z rozdz. 7 książki M.A. Lebiedinskiego o technologii elektropróżniowej. / Process parameters come from ch. 7 of M.A. Lebiedinski's vacuum-tube technology book.
@@ -11,7 +15,7 @@
 
 ## Narzędzia / Tools
 
-Claude (Anthropic) · HTML + CSS + JavaScript (bez bibliotek / no libraries).
+Claude (Anthropic) · HTML + CSS + JavaScript (bez bibliotek / no libraries) · `src/build_pid.py` (Python, stdlib) generuje schemat SVG, wstawia zakładkę do `index.html` i drukuje PDF przez Google Chrome headless / generates the SVG, inserts the tab and prints the PDF with headless Chrome (`python3 src/build_pid.py --pdf`) · Playwright (kontrola wizualna / visual check).
 
 ## Ograniczenia / Limitations
 
