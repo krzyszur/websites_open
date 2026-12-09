@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piec do wypalania alundu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Układ: stół laboratoryjny — po lewej pulpit pieca (nastawy), po prawej „okno wziernika” (przekrój próbki) i wykres T(t); pod spodem łódka z próbkami. Zakładki: eksperyment, optymalizacja, model. */
+:root {
+  --paper: #eef0ec;      /* papier kreślarski, lekko zielonkawy */
+  --panel: #f8f9f6;
+  --ink: #1b2224;
+  --muted: #5d6866;
+  --rule: #c9cfca;
+  --heat: #c8460f;       /* żar */
+  --h2o: #26708c;        /* wilgoć / wodór */
+  --ok: #2f7d4a;
+  --warn: #b37a00;
+  --bad: #b3261e;
+  --window: #e2e6e1;
+  --alund: #d8c595;
+  --core: #9aa3a8;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121617; --panel: #1a2021; --ink: #e4e8e5; --muted: #98a3a0; --rule: #2f3838;
+    --heat: #ff7a3d; --h2o: #5fb3d3; --ok: #5cbf7c; --warn: #e0a72e; --bad: #ff6b5e; --window: #0c0f10;
+    --alund: #5a5446; --core: #6d777d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121617; --panel: #1a2021; --ink: #e4e8e5; --muted: #98a3a0; --rule: #2f3838;
+  --heat: #ff7a3d; --h2o: #5fb3d3; --ok: #5cbf7c; --warn: #e0a72e; --bad: #ff6b5e; --window: #0c0f10;
+  --alund: #5a5446; --core: #6d777d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px 40px;
+}
+.wrap { max-width: 1480px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: grid; gap: 6px 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { header { grid-template-columns: max-content minmax(0, 1fr); align-items: center; } header .eyebrow { grid-column: 1 / -1; } header h1 { white-space: nowrap; } }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h1 em { font-style: normal; color: var(--heat); }
+h2 { font-family: var(--display); font-stretch: 100%; font-weight: 700; font-size: 21px; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 16px; margin: 0; }
+p { margin: 0; }
+.lede { font-size: 14px; color: var(--ink); max-width: 80ch; }
+.lab { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+/* nastawy w kolumnach nad wynikami */
+.lab { grid-template-columns: minmax(0, 1fr); }
+.lab .console { grid-template-columns: minmax(0, 1fr); gap: 12px 22px; }
+.lab .console .presetrow { grid-column: 1 / -1; display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; }
+.presetrow .run { padding: 7px 14px; font-size: 14.5px; white-space: nowrap; margin-left: auto; }
+@media (max-width: 1599px) { .presetrow .eyebrow { display: none; } }
+.lab .presets .chip { padding: 4px 8px; }
+@media (min-width: 700px) { .lab .console { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) {
+  .lab .console { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lab .presets { flex-wrap: nowrap; }
+  .lab .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); }
+  .lab .viewrow { grid-column: 1 / -1; }
+  .lab .chart { grid-column: 1; grid-row: 2; }
+  .lab .boat { grid-column: 2; grid-row: 2; align-content: start; }
+}
+@media (min-width: 1100px) {
+  .opt .console { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; }
+}
+@media (max-width: 860px) { .lab { grid-template-columns: minmax(0, 1fr); } }
+.console { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px; display: grid; gap: 14px; align-content: start; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; align-content: start; }
+legend { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 0 6px; border-bottom: 1px solid var(--rule); width: 100%; margin-bottom: 4px; }
+.ctl { display: grid; gap: 2px; }
+.ctl-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.ctl label { font-weight: 500; font-size: 14px; }
+.ctl output { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ctl small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+input[type=range] { width: 100%; accent-color: var(--heat); }
+#dew, #h2 { accent-color: var(--h2o); }
+#n2 { accent-color: var(--muted); }
+.geo input[type=range] { accent-color: var(--muted); }
+.num { display: flex; align-items: center; gap: 4px; }
+.num input { width: 84px; font: 14px var(--mono); text-align: right; padding: 2px 6px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); font-variant-numeric: tabular-nums; }
+.num span { font: 13px var(--mono); color: var(--muted); }
+.schem { background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; padding: 6px; }
+.schem svg { display: block; width: 100%; height: auto; }
+.gasbar { display: flex; height: 8px; border-radius: 3px; overflow: hidden; margin-top: 4px; background: var(--rule); }
+#gb-h2 { background: var(--h2o); }
+#gb-n2 { background: var(--muted); opacity: .55; }
+.toggle { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.toggle input { margin-top: 4px; accent-color: var(--heat); flex: none; }
+.toggle small { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; }
+.seg label { display: grid; gap: 1px; padding: 7px 10px; cursor: pointer; font-size: 13.5px; font-weight: 500; }
+.seg label + label { border-left: 1px solid var(--rule); }
+.seg label small { font-weight: 400; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label:has(input:checked) { background: var(--ink); color: var(--paper); }
+.seg label:has(input:checked) small { color: var(--paper); opacity: .75; }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--h2o); outline-offset: -2px; }
+.checklist { display: grid; gap: 8px; }
+.checklist .toggle { font-size: 13.5px; }
+.checklist input:disabled + span { opacity: .7; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+button { font: inherit; cursor: pointer; }
+.chip { font-size: 12.5px; padding: 4px 9px; white-space: nowrap; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--ink); }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.run { font-family: var(--display); font-weight: 700; font-stretch: 110%; font-size: 16px; letter-spacing: .02em; padding: 12px 16px; border-radius: 6px; border: 0; background: var(--heat); color: #fff; }
+.run:hover { filter: brightness(1.08); }
+.run:disabled { opacity: .6; cursor: progress; }
+.ghost { font-size: 14px; padding: 9px 14px; border-radius: 6px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-weight: 500; }
+:focus-visible { outline: 2px solid var(--h2o); outline-offset: 2px; }
+.stage { display: grid; gap: 12px; min-width: 0; }
+.viewrow { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 640px) { .viewrow { grid-template-columns: minmax(0, 1fr); } }
+.porthole { background: #1b2328; border-radius: 6px; padding: 10px; display: grid; gap: 8px; justify-items: center; border: 1px solid var(--rule); align-content: start; }
+.porthole .legend { color: #c9d1d3; }
+.porthole canvas { width: 100%; max-width: 230px; aspect-ratio: 1; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); justify-content: center; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(255,255,255,.55); }
+.readout { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.clock { font-family: var(--mono); font-size: 13px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+.clock b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.m { border: 1px solid var(--rule); border-radius: 5px; padding: 9px 11px; background: var(--panel); display: grid; gap: 2px; border-left-width: 4px; }
+.m span { font-size: 12px; color: var(--muted); }
+.m b { font-family: var(--mono); font-weight: 500; font-size: 18px; font-variant-numeric: tabular-nums; }
+.m small { font-size: 12px; }
+.m.ok { border-left-color: var(--ok); } .m.ok small { color: var(--ok); }
+.m.warn { border-left-color: var(--warn); } .m.warn small { color: var(--warn); }
+.m.bad { border-left-color: var(--bad); } .m.bad small { color: var(--bad); }
+.m.off { border-left-color: var(--rule); opacity: .6; } .m.off small { color: var(--muted); }
+.verdict { font-family: var(--display); font-weight: 700; font-size: 16px; padding: 7px 12px; border-radius: 5px; }
+.res { width: 100%; min-width: 560px; font-size: 13px; }
+.res th, .res td { padding: 4px 8px; }
+.res td.v { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; }
+.res td.rg { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; font-size: 12.5px; }
+.res tr.off td { opacity: .5; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.pill.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.pill.bad { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); }
+.pill.off { background: var(--rule); color: var(--muted); font-weight: 400; }
+.res th.c-ok { color: var(--ok); } .res th.c-warn { color: var(--warn); } .res th.c-bad { color: var(--bad); }
+.tally { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; }
+.tally b { font-family: var(--mono); }
+.verdict.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.verdict.warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+.verdict.bad { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
+.why { font-size: 13.5px; color: var(--ink); }
+.chart { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.boat { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; display: grid; gap: 8px; }
+.boat-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+.boat-head p { font-size: 13px; color: var(--muted); max-width: 60ch; }
+.samples { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
+.s { border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); padding: 5px 2px 4px; display: grid; gap: 4px; justify-items: center; color: var(--ink); }
+.s .dot { width: 16px; height: 16px; border-radius: 50%; }
+.s .tt { font-family: var(--mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.s[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.plate { height: 8px; border-radius: 3px; }
+.explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 28px; }
+.explain article { display: grid; gap: 8px; align-content: start; }
+.explain p { font-size: 14.5px; max-width: 62ch; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13.5px; min-width: 460px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; font-size: 12.5px; color: var(--muted); }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.view { display: grid; gap: 16px; }
+.view[hidden] { display: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--rule); }
+.tabs a { font-family: var(--display); font-weight: 600; font-size: 15px; padding: 8px 14px 6px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+.tabs a[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--heat); }
+.tabs a:hover { color: var(--ink); }
+.doc { display: grid; gap: 12px; max-width: 860px; }
+.doc h2 { margin-top: 18px; }
+.doc p, .doc li { font-size: 14.5px; max-width: 75ch; }
+.doc ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.eq { font-family: var(--mono); font-size: 14px; background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--heat); border-radius: 4px; padding: 10px 14px; overflow-x: auto; white-space: nowrap; }
+.eq var, .doc var { font-family: "IBM Plex Sans", serif; font-style: italic; }
+.tag { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; white-space: nowrap; }
+.tag.phys { background: color-mix(in srgb, var(--h2o) 16%, transparent); color: var(--h2o); }
+.tag.fit { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+td.ok { color: var(--ok); font-weight: 600; } td.warn { color: var(--warn); font-weight: 600; } td.bad { color: var(--bad); font-weight: 600; }
+.note { font-size: 13px; color: var(--muted); max-width: 90ch; border-top: 1px solid var(--rule); padding-top: 12px; }
+/* optymalizacja */
+@media (min-width: 1300px) { .opt .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; } }
+.opt { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .opt { grid-template-columns: minmax(0, 1fr); } }
+select { font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 5px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); width: 100%; }
+.vars { display: grid; gap: 6px; }
+.vrow { display: grid; grid-template-columns: minmax(0, 1fr) 74px 74px; gap: 6px; align-items: center; font-size: 13.5px; }
+.vrow input[type=number] { width: 100%; font: 13px var(--mono); text-align: right; padding: 3px 5px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.vrow.head { font-size: 11.5px; color: var(--muted); font-family: var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.vrow .toggle { font-size: 13.5px; gap: 7px; }
+.progress { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0; background: var(--heat); transition: width .15s; }
+.result { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 12px; }
+.bignum { font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 34px; line-height: 1; }
+.bignum small { font-family: var(--body); font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.heat { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; display: grid; gap: 8px; }
+.heat canvas { width: 100%; height: auto; display: block; }
+.axes { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px 8px; align-items: center; font-size: 13px; }
+.axes #mapbg { grid-column: 2 / -1; }
+.scale .bar { width: 160px; height: 10px; border-radius: 2px; }
+.scale { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.scale i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; }
+.muted { color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Lebiediński, rozdz. 7-4 · wypalanie powłok Al₂O₃ · eksperyment poglądowy</div>
+    <h1>Upiecz izolację w <em>1650&nbsp;°C</em> i nie zniszcz rdzenia</h1>
+    <p class="lede">Proszek Al₂O₃ na metalowym rdzeniu trzeba na kilka minut rozgrzać prawie do 1700 °C w wilgotnym wodorze. Za zimno i proszek się osypie, za gorąco i rdzeń stanie się kruchy. Ustaw piec i sprawdź, ile z 9 próbek na łódce wyjdzie dobrych.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Widoki">
+    <a href="#eksperyment" role="tab" id="tab-exp" aria-selected="true">Eksperyment</a>
+    <a href="#optymalizacja" role="tab" id="tab-opt" aria-selected="false">Optymalizacja</a>
+    <a href="#wzory" role="tab" id="tab-wzory" aria-selected="false">Model i wzory</a>
+  </nav>
+
+  <div id="view-exp" class="view">
+  <section class="lab" aria-label="Eksperyment">
+    <form class="console" id="console" autocomplete="off">
+      <div class="presetrow">
+        <span class="eyebrow">Gotowe przepisy</span>
+        <div class="presets" id="presets"></div>
+        <button type="button" class="run" id="run">▶ Uruchom wypalanie</button>
+      </div>
+
+      <fieldset class="geo">
+        <legend>Rdzeń i powłoka (przekrój)</legend>
+        <div class="schem"><svg id="schem" viewBox="0 0 300 178" role="img" aria-label="Schemat przekroju rdzenia z wymiarami"></svg></div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="a">Szerokość rdzenia a</label><span class="num"><input type="number" id="a" min="20" max="20000" step="1" value="500"><span>µm</span></span></div>
+          <input type="range" id="a-s" min="0" max="1000" step="1" aria-label="Szerokość rdzenia, suwak">
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="b">Grubość rdzenia b</label><span class="num"><input type="number" id="b" min="20" max="3000" step="1" value="60"><span>µm</span></span></div>
+          <input type="range" id="b-s" min="0" max="1000" step="1" aria-label="Grubość rdzenia, suwak">
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="h">Grubość powłoki h</label><span class="num"><input type="number" id="h" min="10" max="200" step="1" value="60"><span>µm</span></span></div>
+          <input type="range" id="h-s" min="10" max="200" step="1" aria-label="Grubość powłoki, suwak">
+          <small>Książka: 20–100 µm, ±5 µm.</small>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="r">Promień zaokrąglenia krawędzi r</label><span class="num"><input type="number" id="r" min="0" max="30" step="1" value="10"><span>µm</span></span></div>
+          <input type="range" id="r-s" min="0" max="30" step="1" aria-label="Promień krawędzi, suwak">
+          <small>Ostra krawędź sprzyja pęknięciom.</small>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Piec i proszek</legend>
+        <div class="ctl">
+          <div class="ctl-head"><label for="T">Temperatura wypalania</label><output id="T-o"></output></div>
+          <input type="range" id="T" min="1450" max="1800" step="5" value="1650">
+          <small>Książka: 1650 ± 50 °C.</small>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="hold">Czas w strefie gorącej</label><output id="hold-o"></output></div>
+          <input type="range" id="hold" min="0.5" max="20" step="0.5" value="3">
+          <small>Książka: 1–5 min dla cienkich rdzeni.</small>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="ramp">Szybkość nagrzewania</label><output id="ramp-o"></output></div>
+          <input type="range" id="ramp" min="50" max="1000" step="25" value="400">
+          <small>Szybkość pieca; próbka może się spóźniać.</small>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="dT">Nierównomierność grzałki</label><output id="dT-o"></output></div>
+          <input type="range" id="dT" min="0" max="150" step="5" value="30">
+          <small>Końce łódki chłodniejsze niż środek (pirometr).</small>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="d">Średnie ziarno proszku</label><output id="d-o"></output></div>
+          <input type="range" id="d" min="0.8" max="4" step="0.1" value="2">
+          <small>KVK: 1,8–2,5 µm. Poniżej 1,5 µm skurcz &gt; 20 % i pęknięcia.</small>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Atmosfera i spoiwo</legend>
+        <div class="ctl">
+          <div class="ctl-head"><label for="h2">Wodór H₂</label><output id="h2-o"></output></div>
+          <input type="range" id="h2" min="1" max="100" step="1" value="100">
+          <div class="ctl-head"><label for="n2">Azot N₂</label><output id="n2-o"></output></div>
+          <input type="range" id="n2" min="0" max="99" step="1" value="0">
+          <div class="gasbar" aria-hidden="true"><span id="gb-h2"></span><span id="gb-n2"></span></div>
+          <small>Sumują się do 100 %. Nawilżana jest gotowa mieszanina.</small>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="dew">Punkt rosy gazu</label><output id="dew-o"></output></div>
+          <input type="range" id="dew" min="-60" max="50" step="1" value="10">
+          <small id="dew-s"></small>
+        </div>
+        <div class="ctl">
+          <span style="font-weight:500;font-size:14px">Spoiwo (klej) w zawiesinie</span>
+          <div class="seg" role="radiogroup" aria-label="Spoiwo">
+            <label><input type="radio" name="binder" id="binder-org" value="org" checked>Organiczne<small>kolodium w octanie amylu</small></label>
+            <label><input type="radio" name="binder" id="binder-inorg" value="inorg">Nieorganiczne<small>Al(NO₃)₃ w wodzie</small></label>
+          </div>
+          <small>Nieorganiczny: bez węgla, spieka się niżej (1550–1620 °C), ale wydziela NOₓ.</small>
+        </div>
+        <label class="toggle" for="talc"><input type="checkbox" id="talc"><span>Dodatek talku<small>Niższa temperatura spiekania, gorsza izolacja.</small></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Co uwzględnia symulacja</legend>
+        <div class="checklist" id="checklist"></div>
+      </fieldset>
+
+    </form>
+
+    <div class="stage">
+      <div class="viewrow">
+        <div class="porthole">
+          <canvas id="xs" width="544" height="544" aria-label="Przekrój rdzenia z powłoką"></canvas>
+          <div class="legend">
+            <span><i style="background:#9aa3a8"></i>rdzeń</span>
+            <span><i style="background:#e9e4d6"></i>ziarna Al₂O₃ (powiększone)</span>
+            <span><i style="background:#7a6852"></i>pory</span>
+            <span><i style="background:#080808"></i>węgiel</span>
+            <span><i style="background:#3d5f8f"></i>tlenek</span>
+            <span><i style="background:#34424c"></i>gaz</span>
+          </div>
+        </div>
+        <div class="readout">
+          <h2 id="sample-title">Próbka ze środka łódki</h2>
+          <div class="clock"><span>czas <b id="c-t">0,0 min</b></span><span>piec <b id="c-T">20 °C</b></span><span>próbka <b id="c-Ts">20 °C</b></span><span>etap <b id="c-ph">załadunek</b></span><span id="c-tau"></span></div>
+          <div class="tablewrap"><table class="res" id="metrics"></table></div>
+          <div class="verdict" id="verdict"></div>
+          <p class="why" id="why"></p>
+        </div>
+      </div>
+
+
+      <div class="boat">
+        <div class="boat-head">
+          <h3>Łódka molibdenowa: 9 próbek od końca do końca</h3>
+          <div class="tally" id="tally"></div>
+          <p>Pirometr mierzy środek. Kolor kropki to ocena z tabeli wyników; kliknij próbkę, żeby zobaczyć jej wyniki.</p>
+        </div>
+        <div class="samples" id="samples"></div>
+        <div class="plate" id="plate"></div>
+      </div>
+
+      <div class="chart"><svg id="chart" viewBox="0 0 900 180" role="img" aria-label="Przebieg temperatury w czasie"></svg></div>
+    </div>
+  </section>
+
+  <section class="explain" aria-label="Co tu się dzieje">
+    <article>
+      <h3>Spiekanie, czyli sklejanie bez topienia</h3>
+      <p>Al₂O₃ topi się w około 2000 °C. Kilkaset stopni niżej atomy zaczynają już wędrować po powierzchni ziaren. Ziarna zrastają się „szyjkami”, pory się kurczą, a warstwa gęstnieje z kruchych 2,4 do 2,5–3,0 g/cm³. Ten proces bardzo silnie zależy od temperatury: 100 °C mniej to kilkakrotnie wolniejsze spiekanie.</p>
+    </article>
+    <article>
+      <h3>Dlaczego wodór ma być wilgotny</h3>
+      <p>Organiczny klej (kolodium) rozkłada się przy nagrzewaniu i zostawia węgiel, który psuje izolację i czyni rdzeń kruchym. Para wodna w wodorze dostarcza trochę tlenu, który ten węgiel wypala. Za dużo wilgoci utlenia jednak metal rdzenia, a w naszej spiekarce także samą grzałkę molibdenową. O tym decyduje stosunek H₂O/H₂, więc mieszaninę z azotem trzeba nawilżać znacznie słabiej.</p>
+    </article>
+    <article>
+      <h3>Wąskie okno</h3>
+      <p>W tych temperaturach metal rdzenia rekrystalizuje, dyfunduje w głąb izolacji i reaguje z Al₂O₃. Dlatego książka podaje bardzo krótkie czasy i każe pilnować reżimu pirometrem optycznym i sekundomierzem. Dla grzałki oznacza to: zapas do co najmniej 1700 °C, szybkie nagrzanie, dobra równomierność na całej łódce.</p>
+    </article>
+  </section>
+
+  <section style="display:grid;gap:10px">
+    <h3>Tablica 7-4: reżimy wypalania (wybór)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Metoda nanoszenia</th><th>Średnica rdzenia, µm</th><th>Temperatura, °C</th><th>W piecu, min</th><th>W chłodnicy, min</th></tr></thead>
+        <tbody>
+          <tr><td>Kataforeza</td><td class="n">40–80</td><td class="n">1650 ± 50</td><td class="n">1–3</td><td class="n">3–5</td></tr>
+          <tr><td>Kataforeza</td><td class="n">101–150</td><td class="n">1650 ± 50</td><td class="n">4–5</td><td class="n">4–5</td></tr>
+          <tr><td>Anaforeza</td><td class="n">do 200</td><td class="n">1680 ± 20</td><td class="n">do 5</td><td class="n">do 5</td></tr>
+          <tr><td>Natrysk</td><td class="n">451 i więcej</td><td class="n">1650 ± 50</td><td class="n">5–20</td><td class="n">10–15</td></tr>
+          <tr><td>Przeciąganie (klej Al(NO₃)₃)</td><td class="n">do 120</td><td class="n">1550–1620</td><td class="n">1–5</td><td class="n">do 5</td></tr>
+          <tr><td>Alund z talkiem</td><td class="n">—</td><td class="n">1600 ± 25</td><td class="n">5–10</td><td class="n">10–12</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="note">To model poglądowy. Kinetyka spiekania, kruchość rdzenia, wypalanie węgla, pęcherze i próg utleniania są dobrane tak, żeby zalecenia z tablicy 7-4 dawały dobre próbki. Liczby pokazują kierunki i rząd wielkości, nie zastępują prób w piecu. Wszystkie wzory są w zakładce „Model i wzory”. Źródło: M. A. Lebiediński, „Technologia produkcji próżniowych przyrządów elektronowych”, rozdz. 7.</p>
+  </div>
+
+  <div id="view-opt" class="view" hidden>
+    <p class="lede" style="max-width:75ch">Wybierz jeden parametr do optymalizacji i zaznacz, które nastawy optymalizator może zmieniać. Pozostałe nastawy, geometria i checklista efektów są brane z zakładki „Eksperyment”.</p>
+    <section class="opt">
+      <form class="console" id="optform" autocomplete="off">
+        <fieldset>
+          <legend>Cel</legend>
+          <div class="ctl">
+            <label for="obj">Optymalizuj</label>
+            <select id="obj">
+              <option value="margin">Największy zapas procesu (najbezpieczniejsza nastawa)</option>
+              <option value="dTmax">Największa tolerowana nierównomierność grzałki</option>
+              <option value="cycle">Najkrótszy cykl wypalania</option>
+              <option value="Tmin">Najniższa temperatura wypalania</option>
+              <option value="ramp">Najwolniejsze nagrzewanie (mniejsza moc grzałki)</option>
+              <option value="rho">Największa gęstość powłoki</option>
+              <option value="E">Najmniejsze przegrzanie rdzenia</option>
+              <option value="good">Największa liczba dobrych próbek na łódce</option>
+            </select>
+            <small id="obj-s"></small>
+          </div>
+          <div class="ctl">
+            <span style="font-weight:500;font-size:14px">Kryterium dobrej nastawy</span>
+            <div class="seg" role="radiogroup" aria-label="Kryterium dobrej nastawy">
+              <label><input type="radio" name="mode" id="mode-center" value="center" checked>Proces<small>próbka środkowa, bez grzałki</small></label>
+              <label><input type="radio" name="mode" id="mode-boat" value="boat">Proces + grzałka<small>9 próbek przy ΔT z eksperymentu</small></label>
+            </div>
+            <small>Nierównomierność grzałki to problem konstrukcyjny. „Proces” ocenia sam reżim na próbce w temperaturze z pirometru, a wymaganie na grzałkę pokazuje wskaźnik ΔT_max.</small>
+          </div>
+          <div class="ctl" id="nreq-wrap">
+            <div class="ctl-head"><label for="nreq">Wymagane dobre próbki</label><output id="nreq-o"></output></div>
+            <input type="range" id="nreq" min="1" max="9" step="1" value="9">
+            <small>Dobra próbka: wszystkie włączone wskaźniki w normie (zielone).</small>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Zmienne i zakresy</legend>
+          <div class="vars" id="vars"></div>
+        </fieldset>
+        <button type="button" class="run" id="optrun">Szukaj optimum</button>
+        <div class="progress" aria-hidden="true"><span id="optprog"></span></div>
+        <p class="muted" id="optstat">Optymalizator: 400 losowych punktów, potem przeszukiwanie wzorcem (Hooke–Jeeves) od najlepszego.</p>
+      </form>
+
+      <div class="stage">
+        <div class="result" id="result">
+          <h2>Wynik</h2>
+          <p class="muted">Kliknij „Szukaj optimum”. Liczenie trwa kilka sekund.</p>
+        </div>
+        <div class="heat">
+          <div class="boat-head"><h3 id="maptitle">Mapa celu</h3><button type="button" class="ghost" id="maprun">Przelicz mapę</button></div>
+          <div class="axes"><label for="mapbg">Tło</label><select id="mapbg"></select><label for="mapx">Oś X</label><select id="mapx"></select><label for="mapy">Oś Y</label><select id="mapy"></select></div>
+          <canvas id="map" width="1040" height="600" aria-label="Mapa optymalizowanej wartości w funkcji dwóch zmiennych"></canvas>
+          <div class="scale" id="mapscale"></div>
+          <p class="muted" id="mapnote"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-wzory" class="view" hidden>
+    <div class="doc">
+      <p class="lede">Poniżej jest cały model, którego używają zakładki „Eksperyment” i „Optymalizacja”, w tej samej kolejności co w kodzie strony. Przy każdym równaniu zaznaczam, czy wynika z fizyki, czy jest dopasowaniem do tablicy 7-4 z książki. Stałe oznaczone jako <span class="tag fit">dopasowane</span> albo <span class="tag fit">umowne</span> nie pochodzą z pomiarów i to one najbardziej wymagają sprawdzenia. Wyłączenie efektu w checkliście usuwa odpowiednie równanie z obliczeń i wskaźnik z oceny.</p>
+
+      <h2>1. Geometria przekroju</h2>
+      <p>Rdzeń to prostokąt <var>a</var> × <var>b</var> z krawędziami zaokrąglonymi promieniem <var>r</var> (<var>r</var> ≤ min(<var>a</var>, <var>b</var>)/2), pokryty warstwą grubości <var>h</var>. Na metr długości:</p>
+      <div class="eq"><var>A</var><sub>r</sub> = <var>a</var>·<var>b</var> − (4 − π)·<var>r</var><sup>2</sup>, &nbsp; <var>A</var><sub>z</sub> = (<var>a</var>+2<var>h</var>)(<var>b</var>+2<var>h</var>) − (4 − π)(<var>r</var>+<var>h</var>)<sup>2</sup></div>
+      <div class="eq"><var>P</var><sub>z</sub> = 2(<var>a</var>+2<var>h</var>) + 2(<var>b</var>+2<var>h</var>) − (8 − 2π)(<var>r</var>+<var>h</var>)</div>
+      <p><span class="tag phys">geometria</span> <var>A</var><sub>r</sub> to pole rdzenia, <var>A</var><sub>z</sub> pole z powłoką, <var>P</var><sub>z</sub> obwód zewnętrzny (narożnik powłoki ma promień <var>r</var>+<var>h</var>).</p>
+
+      <h2>2. Przebieg temperatury pieca</h2>
+      <p>Krok czasowy Δ<var>t</var> = 0,02 min. Trzy etapy:</p>
+      <div class="eq">nagrzewanie: <var>T</var><sub>p</sub>(<var>t</var>+Δ<var>t</var>) = min(<var>T</var><sub>set</sub>, <var>T</var><sub>p</sub> + <var>v</var>·Δ<var>t</var>), &nbsp; <var>T</var><sub>p</sub>(0) = 20 °C</div>
+      <div class="eq">strefa gorąca: <var>T</var><sub>p</sub> = <var>T</var><sub>set</sub> przez czas <var>t</var><sub>h</sub></div>
+      <div class="eq">chłodnica: <var>T</var><sub>p</sub>(<var>t</var>+Δ<var>t</var>) = 20 + (<var>T</var><sub>p</sub> − 20)·exp(−Δ<var>t</var>/<var>τ</var><sub>c</sub>), &nbsp; <var>τ</var><sub>c</sub> = 1,2 min, koniec gdy próbka &lt; 150 °C</div>
+      <p><span class="tag fit">założenie</span> Chłodzenie newtonowskie ze stałą czasową dobraną tak, żeby czas w chłodnicy wynosił kilka minut, jak w tablicy 7-4.</p>
+
+      <h2>3. Bezwładność cieplna próbki</h2>
+      <div class="eq"><var>T</var><sub>s</sub>(<var>t</var>+Δ<var>t</var>) = <var>T</var><sub>p</sub> + (<var>T</var><sub>s</sub> − <var>T</var><sub>p</sub>)·exp(−Δ<var>t</var>/<var>τ</var><sub>s</sub>), &nbsp; <var>τ</var><sub>s</sub> = <var>C</var>′ / ( <var>P</var><sub>z</sub> · (<var>h</var><sub>rad</sub> + <var>h</var><sub>gaz</sub>) )</div>
+      <div class="eq"><var>C</var>′ = 2,9·10⁶·<var>A</var><sub>r</sub> + 0,7·3,6·10⁶·(<var>A</var><sub>z</sub> − <var>A</var><sub>r</sub>) &nbsp; [J/(m·K)]</div>
+      <div class="eq"><var>h</var><sub>rad</sub> = <var>ε</var>·<var>σ</var>·(<var>T</var><sub>p</sub><sup>2</sup> + <var>T</var><sub>s</sub><sup>2</sup>)(<var>T</var><sub>p</sub> + <var>T</var><sub>s</sub>), &nbsp; <var>ε</var> = 0,4</div>
+      <div class="eq"><var>h</var><sub>gaz</sub> = <var>k</var><sub>mix</sub> / ( <var>r</var><sub>eq</sub> · ln(<var>R</var><sub>o</sub>/<var>r</var><sub>eq</sub>) ), &nbsp; <var>r</var><sub>eq</sub> = <var>P</var><sub>z</sub>/2π, &nbsp; <var>R</var><sub>o</sub> = max(5 mm, 3<var>r</var><sub>eq</sub>)</div>
+      <div class="eq"><var>k</var><sub>mix</sub> = <var>x</var><sub>H₂</sub>·0,18·(<var>T</var><sub>m</sub>/300)<sup>0,72</sup> + (1 − <var>x</var><sub>H₂</sub>)·0,026·(<var>T</var><sub>m</sub>/300)<sup>0,75</sup> &nbsp; [W/(m·K)], &nbsp; <var>T</var><sub>m</sub> = (<var>T</var><sub>p</sub>+<var>T</var><sub>s</sub>)/2</div>
+      <p><span class="tag phys">fizyka</span> Model skupiony (jedna temperatura na przekrój, liczba Biota ≪ 1 dla metalu). Pojemność cieplna: wolfram/molibden ≈ 2,9·10⁶ J/(m³·K), Al₂O₃ ≈ 3,6·10⁶ J/(m³·K) razy udział fazy stałej 0,7. Promieniowanie z linearyzacją ścisłą, przewodzenie przez gaz jak w szczelinie walcowej między próbką a otoczeniem w odległości <var>R</var><sub>o</sub>. Przewodność mieszaniny liczona liniowo po ułamkach molowych, co dla H₂–N₂ zawyża ją o kilkanaście procent (dokładniej: wzór Wassiljewej). Dla katody 10,9 × 0,5 mm wychodzi <var>τ</var><sub>s</sub> ≈ 1 s w 1650 °C, więc efekt jest ważny dopiero dla grubych elementów lub bardzo szybkiego nagrzewania. Wszystkie dalsze równania używają <var>T</var><sub>s</sub>.</p>
+
+      <h2>4. Nierównomierność grzałki</h2>
+      <div class="eq"><var>T</var><sub>set,i</sub> = <var>T</var><sub>set</sub> − Δ<var>T</var>·<var>x<sub>i</sub></var><sup>2</sup>, &nbsp; <var>x<sub>i</sub></var> ∈ {−1; −0,75; … ; 0,75; 1}</div>
+      <p><span class="tag fit">założenie</span> Paraboliczny rozkład wzdłuż łódki: środek ma temperaturę z pirometru, końce są chłodniejsze o Δ<var>T</var>. Każda z 9 próbek jest liczona osobno (z symetrii wystarcza 5 obliczeń).</p>
+
+      <h2>5. Para wodna i stosunek H₂O/H₂</h2>
+      <div class="eq"><var>p</var><sub>H₂O</sub> = 6,112 · exp(17,62·<var>T</var><sub>d</sub> / (243,12 + <var>T</var><sub>d</sub>)) &nbsp; [hPa]</div>
+      <div class="eq"><var>r</var><sub>w</sub> = <var>p</var><sub>H₂O</sub> / ( <var>x</var><sub>H₂</sub> · (1013 − <var>p</var><sub>H₂O</sub>) ), &nbsp; <var>x</var><sub>H₂</sub> ≥ 0,01</div>
+      <p><span class="tag phys">fizyka</span> Wzór Magnusa na ciśnienie pary nasyconej. Nawilżana jest gotowa mieszanina, więc para rozcieńcza H₂ i N₂ jednakowo. Stosunek <var>r</var><sub>w</sub> wyznacza potencjał tlenowy atmosfery: równowaga Me + H₂O ⇌ MeO + H₂ zależy tylko od <var>r</var><sub>w</sub> i temperatury, a azot jest obojętny.</p>
+
+      <h2>6. Spiekanie: gęstość warstwy</h2>
+      <div class="eq">d<var>ρ</var>/d<var>t</var> = <var>k</var>(<var>T</var><sub>s</sub>) · (<var>ρ</var><sub>max</sub> − <var>ρ</var>) &nbsp; dla <var>T</var><sub>s</sub> &gt; 1000 °C</div>
+      <div class="eq"><var>k</var> = <var>k</var><sub>ref</sub> · (2 µm / <var>d</var>)<sup>3</sup> · <var>f</var><sub>talk</sub> · <var>f</var><sub>spoiwo</sub> · exp[ −(<var>Q</var>/<var>R</var>) · (1/<var>T</var><sub>s</sub> − 1/<var>T</var><sub>ref</sub>) ]</div>
+      <div class="eq"><var>ρ</var><sub>0</sub> = 2,45 + 0,2 · log₂(<var>d</var> / 2 µm) &nbsp; [g/cm³]</div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Stała</th><th>Wartość</th><th>Pochodzenie</th></tr></thead>
+        <tbody>
+          <tr><td><var>Q</var></td><td class="n">550 kJ/mol</td><td><span class="tag phys">literatura</span> energia aktywacji spiekania Al₂O₃, typowo 400–650 kJ/mol</td></tr>
+          <tr><td><var>T</var><sub>ref</sub></td><td class="n">1923,15 K</td><td>punkt odniesienia 1650 °C, środek zakresu z tablicy 7-4</td></tr>
+          <tr><td><var>k</var><sub>ref</sub></td><td class="n">0,17 1/min</td><td><span class="tag fit">dopasowane</span> 1650 °C / 3 min / ziarno 2 µm daje ≈ 2,75 g/cm³ (środek normy 2,5–3,0)</td></tr>
+          <tr><td>wykładnik ziarna</td><td class="n">3</td><td><span class="tag phys">fizyka</span> prawo skalowania Herringa dla dyfuzji objętościowej</td></tr>
+          <tr><td><var>ρ</var><sub>max</sub></td><td class="n">3,25 g/cm³</td><td><span class="tag fit">dopasowane</span> granica dla powłoki na sztywnym podłożu (pełna gęstość Al₂O₃ to 3,98)</td></tr>
+          <tr><td><var>f</var><sub>talk</sub></td><td class="n">2,5 (bez talku 1)</td><td><span class="tag fit">dopasowane</span> 1600 °C / 5–10 min daje normę</td></tr>
+          <tr><td><var>f</var><sub>spoiwo</sub></td><td class="n">1,8 dla Al(NO₃)₃, 1 dla kolodium</td><td><span class="tag fit">dopasowane</span> drobny Al₂O₃ z rozkładu azotanu wypełnia pory; 1550–1620 °C daje 2,6–2,7 g/cm³ jak w książce</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>7. Skurcz i pęknięcia</h2>
+      <div class="eq"><var>S</var> = 1 − <var>ρ</var><sub>0</sub> / <var>ρ</var></div>
+      <div class="eq"><var>S</var><sub>kr</sub> = 22 % · (60 µm / <var>h</var>)<sup>0,3</sup> · (0,8 + 0,2·min(1, <var>r</var>/<var>h</var>))</div>
+      <p><span class="tag phys">fizyka</span> <var>S</var> wynika z zachowania masy (skurcz objętościowy). <span class="tag fit">umowne</span> Próg pęknięć: 22 % dla powłoki 60 µm na łagodnej krawędzi (książka: norma skurczu 20 %). Grubsza warstwa ma większą energię sprężystą przy skurczu ograniczonym podłożem, więc pęka łatwiej (wykładnik 0,3 to oszacowanie). Ostra krawędź (<var>r</var> ≪ <var>h</var>) obniża próg do 80 %. Gdy efekt „grubość i krawędzie” jest wyłączony, <var>S</var><sub>kr</sub> = 22 %.</p>
+
+      <h2>8. Wypalanie węgla z kleju organicznego</h2>
+      <div class="eq">d<var>C</var>/d<var>t</var> = −(<var>r</var><sub>w</sub> / <var>r</var><sub>C</sub>) · <var>g</var>(<var>T</var><sub>s</sub>) · (60 µm / <var>h</var>)<sup>2</sup> · <var>C</var>, &nbsp; <var>C</var>(0) = 1</div>
+      <div class="eq"><var>g</var> = 1 dla 300–900 °C, &nbsp; 0,3 dla 900–1100 °C, &nbsp; 0 poza tym; &nbsp; <var>r</var><sub>C</sub> = 0,002</div>
+      <p><span class="tag fit">dopasowane</span> <var>C</var> to ułamek węgla pozostałego po rozkładzie kolodium. Szybkość proporcjonalna do <var>r</var><sub>w</sub> (zgazowanie C + H₂O → CO + H₂). <span class="tag phys">fizyka</span> Czynnik (60/<var>h</var>)² opisuje dyfuzję pary i CO przez porowatą warstwę: czas dyfuzji rośnie z kwadratem grubości. Powyżej ~1100 °C pory się zamykają. Dla kleju nieorganicznego <var>C</var> ≡ 0 (nie dotyczy).</p>
+
+      <h2>9. Klej nieorganiczny: pęcherze z rozkładu azotanu</h2>
+      <div class="eq"><var>B</var> = max<sub>150–500 °C</sub>( d<var>T</var><sub>s</sub>/d<var>t</var> ) / (1000 °C/min) · (<var>h</var> / 60 µm)<sup>2</sup></div>
+      <p>Al(NO₃)₃·9H₂O traci wodę i rozkłada się do Al₂O₃ + NO<sub>x</sub> + O₂ w zakresie ok. 150–500 °C. <span class="tag phys">fizyka</span> Ciśnienie gazu w porach rośnie z szybkością jego wydzielania (∝ szybkość nagrzewania) i z drogą dyfuzji (∝ <var>h</var>²). <span class="tag fit">umowne</span> Normalizacja 1000 °C/min dobrana tak, by podsuszanie z książki (drut 50–70 µm, piec 560–580 °C) nie dawało pęcherzy. Książka mówi też, że przemiana azotanu „nie zachodzi do końca” i parametry elektryczne bywają gorsze, dlatego próbka z tym klejem jest co najwyżej „do sprawdzenia”.</p>
+
+      <h2>10. Przegrzanie rdzenia (rekrystalizacja i dyfuzja)</h2>
+      <div class="eq"><var>E</var> = (1/<var>τ</var><sub>E</sub>) · ∫ exp[ −(<var>Q</var><sub>E</sub>/<var>R</var>) · (1/<var>T</var><sub>s</sub> − 1/<var>T</var><sub>ref</sub>) ] d<var>t</var> &nbsp; dla <var>T</var><sub>s</sub> &gt; 1000 °C</div>
+      <p><var>Q</var><sub>E</sub> = 700 kJ/mol, <var>τ</var><sub>E</sub> = 10 min. <span class="tag phys">fizyka</span> „Dawka cieplna” z równoważnością czas–temperatura (jak parametr Larsona–Millera). <span class="tag fit">dopasowane</span> 1650 °C / 5 min daje <var>E</var> = 0,5, a 1700 °C / 3 min jeszcze <var>E</var> &lt; 1. Parametry są dla wolframu z książki; molibden rekrystalizuje niżej, więc dla rdzenia Mo trzeba by zmniejszyć <var>τ</var><sub>E</sub>.</p>
+
+      <h2>11. Utlenianie rdzenia</h2>
+      <div class="eq"><var>r</var><sub>kr</sub>(<var>T</var><sub>s</sub>) = 0,12 · exp[ −1500 · (1/<var>T</var><sub>s</sub> − 1/<var>T</var><sub>ref</sub>) ]</div>
+      <div class="eq">d<var>O</var>/d<var>t</var> = 0,6 · (<var>r</var><sub>w</sub> − <var>r</var><sub>kr</sub>) / <var>r</var><sub>kr</sub> &nbsp; gdy <var>r</var><sub>w</sub> &gt; <var>r</var><sub>kr</sub> i <var>T</var><sub>s</sub> &gt; 600 °C, &nbsp; inaczej 0</div>
+      <p><span class="tag fit">umowne</span> Najsłabsza część modelu. <var>r</var><sub>kr</sub> udaje stosunek równowagowy H₂O/H₂ dla pary W/WO₂, rosnący z temperaturą. Wartości dobrano tak, by wodór nawilżony w temperaturze pokojowej (+10…+20 °C) nie utleniał, a +45 °C już tak. <strong>Do weryfikacji:</strong> właściwe <var>r</var><sub>kr</sub>(<var>T</var>) trzeba policzyć z ΔG°(<var>T</var>) reakcji W + 2H₂O ⇌ WO₂ + 2H₂ (diagram Ellinghama), a dla grzałki osobno dla Mo/MoO₂.</p>
+
+      <h2>12. Progi ocen</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Wielkość</th><th>Dobra</th><th>Na granicy</th><th>Brak</th><th>Skąd</th></tr></thead>
+        <tbody>
+          <tr><td>Gęstość <var>ρ</var>, g/cm³</td><td class="n">≥ 2,6</td><td class="n">2,5–2,6</td><td class="n">&lt; 2,5</td><td>książka: optimum 2,5–3,0</td></tr>
+          <tr><td>Skurcz <var>S</var></td><td class="n">≤ <var>S</var><sub>kr</sub> − 3 %</td><td class="n">do <var>S</var><sub>kr</sub></td><td class="n">&gt; <var>S</var><sub>kr</sub></td><td>p. 7</td></tr>
+          <tr><td>Węgiel <var>C</var></td><td class="n">≤ 0,02</td><td class="n">0,02–0,1</td><td class="n">&gt; 0,1</td><td>umowne</td></tr>
+          <tr><td>Pęcherze <var>B</var></td><td class="n">≤ 0,6</td><td class="n">0,6–1</td><td class="n">&gt; 1</td><td>umowne</td></tr>
+          <tr><td>Przegrzanie <var>E</var></td><td class="n">≤ 0,7</td><td class="n">0,7–1</td><td class="n">&gt; 1</td><td>umowne (kalibracja z p. 10)</td></tr>
+          <tr><td>Utlenienie <var>O</var></td><td class="n">≤ 0,02</td><td class="n">0,02–0,1</td><td class="n">&gt; 0,1</td><td>umowne</td></tr>
+        </tbody>
+      </table></div>
+      <p>Próbka jest „brakiem”, gdy którykolwiek włączony wskaźnik przekracza próg. Talk i klej nieorganiczny ograniczają ocenę do „do sprawdzenia”, bo książka mówi o gorszych parametrach elektrycznych, a model tego ilościowo nie liczy. Optymalizator liczy jako dobre próbki z samymi zielonymi wskaźnikami i ignoruje to ograniczenie materiałowe.</p>
+
+      <h2>13. Optymalizacja</h2>
+      <p>Optymalizator maksymalizuje jedną funkcję celu <var>F</var> po zaznaczonych zmiennych, w podanych zakresach, z krokiem suwaków. Kryterium dopuszczalności do wyboru: „Proces” (domyślne) wymaga, żeby próbka środkowa, czyli ta w temperaturze z pirometru, miała wszystkie wskaźniki w normie. „Proces + grzałka” wymaga <var>N</var> ≥ <var>N</var><sub>wym</sub> dobrych próbek na łódce przy nierównomierności Δ<var>T</var> z eksperymentu. Rozdzielenie ma sens, bo nierównomierność to cecha konstrukcji grzałki, nie reżimu.</p>
+      <div class="eq">Δ<var>T</var><sub>max</sub> = max{ δ ∈ {0, 5, …, 150} K : próbka w <var>T</var><sub>set</sub> − δ' jest dobra dla każdego δ' ≤ δ }</div>
+      <p><span class="tag fit">założenie</span> Tolerowana nierównomierność grzałki: o ile chłodniejsze mogą być końce łódki, żeby nadal dawały dobre próbki przy tym samym reżimie. Liczona bisekcją z krokiem 5 K, co zakłada, że obniżanie temperatury pogarsza wynik monotonicznie (prawdziwe dla gęstości; przegrzanie i skurcz wtedy maleją). Wartość −1 (szare pole) oznacza, że już próbka środkowa jest zła. To bezpośrednie wymaganie na projekt grzałki.</p>
+      <div class="eq"><var>F</var> = <var>f</var><sub>cel</sub> &nbsp; gdy <var>N</var> ≥ <var>N</var><sub>wym</sub>; &nbsp; inaczej <var>F</var> = −10⁹ + 10⁶·<var>N</var> + 10³·<var>m</var></div>
+      <p><var>m</var> to zapas najgorszego wskaźnika próbki środkowej: dla każdego wskaźnika odległość od progu zielonej normy podzielona przez szerokość pasma „do sprawdzenia”, potem minimum (ujemny, gdy przekroczony). Kieruje przeszukiwanie w stronę obszaru dopuszczalnego i jest celem „największy zapas procesu”. Cel „największa liczba dobrych próbek” to <var>F</var> = 10⁴·<var>N</var> − czas cyklu. Metoda: 400 punktów losowych (rozkład równomierny w zakresach), potem przeszukiwanie wzorcem Hooke’a–Jeevesa od najlepszego punktu: krok startowy 25 % zakresu, połowiony przy braku poprawy, aż do kroku suwaka. To metoda bez gradientu, odporna na schodkowe progi ocen, ale nie gwarantuje optimum globalnego. Generator liczb losowych ma stałe ziarno, więc te same dane dają ten sam wynik. Gdy wiele nastaw daje tę samą wartość celu (np. 9 z 9 dobrych), wygrywa ta z największym zapasem <var>m</var> do progów: do <var>F</var> dodawane jest 10⁻⁴·<var>m</var>. Mapa to pełna siatka do 36 × 36 punktów dla dwóch wybranych zmiennych. Tło można wybrać: wartość celu, zapas procesu, Δ<var>T</var><sub>max</sub>, liczbę dobrych próbek, dowolny wskaźnik albo czas cyklu. Pola niespełniające kryterium są przygaszone, pozostałe zmienne są ustawione na znalezionym optimum.</p>
+
+      <h2>14. Sprawdzenie kalibracji</h2>
+      <p>Tabela jest liczona na żywo tym samym kodem dla rdzenia odpowiadającego drutowi z książki (80 × 80 µm, <var>r</var> = 40 µm, powłoka 60 µm), punkt rosy +10 °C, czysty H₂, ziarno 2 µm, wszystkie efekty włączone, próbka ze środka. Kataforeza przez 1 min wychodzi na granicy, bo książka dopuszcza 1 min tylko dla najcieńszych drutów.</p>
+      <div class="tablewrap"><table id="calib">
+        <thead><tr><th>Reżim</th><th>ρ, g/cm³</th><th>S, %</th><th>C</th><th>B</th><th>E</th><th>O</th><th>Ocena</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+
+      <h2>Czego model nie uwzględnia</h2>
+      <ul>
+        <li>Bilansu cieplnego grzałki i łódki (temperatura pieca jest zadana, nie liczona z mocy).</li>
+        <li>Rozkładu temperatury wewnątrz przekroju próbki i naprężeń termicznych przy szybkim chłodzeniu.</li>
+        <li>Zanieczyszczeń proszku (SiO₂, alkalia) i chemii W/Mo–Al₂O₃ poza ogólnym wskaźnikiem <var>E</var>.</li>
+        <li>Lotności MoO₃ z grzałki i zmian punktu rosy wzdłuż przepływu gazu.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const R = 8.314, TREF = 1650 + 273.15, SIG = 5.67e-8;
+  const $ = (id) => document.getElementById(id);
+  const fmt = (x, n = 1) => x.toFixed(n).replace('.', ',');
+  const fint = (x) => Math.round(x).toLocaleString('pl-PL');
+  const pH2O = (dew) => 6.112 * Math.exp(17.62 * dew / (243.12 + dew)); // hPa
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+  // ---------- efekty (checklista) ----------
+  const EFFECTS = [
+    { k: 'sinter', n: 'Spiekanie i gęstość warstwy', s: 'Podstawa modelu, zawsze włączone.', fixed: true },
+    { k: 'crack', n: 'Skurcz i pęknięcia' },
+    { k: 'geom', n: 'Wpływ grubości powłoki i krawędzi', s: 'Próg pęknięć i wypalanie węgla zależne od h, r.' },
+    { k: 'carbon', n: 'Wypalanie węgla z kleju organicznego' },
+    { k: 'blister', n: 'Pęcherze z rozkładu azotanu', s: 'Tylko dla kleju nieorganicznego.' },
+    { k: 'E', n: 'Przegrzanie rdzenia', s: 'Rekrystalizacja i dyfuzja metalu w izolację.' },
+    { k: 'ox', n: 'Utlenianie rdzenia parą wodną' },
+    { k: 'lag', n: 'Bezwładność cieplna próbki', s: 'Próbka nagrzewa się wolniej niż piec.' },
+    { k: 'uniform', n: 'Nierównomierność grzałki', s: 'Wyłączona: 9 próbek w temperaturze środka.' },
+  ];
+  const fx = {};
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('wypalanie-fx') || '{}'); } catch (e) { saved = {}; }
+  EFFECTS.forEach(e => fx[e.k] = e.fixed ? true : saved[e.k] !== false);
+
+  // ---------- model ----------
+  function geom(p) {
+    const a = p.a * 1e-6, b = p.b * 1e-6, h = p.h * 1e-6, r = Math.min(p.r, p.a / 2, p.b / 2) * 1e-6, ro = r + h;
+    const Ar = a * b - (4 - Math.PI) * r * r;
+    const Az = (a + 2 * h) * (b + 2 * h) - (4 - Math.PI) * ro * ro;
+    const Pz = 2 * (a + 2 * h) + 2 * (b + 2 * h) - (8 - 2 * Math.PI) * ro;
+    const C = 2.9e6 * Ar + 0.7 * 3.6e6 * (Az - Ar);
+    const req = Pz / (2 * Math.PI), Ro = Math.max(5e-3, 3 * req);
+    return { Ar, Az, Pz, C, req, lnR: Math.log(Ro / req) };
+  }
+
+  function simulate(p, F = fx, keep = true) {
+    const dt = 0.02, xh = clamp(p.h2 / 100, 0.01, 1), pw = pH2O(p.dew), ratio = pw / (xh * (1013 - pw));
+    const rho0 = 2.45 + 0.2 * Math.log2(p.d / 2), rhoMax = 3.25;
+    const inorg = p.binder === 'inorg';
+    const kRef = 0.17 * Math.pow(2 / p.d, 3) * (p.talc ? 2.5 : 1) * (inorg ? 1.8 : 1);
+    const g = geom(p), hf = F.geom ? 60 / p.h : 1;
+    let Tp = 20, Ts = 20, t = 0, rho = rho0, carbon = inorg ? 0 : 1, E = 0, ox = 0, B = 0, phase = 'ramp', th = 0, tau = 0;
+    const s = keep ? [] : null;
+    for (let guard = 0; guard < 40000; guard++) {
+      if (phase === 'ramp') { Tp = Math.min(p.T, Tp + p.ramp * dt); if (Tp >= p.T && (!F.lag || Ts > p.T - 2)) phase = 'hold'; }
+      else if (phase === 'hold') { th += dt; if (th >= p.hold) phase = 'cool'; }
+      else { Tp = 20 + (Tp - 20) * Math.exp(-dt / 1.2); if (Ts < 150) break; }
+      const prev = Ts;
+      if (F.lag) {
+        const a = Tp + 273.15, b = Ts + 273.15, Tm = (a + b) / 2;
+        const hrad = 0.4 * SIG * (a * a + b * b) * (a + b);
+        const k = xh * 0.18 * Math.pow(Tm / 300, 0.72) + (1 - xh) * 0.026 * Math.pow(Tm / 300, 0.75);
+        const hgas = k / (g.req * g.lnR);
+        tau = g.C / (g.Pz * (hrad + hgas)) / 60; // min
+        Ts = Tp + (Ts - Tp) * Math.exp(-dt / tau);
+      } else Ts = Tp;
+      const Tk = Ts + 273.15;
+      if (Ts > 1000) {
+        rho += kRef * Math.exp(-550e3 / R * (1 / Tk - 1 / TREF)) * (rhoMax - rho) * dt;
+        if (F.E) E += Math.exp(-700e3 / R * (1 / Tk - 1 / TREF)) / 10 * dt;
+      }
+      if (F.carbon && !inorg && Ts > 300 && Ts < 1100) carbon *= Math.exp(-(ratio / 0.002) * hf * hf * dt * (Ts > 900 ? 0.3 : 1));
+      if (F.blister && inorg && Ts > 150 && Ts < 500) B = Math.max(B, (Ts - prev) / dt / 1000 * Math.pow(p.h / 60, 2));
+      if (F.ox && Ts > 600) {
+        const rcrit = 0.12 * Math.exp(-1500 * (1 / Tk - 1 / TREF));
+        if (ratio > rcrit) ox += (ratio - rcrit) / rcrit * dt * 0.6;
+      }
+      t += dt;
+      if (keep) s.push({ t, T: Tp, Ts, rho, carbon, E, ox, B, phase });
+    }
+    const last = { t, T: Tp, Ts, rho, carbon, E, ox, B, phase: 'cool' };
+    return { s: keep ? s : [last], last, rho0, rhoMax, talc: p.talc, inorg, h: p.h, r: Math.min(p.r, p.a / 2, p.b / 2), F, tau };
+  }
+
+  function assess(r, i) {
+    const x = i == null ? r.last : r.s[i], F = r.F, shrink = (1 - r.rho0 / x.rho) * 100;
+    const Skr = F.geom ? 22 * Math.pow(60 / r.h, 0.3) * (0.8 + 0.2 * Math.min(1, r.r / r.h)) : 22;
+    const off = (txt) => ({ v: null, st: 'off', txt });
+    const m = {
+      rho: { v: x.rho, st: x.rho < 2.5 ? 'bad' : x.rho < 2.6 ? 'warn' : 'ok', txt: x.rho < 2.5 ? 'osypuje się' : x.rho < 2.6 ? 'na granicy' : 'w normie 2,5–3,0', margin: (x.rho - 2.6) / 0.3 },
+      shrink: !F.crack ? off('wyłączone') : { v: shrink, st: shrink > Skr ? 'bad' : shrink > Skr - 3 ? 'warn' : 'ok', txt: (shrink > Skr ? 'pęknięcia' : shrink > Skr - 3 ? 'blisko progu' : 'bez pęknięć') + ' (próg ' + fmt(Skr, 0) + ' %)', margin: (Skr - 3 - shrink) / 5 },
+      carbon: r.inorg ? off('nie dotyczy') : !F.carbon ? off('wyłączone') : { v: x.carbon, st: x.carbon > 0.1 ? 'bad' : x.carbon > 0.02 ? 'warn' : 'ok', txt: x.carbon > 0.1 ? 'czarna, przewodzi' : x.carbon > 0.02 ? 'ślady węgla' : 'wypalony', margin: (0.02 - x.carbon) / 0.05 },
+      B: !r.inorg ? off('nie dotyczy') : !F.blister ? off('wyłączone') : { v: x.B, st: x.B > 1 ? 'bad' : x.B > 0.6 ? 'warn' : 'ok', txt: x.B > 1 ? 'pęcherze' : x.B > 0.6 ? 'ryzyko pęcherzy' : 'gładka', margin: (0.6 - x.B) / 0.3 },
+      E: !F.E ? off('wyłączone') : { v: x.E, st: x.E > 1 ? 'bad' : x.E > 0.7 ? 'warn' : 'ok', txt: x.E > 1 ? 'kruchy rdzeń' : x.E > 0.7 ? 'blisko granicy' : 'sprężysty', margin: (0.7 - x.E) / 0.3 },
+      ox: !F.ox ? off('wyłączone') : { v: x.ox, st: x.ox > 0.1 ? 'bad' : x.ox > 0.02 ? 'warn' : 'ok', txt: x.ox > 0.1 ? 'rdzeń utleniony' : x.ox > 0.02 ? 'nalot tlenku' : 'czysty metal', margin: (0.02 - x.ox) / 0.05 },
+    };
+    const on = Object.values(m).filter(v => v.st !== 'off');
+    const sts = on.map(v => v.st);
+    const numeric = sts.includes('bad') ? 'bad' : sts.includes('warn') ? 'warn' : 'ok';
+    const margin = Math.min(...on.map(v => v.margin));
+    let overall = numeric;
+    const reasons = [];
+    if (m.rho.st === 'bad') reasons.push('Warstwa nie zdążyła się spiec. Przy lekkim nacisku palcem alund się osypie, a w lampie luźne ziarna zrobią zwarcie.');
+    if (m.shrink.st === 'bad') reasons.push('Skurcz przekroczył próg pęknięć' + (F.geom && r.r < r.h ? ', a ostra krawędź rdzenia dodatkowo koncentruje naprężenia.' : '.'));
+    if (m.carbon.st === 'bad') reasons.push('Gaz był za suchy' + (F.geom && r.h > 80 ? ' jak na tak grubą warstwę' : '') + ': klej organiczny się zwęglił. Czarna powłoka gorzej izoluje, a węgiel czyni rdzeń kruchym.');
+    if (m.B.st === 'bad') reasons.push('Azotan rozkładał się za szybko jak na tę grubość warstwy: tlenki azotu porobiły pęcherze. Pomoże wolniejsze nagrzewanie w zakresie 150–500 °C albo podsuszanie.');
+    if (m.E.st === 'bad') reasons.push('Za gorąco albo za długo. Metal rdzenia zrekrystalizował i wdyfundował w izolację, rdzeń pęknie przy zginaniu na pryzmacie.');
+    if (m.ox.st === 'bad') reasons.push('Za dużo pary wodnej w stosunku do wodoru (H₂O/H₂). Para utleniła rdzeń; ta sama atmosfera utleniałaby też grzałkę molibdenową.');
+    if (r.talc && overall !== 'bad') reasons.push('Talk pomógł spiec warstwę w niższej temperaturze, ale faza szklista nieco obniża rezystancję izolacji.');
+    if (r.inorg && overall !== 'bad') reasons.push('Klej nieorganiczny: według książki azotan nie przechodzi w Al₂O₃ całkowicie, więc parametry elektryczne trzeba sprawdzić pomiarem.');
+    if (!reasons.length) reasons.push('Gęsta, wypalona do bieli warstwa na sprężystym rdzeniu. Taką próbkę przepuściłaby kontrola.');
+    if ((r.talc || r.inorg) && overall === 'ok') overall = 'warn';
+    return { m, shrink, overall, numeric, margin, reasons, Skr };
+  }
+
+  // ---------- nastawy ----------
+  const ids = ['T', 'hold', 'ramp', 'dT', 'dew', 'd', 'h2'];
+  const GEO = { a: { min: 20, max: 20000, log: true }, b: { min: 20, max: 3000, log: true }, h: { min: 10, max: 200 }, r: { min: 0, max: 1500 } };
+  const binder = () => $('binder-inorg').checked ? 'inorg' : 'org';
+  function params() {
+    const p = {}; ids.forEach(k => p[k] = parseFloat($(k).value));
+    Object.keys(GEO).forEach(k => p[k] = parseFloat($(k).value));
+    p.talc = $('talc').checked; p.binder = binder();
+    return p;
+  }
+  const BASE = { ramp: 400, dT: 30, dew: 10, d: 2, talc: false, h2: 100, binder: 'org' };
+  const presets = [
+    { n: 'Książka 1650 °C', v: { T: 1650, hold: 3 } },
+    { n: 'Za zimno', v: { T: 1520, hold: 3 } },
+    { n: 'Za gorąco', v: { T: 1750, hold: 10 } },
+    { n: 'Suchy H₂', v: { T: 1650, hold: 3, dew: -40 } },
+    { n: 'Mokry H₂', v: { T: 1650, hold: 3, dew: 45 } },
+    { n: 'Proszek 1 µm', v: { T: 1650, hold: 3, d: 1 } },
+    { n: 'Talk 1600 °C', v: { T: 1600, hold: 7, talc: true } },
+    { n: 'Al(NO₃)₃ 1585 °C', v: { T: 1585, hold: 3, binder: 'inorg' } },
+    { n: 'N₂ + 5 % H₂', v: { T: 1650, hold: 3, h2: 5 } },
+    { n: 'N₂ + 5 % H₂, rosa −20', v: { T: 1650, hold: 3, h2: 5, dew: -20 } },
+    { n: 'Grzałka −120 K', v: { T: 1650, hold: 3, dT: 120 } },
+  ].map(pr => ({ n: pr.n, v: { ...BASE, ...pr.v } }));
+  function matches(v, p) { return ids.every(k => Math.abs(v[k] - p[k]) < 1e-6) && v.talc === p.talc && v.binder === p.binder; }
+  function applyProcess(v) {
+    ids.forEach(k => { if (v[k] != null) $(k).value = v[k]; });
+    if (v.talc != null) $('talc').checked = v.talc;
+    if (v.binder) $(v.binder === 'inorg' ? 'binder-inorg' : 'binder-org').checked = true;
+  }
+
+  // geometria: liczba + suwak (logarytmiczny dla a, b)
+  const toS = (k, v) => { const g = GEO[k]; return g.log ? Math.round(1000 * Math.log(v / g.min) / Math.log(g.max / g.min)) : v; };
+  const fromS = (k, s) => { const g = GEO[k]; if (!g.log) return s; const v = g.min * Math.pow(g.max / g.min, s / 1000); return v < 100 ? Math.round(v) : v < 1000 ? Math.round(v / 5) * 5 : Math.round(v / 50) * 50; };
+  function syncGeo(from) {
+    const p = {}; Object.keys(GEO).forEach(k => p[k] = clamp(parseFloat($(k).value) || GEO[k].min, GEO[k].min, GEO[k].max));
+    const rmax = Math.floor(Math.min(p.a, p.b) / 2);
+    p.r = Math.min(p.r, rmax);
+    $('r').max = rmax; $('r-s').max = rmax;
+    Object.keys(GEO).forEach(k => { if (k !== from) $(k).value = p[k]; $(k + '-s').value = toS(k, p[k]); });
+    if (from) $(from).value = p[from];
+  }
+  Object.keys(GEO).forEach(k => {
+    $(k + '-s').addEventListener('input', () => { $(k).value = fromS(k, parseFloat($(k + '-s').value)); syncGeo(); compute(); });
+    $(k).addEventListener('change', () => { syncGeo(); compute(); });
+  });
+
+  // ---------- etykiety ----------
+  function labels(p) {
+    $('T-o').textContent = p.T + ' °C';
+    $('hold-o').textContent = fmt(p.hold) + ' min';
+    $('ramp-o').textContent = p.ramp + ' °C/min';
+    $('dT-o').textContent = fx.uniform ? '−' + p.dT + ' K' : 'wyłączona';
+    $('dew-o').textContent = (p.dew > 0 ? '+' : '') + p.dew + ' °C';
+    $('d-o').textContent = fmt(p.d) + ' µm';
+    $('h2-o').textContent = p.h2 + ' %';
+    $('n2-o').textContent = (100 - p.h2) + ' %';
+    $('n2').value = 100 - p.h2;
+    $('gb-h2').style.width = p.h2 + '%'; $('gb-n2').style.width = (100 - p.h2) + '%';
+    const pw = pH2O(p.dew), ppm = pw / 1013 * 1e6, r = pw / (Math.max(0.01, p.h2 / 100) * (1013 - pw));
+    $('dew-s').textContent = 'H₂O w gazie: ' + (ppm >= 10000 ? fmt(ppm / 1e4, 1) + ' %' : fint(ppm) + ' ppm') + ', stosunek H₂O/H₂ = ' + (r >= 0.1 ? fmt(r, 2) : r.toExponential(1).replace('.', ',')) + '. Płuczka w temp. pokojowej: +10…+20 °C.';
+    drawSchem(p);
+  }
+
+  // ---------- schemat z wymiarami ----------
+  function drawSchem(p) {
+    const W = 300, H = 178, a = p.a, b = p.b, h = p.h, r = Math.min(p.r, a / 2, b / 2);
+    const maxW = 150, maxH = 76;
+    const ar = a / b, arD = clamp(ar, 1 / 2.5, 4.5), clampedA = ar > 4.5, clampedB = ar < 1 / 2.5;
+    let cw = maxW, ch = cw / arD; if (ch > maxH) { ch = maxH; cw = ch * arD; }
+    const sc = Math.min(cw / Math.min(a, clampedA ? Infinity : a), ch / Math.min(b, clampedB ? Infinity : b));
+    const sY = ch / b, sX = cw / a, s = clampedA ? sY : clampedB ? sX : Math.min(sX, sY);
+    let hd = h * s, notScale = clampedA || clampedB;
+    if (hd < 6) { hd = 6; notScale = true; }
+    if (hd > 40) { hd = 40; notScale = true; }
+    const rd = Math.min(r * s, cw / 2, ch / 2);
+    const cx = 112, cy = 88, x0 = cx - cw / 2, y0 = cy - ch / 2;
+    const rr = (x, y, w, hh, rad, cls) => '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + hh.toFixed(1) + '" rx="' + rad.toFixed(1) + '" ' + cls + '/>';
+    const t = (x, y, txt, anchor = 'middle') => '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" fill="var(--ink)" font-family="IBM Plex Mono, monospace">' + txt + '</text>';
+    const ln = (x1, y1, x2, y2, extra = '') => '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--muted)" stroke-width="1" ' + extra + '/>';
+    const arrow = 'marker-start="url(#ar)" marker-end="url(#ar)"';
+    let g = '<defs><marker id="ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L7 4 L0 7 z" fill="var(--muted)"/></marker></defs>';
+    g += rr(x0 - hd, y0 - hd, cw + 2 * hd, ch + 2 * hd, rd + hd, 'fill="var(--alund)" stroke="var(--muted)" stroke-width="1"');
+    g += rr(x0, y0, cw, ch, rd, 'fill="var(--core)" stroke="var(--ink)" stroke-width="1"');
+    if (clampedA) { // przerwa
+      const bx = cx;
+      g += '<path d="M' + (bx - 5) + ' ' + (y0 - hd - 4) + ' l6 ' + ((ch + 2 * hd + 8) / 3) + ' l-6 ' + ((ch + 2 * hd + 8) / 3) + ' l6 ' + ((ch + 2 * hd + 8) / 3) + '" fill="none" stroke="var(--panel)" stroke-width="7"/>';
+      g += '<path d="M' + (bx - 5) + ' ' + (y0 - hd - 4) + ' l6 ' + ((ch + 2 * hd + 8) / 3) + ' l-6 ' + ((ch + 2 * hd + 8) / 3) + ' l6 ' + ((ch + 2 * hd + 8) / 3) + '" fill="none" stroke="var(--muted)" stroke-width="1"/>';
+    }
+    // a: nad
+    const ya = y0 - hd - 16;
+    g += ln(x0, y0 - 2, x0, ya - 4) + ln(x0 + cw, y0 - 2, x0 + cw, ya - 4) + ln(x0, ya, x0 + cw, ya, arrow);
+    g += t(cx, ya - 6, 'a = ' + fint(a) + ' µm');
+    // b: po prawej
+    const xb = x0 + cw + hd + 14;
+    g += ln(x0 + cw + 2, y0, xb + 4, y0) + ln(x0 + cw + 2, y0 + ch, xb + 4, y0 + ch) + ln(xb, y0, xb, y0 + ch, arrow);
+    g += t(xb + 6, cy + 4, 'b = ' + fint(b) + ' µm', 'start');
+    // h: na dole po lewej
+    const xh = x0 + cw - Math.max(rd, 4) - 10, yh1 = y0 + ch, yh2 = y0 + ch + hd;
+    g += ln(xh, yh1, xh, yh2 + 12) + t(xh + 4, yh2 + 24, 'h = ' + fint(h) + ' µm', 'end');
+    g += '<path d="M' + (xh - 3) + ' ' + (yh1 + 0.5) + ' h6 M' + (xh - 3) + ' ' + (yh2 - 0.5) + ' h6" stroke="var(--ink)" stroke-width="1.2"/>';
+    // r: odnośnik od narożnika lewego górnego
+    const kx = x0 + rd - rd * Math.SQRT1_2, ky = y0 + ch - rd + rd * Math.SQRT1_2;
+    g += ln(kx, ky, x0 - hd - 6, y0 + ch + hd + 14) + t(6, y0 + ch + hd + 26, 'r = ' + fint(r) + ' µm', 'start');
+    if (notScale) g += '<text x="' + (W - 6) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" fill="var(--muted)">nie w skali</text>';
+    $('schem').innerHTML = g;
+  }
+
+  // ---------- przebieg ----------
+  const pos = Array.from({ length: 9 }, (_, i) => -1 + i / 4);
+  let sel = 4, runs = [], frame = null, cursor = null;
+  const sampleT = (p, x) => p.T - (fx.uniform ? p.dT * x * x : 0);
+
+  function compute() {
+    const p = params(); labels(p);
+    const cache = {};
+    runs = pos.map(x => { const T = sampleT(p, x); return cache[T] || (cache[T] = simulate({ ...p, T })); });
+    renderBoat(); renderChart(); cursor = null; showAt(null);
+    document.querySelectorAll('#presets .chip').forEach((b, i) => b.setAttribute('aria-pressed', String(matches(presets[i].v, p))));
+  }
+
+  // ---------- łódka ----------
+  const COLORS = { ok: 'var(--ok)', warn: 'var(--warn)', bad: 'var(--bad)' };
+  function renderBoat() {
+    const box = $('samples'); box.innerHTML = '';
+    const p = params();
+    let good = 0;
+    runs.forEach((r, i) => {
+      const a = assess(r, null); if (a.overall !== 'bad') good++;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 's'; b.setAttribute('aria-pressed', String(i === sel));
+      b.setAttribute('aria-label', 'Próbka ' + (i + 1));
+      b.innerHTML = '<span class="dot" style="background:' + COLORS[a.overall] + '"></span><span class="tt">' + Math.round(sampleT(p, pos[i])) + '°</span>';
+      b.onclick = () => { sel = i; renderBoat(); renderChart(); showAt(cursor); };
+      box.appendChild(b);
+    });
+    const stops = pos.map((x, i) => blackbody(sampleT(p, x)) + ' ' + (i / 8 * 100) + '%').join(',');
+    $('plate').style.background = 'linear-gradient(90deg,' + stops + ')';
+    const cnt = { ok: 0, warn: 0, bad: 0 }; runs.forEach(r => cnt[assess(r, null).overall]++);
+    $('tally').innerHTML = '<span style="color:var(--ok)">dobre <b>' + cnt.ok + '</b></span><span style="color:var(--warn)">do sprawdzenia <b>' + cnt.warn + '</b></span><span style="color:var(--bad)">braki <b>' + cnt.bad + '</b></span><span class="muted">z 9 próbek</span>';
+    $('sample-title').textContent = 'Wyniki: ' + (sel === 4 ? 'próbka ze środka łódki' : 'próbka ' + (sel + 1) + ' z 9') + ' (' + Math.round(sampleT(p, pos[sel])) + ' °C)';
+  }
+
+  function blackbody(T) {
+    const u = clamp((T - 500) / 1300, 0, 1);
+    return 'rgb(' + Math.round(90 + 165 * Math.min(1, u * 1.6)) + ',' + Math.round(20 + 200 * Math.pow(u, 1.3)) + ',' + Math.round(10 + 170 * Math.pow(u, 2.6)) + ')';
+  }
+
+  // ---------- wykres ----------
+  function renderChart() {
+    const r = runs[sel], svg = $('chart');
+    const W = 900, H = 180, L = 52, Rm = 14, Tm = 14, B = 30;
+    const tMax = Math.max(12, Math.ceil(Math.max(...runs.map(x => x.last.t)) / 2) * 2);
+    const X = t => L + (W - L - Rm) * t / tMax, Y = T => Tm + (H - Tm - B) * (1 - T / 1900);
+    let g = '';
+    for (let T = 0; T <= 1800; T += 600) g += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + Y(T) + '" y2="' + Y(T) + '" stroke="var(--rule)" stroke-width="1"/><text x="' + (L - 8) + '" y="' + (Y(T) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono, monospace">' + T + '</text>';
+    const step = tMax > 40 ? 10 : tMax > 24 ? 4 : 2;
+    for (let t = 0; t <= tMax; t += step) g += '<text x="' + X(t) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono, monospace">' + t + '</text>';
+    g += '<text x="' + (W - Rm) + '" y="' + (H - 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">czas, min</text>';
+    g += '<text x="' + L + '" y="' + (Tm - 2) + '" font-size="11" fill="var(--muted)">°C</text>';
+    g += '<rect x="' + L + '" width="' + (W - L - Rm) + '" y="' + Y(1700) + '" height="' + (Y(1600) - Y(1700)) + '" fill="var(--heat)" opacity=".13"/>';
+    g += '<text x="' + (W - Rm - 6) + '" y="' + (Y(1700) - 5) + '" text-anchor="end" font-size="11" fill="var(--heat)">okno spiekania 1600–1700 °C</text>';
+    if (r.inorg) {
+      g += '<rect x="' + L + '" width="' + (W - L - Rm) + '" y="' + Y(500) + '" height="' + (Y(150) - Y(500)) + '" fill="var(--h2o)" opacity=".08"/>';
+      g += '<text x="' + (W - Rm - 6) + '" y="' + (Y(150) - 6) + '" text-anchor="end" font-size="11" fill="var(--h2o)">rozkład azotanu, ryzyko pęcherzy</text>';
+    } else {
+      g += '<rect x="' + L + '" width="' + (W - L - Rm) + '" y="' + Y(1100) + '" height="' + (Y(300) - Y(1100)) + '" fill="var(--h2o)" opacity=".08"/>';
+      g += '<text x="' + (W - Rm - 6) + '" y="' + (Y(300) - 6) + '" text-anchor="end" font-size="11" fill="var(--h2o)">rozkład kleju, wypalanie węgla</text>';
+    }
+    const path = (rr, key) => 'M' + X(0) + ' ' + Y(20) + rr.s.filter((_, i) => i % 5 === 0).map(x => 'L' + X(x.t).toFixed(1) + ' ' + Y(x[key]).toFixed(1)).join('');
+    const seen = new Set();
+    runs.forEach((rr, i) => { if (i !== sel && !seen.has(rr)) { seen.add(rr); g += '<path d="' + path(rr, 'Ts') + '" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".35"/>'; } });
+    g += '<path d="' + path(r, 'T') + '" fill="none" stroke="var(--heat)" stroke-width="2.5"/>';
+    if (fx.lag) g += '<path d="' + path(r, 'Ts') + '" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="' + (L + 8) + '" y="' + (Tm + 12) + '" font-size="11" fill="var(--muted)">ciągła: piec · przerywana: próbka</text>';
+    g += '<g id="cur"></g>';
+    svg.innerHTML = g;
+    svg._X = X; svg._Y = Y;
+  }
+  function moveCursor(i) {
+    const svg = $('chart'), c = svg.querySelector('#cur');
+    if (!c) return;
+    if (i == null) { c.innerHTML = ''; return; }
+    const x = runs[sel].s[i];
+    c.innerHTML = '<line x1="' + svg._X(x.t) + '" x2="' + svg._X(x.t) + '" y1="14" y2="' + svg._Y(0) + '" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><circle cx="' + svg._X(x.t) + '" cy="' + svg._Y(x.Ts) + '" r="5" fill="var(--heat)" stroke="var(--panel)" stroke-width="2"/>';
+  }
+
+  // ---------- odczyty ----------
+  const PH = { ramp: 'nagrzewanie', hold: 'strefa gorąca', cool: 'chłodnica' };
+  function showAt(i) {
+    const r = runs[sel], idx = i == null ? r.s.length - 1 : Math.min(i, r.s.length - 1), x = r.s[idx];
+    const a = assess(r, idx), m = a.m;
+    $('c-t').textContent = fmt(x.t) + ' min';
+    $('c-T').textContent = Math.round(x.T) + ' °C';
+    $('c-Ts').textContent = Math.round(x.Ts) + ' °C';
+    $('c-ph').textContent = i == null ? 'po wypaleniu' : PH[x.phase];
+    const Sk = fmt(a.Skr, 0), Sw = fmt(a.Skr - 3, 0);
+    const rows = [
+      ['Gęstość warstwy', 'spieczenie proszku', m.rho, v => fmt(v, 2) + ' g/cm³', '≥ 2,6', '2,5–2,6', '< 2,5'],
+      ['Skurcz objętościowy', 'ryzyko pęknięć', m.shrink, v => fmt(v, 1) + ' %', '≤ ' + Sw + ' %', Sw + '–' + Sk + ' %', '> ' + Sk + ' %'],
+      r.inorg ? ['Pęcherze z azotanu', 'wskaźnik B', m.B, v => fmt(v, 2), '≤ 0,6', '0,6–1', '> 1']
+              : ['Węgiel z kleju', 'pozostały ułamek', m.carbon, v => fmt(v * 100, 1) + ' %', '≤ 2 %', '2–10 %', '> 10 %'],
+      ['Przegrzanie rdzenia', 'dawka cieplna E', m.E, v => fmt(v, 2), '≤ 0,7', '0,7–1', '> 1'],
+      ['Utlenienie rdzenia', 'wskaźnik O', m.ox, v => fmt(v, 2), '≤ 0,02', '0,02–0,1', '> 0,1'],
+    ];
+    const ST = { ok: 'dobra', warn: 'do sprawdzenia', bad: 'brak', off: '' };
+    $('metrics').innerHTML = '<thead><tr><th>Wskaźnik</th><th>Wynik</th><th class="c-ok">Dobra</th><th class="c-warn">Do sprawdzenia</th><th class="c-bad">Brak</th><th>Ocena</th></tr></thead><tbody>' +
+      rows.map(([n, sub, o, f, g1, g2, g3]) => '<tr class="' + (o.st === 'off' ? 'off' : '') + '"><td>' + n + ' <small class="muted">· ' + sub + '</small></td><td class="v">' + (o.st === 'off' ? '—' : f(o.v)) + '</td><td class="rg">' + g1 + '</td><td class="rg">' + g2 + '</td><td class="rg">' + g3 + '</td><td><span class="pill ' + o.st + '">' + (o.st === 'off' ? o.txt : ST[o.st] + ': ' + o.txt) + '</span></td></tr>').join('') + '</tbody>';
+    $('c-tau').innerHTML = fx.lag ? 'stała czasowa próbki <b>' + (r.tau * 60 < 10 ? fmt(r.tau * 60, 1) : fint(r.tau * 60)) + ' s</b>' : '';
+    const v = $('verdict');
+    if (i != null && x.phase !== 'cool') { v.className = 'verdict'; v.textContent = 'Wypalanie w toku…'; $('why').textContent = ''; }
+    else {
+      v.className = 'verdict ' + a.overall;
+      v.textContent = a.overall === 'ok' ? 'Próbka dobra' : a.overall === 'warn' ? 'Do sprawdzenia' : 'Brak';
+      $('why').textContent = a.reasons.join(' ');
+    }
+    moveCursor(i);
+    drawSection(r, idx, a);
+  }
+
+  // ---------- przekrój (wziernik) ----------
+  const cv = $('xs'), ctx = cv.getContext('2d');
+  const rng = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let secCache = null;
+  function sdRR(x, y, hx, hy, r) { const qx = Math.abs(x) - hx + r, qy = Math.abs(y) - hy + r; return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; }
+  function rrPath(c, x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h / 2)); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+
+  function sectionGeom(p) {
+    const W = cv.width, a = p.a, b = p.b, h = p.h, r = Math.min(p.r, a / 2, b / 2);
+    const ao = a + 2 * h, bo = b + 2 * h;
+    let view, cx, cy = 0, frag = false;
+    if (ao / bo <= 2.2) { view = Math.max(ao, bo) * 1.12; cx = 0; }
+    else { view = bo * 1.6; cx = ao / 2 - view * 0.38; frag = true; }
+    const sc = W / view; // px/µm
+    const key = [a, b, h, r].join('|');
+    if (secCache && secCache.key === key) return secCache;
+    const toPx = (x, y) => [W / 2 + (x - cx) * sc, W / 2 + (y - cy) * sc];
+    // ziarna: próbkowanie z odrzuceniem w pasie powłoki
+    const rgPx = clamp(h * sc / 7, 2.5, 9), area = Math.PI * rgPx * rgPx;
+    const rnd = rng(11), grains = [];
+    let bandPx = 0; const probe = 4000;
+    for (let k = 0; k < probe; k++) { const x = cx + (rnd() - 0.5) * view, y = cy + (rnd() - 0.5) * view, d = sdRR(x, y, a / 2, b / 2, r); if (d > 0 && d < h) bandPx++; }
+    const n = clamp(Math.round(bandPx / probe * W * W / area * 0.95), 50, 2600);
+    const hx = a / 2 - r, hy = b / 2 - r;
+    for (let tries = 0; grains.length < n && tries < n * 60; tries++) {
+      const x = cx + (rnd() - 0.5) * view, y = cy + (rnd() - 0.5) * view, d = sdRR(x, y, a / 2, b / 2, r);
+      if (d <= 0.3 * h * 0.1 || d >= h) continue;
+      const px = clamp(x, -hx, hx), py = clamp(y, -hy, hy), L = Math.hypot(x - px, y - py) || 1;
+      const ux = (x - px) / L, uy = (y - py) / L;
+      grains.push({ sx: px + ux * r, sy: py + uy * r, ux, uy, dist: d, s: 0.75 + rnd() * 0.5, c: rnd() });
+    }
+    // pęknięcia: przy narożnikach i losowo na płaskich ścianach
+    const cr = [], rc = rng(41);
+    [[1, -1], [1, 1], [-1, -1], [-1, 1]].forEach(([sx, sy]) => cr.push({ px: sx * hx, py: sy * hy, ux: sx * Math.SQRT1_2, uy: sy * Math.SQRT1_2, w: rc(), corner: true }));
+    for (let k = 0; k < 8; k++) { const top = rc() < 0.5 ? -1 : 1, xx = cx + (rc() - 0.5) * view * 0.9; cr.push({ px: clamp(xx, -hx, hx), py: top * hy, ux: 0, uy: top, w: rc(), corner: false }); }
+    // pęcherze
+    const bl = [], rb = rng(73);
+    for (let k = 0; k < 6; k++) { const top = rb() < 0.5 ? -1 : 1, xx = cx + (rb() - 0.5) * view * 0.8; bl.push({ x: clamp(xx, -a / 2, a / 2), y: top, s: 0.6 + rb() * 0.6 }); }
+    secCache = { key, view, cx, cy, sc, toPx, grains, rgPx, cracks: cr, blisters: bl, frag, a, b, h, r, hx, hy, core: { n: -1 } };
+    return secCache;
+  }
+
+  function coreTexture(G, n) {
+    if (G.core.n === n) return G.core.img;
+    const W = cv.width, S = W / 2, off = document.createElement('canvas'); off.width = off.height = S;
+    const c2 = off.getContext('2d'), img = c2.createImageData(S, S), rnd = rng(29), seeds = [];
+    for (let k = 0; k < n; k++) seeds.push([(rnd()) * S, (rnd()) * S]);
+    const owner = new Int16Array(S * S).fill(-1);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const wx = G.cx + (x * 2 - W / 2) / G.sc, wy = G.cy + (y * 2 - W / 2) / G.sc;
+      if (sdRR(wx, wy, G.a / 2, G.b / 2, G.r) > 0) continue;
+      let best = 0, bd = 1e18; for (let k = 0; k < n; k++) { const dx = x - seeds[k][0], dy = y - seeds[k][1], d = dx * dx + dy * dy; if (d < bd) { bd = d; best = k; } }
+      owner[y * S + x] = best;
+    }
+    for (let y = 1; y < S; y++) for (let x = 1; x < S; x++) {
+      const o = owner[y * S + x]; if (o < 0) continue;
+      const edge = o !== owner[y * S + x - 1] || o !== owner[(y - 1) * S + x];
+      const q = (y * S + x) * 4, shade = 150 + (o * 37 % 30);
+      img.data[q] = edge ? 95 : shade; img.data[q + 1] = edge ? 102 : shade + 8; img.data[q + 2] = edge ? 110 : shade + 14; img.data[q + 3] = 255;
+    }
+    c2.putImageData(img, 0, 0);
+    G.core = { n, img: off };
+    return off;
+  }
+
+  function drawSection(r, idx, a) {
+    const x = r.s[idx], W = cv.width, p = params(), G = sectionGeom(p);
+    const prog = clamp((x.rho - r.rho0) / (r.rhoMax - r.rho0), 0, 1);
+    const shrinkLin = Math.max(0, (1 - r.rho0 / x.rho)) * 0.6;
+    ctx.clearRect(0, 0, W, W);
+    ctx.fillStyle = '#34424c'; ctx.fillRect(0, 0, W, W);
+    const glow = clamp((x.Ts - 550) / 900, 0, 1);
+    if (glow > 0) { const gr = ctx.createRadialGradient(W / 2, W / 2, W * 0.15, W / 2, W / 2, W * 0.8); gr.addColorStop(0, blackbody(x.Ts)); gr.addColorStop(1, '#34424c'); ctx.globalAlpha = 0.25 + 0.6 * glow; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, W); ctx.globalAlpha = 1; }
+    const [ox0, oy0] = G.toPx(-G.a / 2 - G.h * (1 - shrinkLin), -G.b / 2 - G.h * (1 - shrinkLin));
+    const ow = (G.a + 2 * G.h * (1 - shrinkLin)) * G.sc, oh = (G.b + 2 * G.h * (1 - shrinkLin)) * G.sc;
+    rrPath(ctx, ox0, oy0, ow, oh, (G.r + G.h * (1 - shrinkLin)) * G.sc); ctx.fillStyle = 'rgba(122,104,82,' + (0.95 - 0.35 * prog) + ')'; ctx.fill();
+    const hot = Math.max(0, (x.Ts - 900) / 900);
+    for (const gk of G.grains) {
+      const d = gk.dist * (1 - shrinkLin);
+      const [gx, gy] = G.toPx(gk.sx + gk.ux * d, gk.sy + gk.uy * d);
+      if (gx < -10 || gx > W + 10 || gy < -10 || gy > W + 10) continue;
+      const rad = G.rgPx * gk.s * (1 + 0.55 * prog);
+      const col = gk.c < x.carbon * 0.85 ? [8, 8, 8] : [233 - 10 * hot, 228 - 30 * hot, 214 - 70 * hot];
+      ctx.beginPath(); ctx.arc(gx, gy, rad, 0, 6.283); ctx.fillStyle = 'rgb(' + col.map(Math.round).join(',') + ')'; ctx.fill();
+    }
+    rrPath(ctx, ox0, oy0, ow, oh, (G.r + G.h * (1 - shrinkLin)) * G.sc); ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1; ctx.stroke();
+    // pęcherze
+    if (r.inorg && x.B > 0.6 && x.Ts > 400) {
+      const sev = clamp((x.B - 0.6) / 0.8, 0.2, 1);
+      ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2;
+      G.blisters.forEach((bl, k) => { if (k / G.blisters.length > sev) return; const yy = bl.y * (G.b / 2 + G.h * (1 - shrinkLin)); const [bx, by] = G.toPx(bl.x, yy); const rad = G.h * G.sc * 0.45 * bl.s; ctx.beginPath(); ctx.arc(bx, by, rad, bl.y < 0 ? Math.PI : 0, bl.y < 0 ? 2 * Math.PI : Math.PI); ctx.fillStyle = 'rgba(30,26,22,.85)'; ctx.fill(); ctx.stroke(); });
+    }
+    // pęknięcia (najpierw narożniki)
+    if (a.m.shrink.st !== 'off' && a.m.shrink.st !== 'ok' && x.phase !== 'ramp') {
+      const sev = a.m.shrink.st === 'bad' ? 1 : 0.34;
+      ctx.strokeStyle = '#111'; ctx.lineWidth = 3;
+      G.cracks.forEach((c, k) => {
+        if (k / G.cracks.length > sev) return;
+        const ro = G.r + G.h * (1 - shrinkLin), ri = G.r + G.h * (0.2 + 0.3 * c.w);
+        const [x1, y1] = G.toPx(c.px + c.ux * (c.corner ? ro : 0) + (c.corner ? 0 : 0), c.py + c.uy * (c.corner ? ro : G.h * (1 - shrinkLin)));
+        const [x2, y2] = G.toPx(c.px + c.ux * (c.corner ? ri : 0), c.py + c.uy * (c.corner ? ri : G.h * (0.2 + 0.3 * c.w)));
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      });
+    }
+    // dyfuzja metalu w izolację
+    const [cx0, cy0] = G.toPx(-G.a / 2, -G.b / 2), cw = G.a * G.sc, chh = G.b * G.sc, crad = G.r * G.sc;
+    const diff = Math.min(1, x.E);
+    if (diff > 0.05) { ctx.save(); ctx.shadowColor = 'rgba(140,148,160,' + (0.9 * diff) + ')'; ctx.shadowBlur = 6 + 30 * diff; rrPath(ctx, cx0, cy0, cw, chh, crad); ctx.fillStyle = '#7d858c'; ctx.fill(); ctx.restore(); }
+    // rdzeń z ziarnami (rekrystalizacja: mniej, większe)
+    const n = Math.max(3, Math.round(60 / (1 + 6 * Math.min(2, x.E))));
+    ctx.save(); rrPath(ctx, cx0, cy0, cw, chh, crad); ctx.clip();
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(coreTexture(G, n), 0, 0, W, W);
+    ctx.restore();
+    if (x.ox > 0.005) { rrPath(ctx, cx0, cy0, cw, chh, crad); ctx.strokeStyle = '#3d5f8f'; ctx.lineWidth = Math.min(22, 3 + 60 * x.ox); ctx.stroke(); }
+    // podziałka
+    const nice = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find(v => v * G.sc > 70) || 5000;
+    ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillRect(18, W - 30, nice * G.sc, 4);
+    ctx.font = '500 19px IBM Plex Mono, monospace'; ctx.textAlign = 'left';
+    ctx.fillText(fint(nice) + ' µm', 18, W - 40);
+    if (G.frag) { ctx.textAlign = 'right'; ctx.fillText('fragment przy krawędzi', W - 16, 32); }
+  }
+
+  // ---------- animacja ----------
+  function play() {
+    cancelAnimationFrame(frame);
+    const r = runs[sel], N = r.s.length, dur = 7000, t0 = performance.now();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cursor = null; showAt(null); return; }
+    const tick = (now) => {
+      const f = clamp((now - t0) / dur, 0, 1), i = Math.min(N - 1, Math.floor(f * (N - 1)));
+      cursor = i; showAt(i);
+      if (f < 1) frame = requestAnimationFrame(tick); else { cursor = null; showAt(null); }
+    };
+    frame = requestAnimationFrame(tick);
+  }
+
+  // ---------- checklista ----------
+  EFFECTS.forEach(e => {
+    const l = document.createElement('label'); l.className = 'toggle'; l.htmlFor = 'fx-' + e.k;
+    l.innerHTML = '<input type="checkbox" id="fx-' + e.k + '"' + (fx[e.k] ? ' checked' : '') + (e.fixed ? ' disabled' : '') + '><span>' + e.n + (e.s ? '<small>' + e.s + '</small>' : '') + '</span>';
+    $('checklist').appendChild(l);
+    if (!e.fixed) l.querySelector('input').addEventListener('change', ev => {
+      fx[e.k] = ev.target.checked;
+      try { localStorage.setItem('wypalanie-fx', JSON.stringify(fx)); } catch (err) { /* brak pamięci przeglądarki */ }
+      cancelAnimationFrame(frame); compute();
+    });
+  });
+
+  // ---------- podpięcie eksperymentu ----------
+  presets.forEach(pr => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = pr.n;
+    b.onclick = () => { applyProcess(pr.v); compute(); play(); };
+    $('presets').appendChild(b);
+  });
+  ids.forEach(k => $(k).addEventListener('input', () => { cancelAnimationFrame(frame); compute(); }));
+  $('n2').addEventListener('input', () => { cancelAnimationFrame(frame); $('h2').value = 100 - parseFloat($('n2').value); compute(); });
+  ['talc', 'binder-org', 'binder-inorg'].forEach(id => $(id).addEventListener('change', () => { cancelAnimationFrame(frame); compute(); }));
+  $('run').onclick = play;
+  $('console').addEventListener('submit', e => e.preventDefault());
+  syncGeo(); compute();
+
+  // ---------- ocena konfiguracji (optymalizacja, mapa) ----------
+  // Proces oceniamy na próbce środkowej (temperatura z pirometru). Łódka z nierównomiernością grzałki to osobne kryterium.
+  const XS = [0.25, 0.5, 0.75, 1], WT = [2, 2, 2, 2];
+  const okAt = (p, T) => assess(simulate({ ...p, T }, fx, false), null).numeric === 'ok';
+  function dTmax(p, centerOk) {
+    if (!centerOk) return -1;
+    if (okAt(p, p.T - 150)) return 150;
+    let lo = 0, hi = 150; // lo: dobra, hi: zła; bisekcja z krokiem 5 K
+    while (hi - lo > 5) {
+      let m = Math.round((lo + hi) / 10) * 5; if (m <= lo) m = lo + 5; if (m >= hi) m = hi - 5;
+      if (okAt(p, p.T - m)) lo = m; else hi = m;
+    }
+    return lo;
+  }
+  function evaluate(p, need = {}) {
+    const r = simulate(p, fx, false), a = assess(r, null), L = r.last;
+    const e = { centerOk: a.numeric === 'ok', margin: a.margin, cycle: L.t, rho: L.rho, shrink: a.shrink, carbon: L.carbon, B: L.B, E: L.E, ox: L.ox, inorg: r.inorg, n: null, minRho: L.rho, maxE: L.E, dTmax: null };
+    if (need.boat) {
+      let n = e.centerOk ? 1 : 0;
+      XS.forEach((x, i) => {
+        if (!fx.uniform || p.dT === 0) { if (e.centerOk) n += WT[i]; return; }
+        const rr = simulate({ ...p, T: p.T - p.dT * x * x }, fx, false), aa = assess(rr, null);
+        if (aa.numeric === 'ok') n += WT[i];
+        e.minRho = Math.min(e.minRho, rr.last.rho); e.maxE = Math.max(e.maxE, rr.last.E);
+      });
+      e.n = n;
+    }
+    if (need.dT) e.dTmax = dTmax(p, e.centerOk);
+    return e;
+  }
+  const VARS = [
+    { k: 'T', n: 'Temperatura, °C', min: 1450, max: 1800, step: 5, on: true },
+    { k: 'hold', n: 'Czas w strefie, min', min: 0.5, max: 20, step: 0.5, on: true },
+    { k: 'ramp', n: 'Nagrzewanie, °C/min', min: 50, max: 1000, step: 25, on: false },
+    { k: 'dew', n: 'Punkt rosy, °C', min: -60, max: 50, step: 1, on: false },
+    { k: 'h2', n: 'Wodór H₂, %', min: 1, max: 100, step: 1, on: false },
+    { k: 'd', n: 'Ziarno, µm', min: 0.8, max: 4, step: 0.1, on: false },
+    { k: 'dT', n: 'Nierównomierność, K', min: 0, max: 150, step: 5, on: false },
+  ];
+  $('vars').innerHTML = '<div class="vrow head"><span>Zmienna</span><span>min</span><span>max</span></div>' + VARS.map(v =>
+    '<div class="vrow"><label class="toggle" for="v-' + v.k + '"><input type="checkbox" id="v-' + v.k + '"' + (v.on ? ' checked' : '') + '><span>' + v.n + '</span></label>' +
+    '<input type="number" id="vmin-' + v.k + '" value="' + v.min + '" step="' + v.step + '" aria-label="' + v.n + ' minimum">' +
+    '<input type="number" id="vmax-' + v.k + '" value="' + v.max + '" step="' + v.step + '" aria-label="' + v.n + ' maksimum"></div>').join('');
+
+  const dTtxt = v => v >= 150 ? '≥ 150' : String(v);
+  const OBJ = {
+    margin: { s: 'Nastawa najdalej od wszystkich progów ocen próbki środkowej, czyli najbardziej odporna na rozrzut.', f: e => e.margin, show: e => [fmt(e.margin, 2), 'zapasu do progów'], v: e => e.margin, dir: 1, unit: 'zapasu', dec: 2 },
+    dTmax: { s: 'Ile chłodniejsze mogą być końce łódki, żeby nadal były dobre. To wymaganie na równomierność grzałki.', f: e => e.dTmax, show: e => [dTtxt(e.dTmax), 'K tolerowanej nierównomierności'], v: e => e.dTmax, dir: 1, unit: 'K', dec: 0, needDT: true },
+    cycle: { s: 'Najkrótszy czas od załadunku do wyjęcia (próbka < 150 °C).', f: e => -e.cycle, show: e => [fmt(e.cycle, 1), 'min cyklu'], v: e => e.cycle, dir: -1, unit: 'min cyklu', dec: 1 },
+    Tmin: { s: 'Najniższa nastawa temperatury, przy której próbki są dobre.', f: (e, p) => -p.T, show: (e, p) => [p.T, '°C'], need: 'T', v: (e, p) => p.T, dir: -1, unit: '°C', dec: 0 },
+    ramp: { s: 'Wolniejsze nagrzewanie wymaga mniejszej mocy grzałki.', f: (e, p) => -p.ramp, show: (e, p) => [p.ramp, '°C/min'], need: 'ramp', v: (e, p) => p.ramp, dir: -1, unit: '°C/min', dec: 0 },
+    rho: { s: 'Największa gęstość powłoki (najgorszej z ocenianych próbek).', f: e => e.minRho, show: e => [fmt(e.minRho, 2), 'g/cm³'], v: e => e.minRho, dir: 1, unit: 'g/cm³', dec: 2 },
+    E: { s: 'Najmniejsze przegrzanie rdzenia (najgorszej z ocenianych próbek).', f: e => -e.maxE, show: e => [fmt(e.maxE, 2), 'przegrzania'], v: e => e.maxE, dir: -1, unit: 'przegrzania E', dec: 2 },
+    good: { s: 'Liczba dobrych próbek na łódce przy nierównomierności z eksperymentu. Miesza proces z jakością grzałki.', f: e => 1e4 * e.n - e.cycle, show: e => [e.n, 'z 9 dobrych'], noReq: true, boatOnly: true, v: e => e.n, dir: 1, unit: 'dobrych próbek', dec: 0 },
+  };
+  const mode = () => $('mode-boat').checked ? 'boat' : 'center';
+  const feasible = (e, md, nreq) => md === 'boat' ? e.n >= nreq : e.centerOk;
+  function objUI() {
+    const o = OBJ[$('obj').value];
+    if (o.boatOnly) $('mode-boat').checked = true;
+    $('obj-s').textContent = o.s;
+    $('nreq-wrap').hidden = !!o.noReq || mode() !== 'boat';
+    $('nreq-o').textContent = $('nreq').value + ' z 9';
+    if (o.need) $('v-' + o.need).checked = true;
+    if (mode() === 'boat' && !fx.uniform) $('obj-s').textContent += ' Uwaga: nierównomierność jest wyłączona w checkliście, więc wszystkie próbki są jak środkowa.';
+  }
+  $('obj').addEventListener('change', () => { objUI(); if (!$('view-opt').hidden) drawMap(true); });
+  ['mode-center', 'mode-boat'].forEach(id => $(id).addEventListener('change', () => { if (mode() === 'center' && OBJ[$('obj').value].boatOnly) $('obj').value = 'margin'; objUI(); if (!$('view-opt').hidden) drawMap(true); }));
+  $('nreq').addEventListener('input', objUI); objUI();
+
+  let best = null, busy = false;
+  function score(e, p, o, md, nreq) {
+    if (!o.noReq && !feasible(e, md, nreq)) return -1e9 + (md === 'boat' ? 1e6 * e.n : 0) + 1e3 * e.margin;
+    return o.f(e, p) + 1e-4 * clamp(e.margin, -5, 5); // remis: wybierz nastawę z większym zapasem do progów
+  }
+  function runOpt() {
+    if (busy) return; busy = true;
+    const base = params(), o = OBJ[$('obj').value], nreq = parseInt($('nreq').value, 10), md = mode();
+    const need = { boat: md === 'boat', dT: !!o.needDT };
+    const free = VARS.filter(v => $('v-' + v.k).checked).map(v => {
+      let lo = parseFloat($('vmin-' + v.k).value), hi = parseFloat($('vmax-' + v.k).value);
+      if (!(lo <= hi)) [lo, hi] = [Math.min(lo, hi) || v.min, Math.max(lo, hi) || v.max];
+      return { ...v, lo: clamp(lo, v.min, v.max), hi: clamp(hi, v.min, v.max) };
+    });
+    const snap = (v, x) => +clamp(Math.round((x - v.lo) / v.step) * v.step + v.lo, v.lo, v.hi).toFixed(3);
+    const memo = new Map();
+    const evalAt = (vec) => {
+      const p = { ...base }; free.forEach((v, i) => p[v.k] = vec[i]);
+      const key = vec.join('|'); if (memo.has(key)) return memo.get(key);
+      const e = evaluate(p, need), res = { vec, p, e, sc: score(e, p, o, md, nreq) }; memo.set(key, res); return res;
+    };
+    const rnd = rng(20261029); // stałe ziarno: ten sam wynik przy tych samych danych
+    let cur = evalAt(free.map(v => snap(v, base[v.k])));
+    const NR = free.length ? 400 : 0;
+    let i = 0, phase = 'rand', steps = free.map(v => Math.max(v.step, (v.hi - v.lo) * 0.25)), total = NR + 260;
+    $('optrun').disabled = true; $('optstat').textContent = 'Liczę…';
+    if (!axesTouched && free.length) { $('mapx').value = (free[1] || VARS.find(v => v.k !== free[0].k)).k; $('mapy').value = free[0].k; }
+    const work = () => {
+      const t0 = performance.now();
+      while (performance.now() - t0 < 30) {
+        if (phase === 'rand') {
+          if (i >= NR) { phase = 'pattern'; continue; }
+          const c = evalAt(free.map(v => snap(v, v.lo + rnd() * (v.hi - v.lo)))); i++;
+          if (c.sc > cur.sc) cur = c;
+        } else {
+          if (!free.length) { finish(); return; }
+          let improved = false;
+          for (let d = 0; d < free.length; d++) for (const sgn of [1, -1]) {
+            const vec = cur.vec.slice(); vec[d] = snap(free[d], vec[d] + sgn * steps[d]);
+            const c = evalAt(vec); i++;
+            if (c.sc > cur.sc + 1e-9) { cur = c; improved = true; }
+          }
+          if (!improved) {
+            let any = false; steps = steps.map((s, d) => { const ns = s / 2; if (ns >= free[d].step) { any = true; return ns; } return s; });
+            if (!any || i > NR + 600) { finish(); return; }
+          }
+        }
+      }
+      $('optprog').style.width = Math.min(100, i / total * 100) + '%';
+      setTimeout(work, 0);
+    };
+    const finish = () => {
+      busy = false; $('optrun').disabled = false; $('optprog').style.width = '100%';
+      best = cur; best.free = free; best.o = o; best.nreq = nreq; best.base = base; best.md = md;
+      best.e = evaluate(best.p, { boat: true, dT: true }); // pełny opis wyniku
+      $('optstat').textContent = 'Policzono ' + fint(memo.size) + ' różnych nastaw.';
+      renderResult(); drawMap(true);
+    };
+    setTimeout(work, 0);
+  }
+  function renderResult() {
+    const b = best, o = b.o, feas = o.noReq || feasible(b.e, b.md, b.nreq), [val, unit] = o.show(b.e, b.p);
+    const rows = VARS.map(v => {
+      const changed = b.free.some(f => f.k === v.k);
+      return '<tr><td>' + v.n + '</td><td class="n">' + fmt(b.base[v.k], v.step < 1 ? 1 : 0) + '</td><td class="n"' + (changed ? ' style="font-weight:600"' : '') + '>' + fmt(b.p[v.k], v.step < 1 ? 1 : 0) + '</td></tr>';
+    }).join('');
+    const crit = b.md === 'boat' ? 'co najmniej ' + b.nreq + ' z 9 dobrych próbek na łódce' : 'dobra próbka środkowa';
+    $('result').innerHTML = '<h2>Wynik: ' + $('obj').selectedOptions[0].textContent.toLowerCase() + '</h2>' +
+      (feas ? '<div class="bignum">' + val + '<small>' + unit + '</small></div>' : '<div class="verdict bad">Nie znaleziono nastaw spełniających kryterium: ' + crit + '.</div>') +
+      '<p class="muted">Kryterium: ' + crit + '. Próbka środkowa: ' + (b.e.centerOk ? 'dobra' : 'poza normą') + ' · zapas ' + fmt(b.e.margin, 2) + ' · tolerowana nierównomierność grzałki ' + (b.e.dTmax < 0 ? '—' : dTtxt(b.e.dTmax) + ' K') + ' · na łódce przy ΔT = ' + b.p.dT + ' K: ' + b.e.n + ' z 9 dobrych · cykl ' + fmt(b.e.cycle, 1) + ' min</p>' +
+      '<div class="tablewrap"><table><thead><tr><th>Nastawa</th><th>Teraz</th><th>Optimum</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div><button type="button" class="run" id="apply">Przenieś do eksperymentu</button></div>';
+    $('apply').onclick = () => { applyProcess(b.p); compute(); location.hash = 'eksperyment'; play(); };
+  }
+
+  // ---------- mapa ----------
+  let mapData = null, mapMeta = null, axesTouched = false;
+  const BG = {
+    obj: { n: 'Optymalizowana wartość (cel)' },
+    margin: { n: 'Zapas procesu (próbka środkowa)', v: e => e.margin, dir: 1, unit: 'zapasu', dec: 2 },
+    dTmax: { n: 'Tolerowana nierównomierność grzałki ΔT_max', v: e => e.dTmax, dir: 1, unit: 'K', dec: 0, need: { dT: true } },
+    n: { n: 'Dobre próbki na łódce (ΔT z eksperymentu)', v: e => e.n, dir: 1, unit: 'z 9', dec: 0, need: { boat: true } },
+    rho: { n: 'Gęstość warstwy', v: e => e.rho, dir: 1, unit: 'g/cm³', dec: 2 },
+    shrink: { n: 'Skurcz objętościowy', v: e => e.shrink, dir: -1, unit: '%', dec: 1 },
+    carbon: { n: 'Węgiel z kleju', v: e => e.inorg ? null : e.carbon * 100, dir: -1, unit: '%', dec: 1 },
+    B: { n: 'Pęcherze z azotanu', v: e => e.inorg ? e.B : null, dir: -1, unit: '', dec: 2 },
+    E: { n: 'Przegrzanie rdzenia E', v: e => e.E, dir: -1, unit: '', dec: 2 },
+    ox: { n: 'Utlenienie rdzenia', v: e => e.ox, dir: -1, unit: '', dec: 2 },
+    cycle: { n: 'Czas cyklu', v: e => e.cycle, dir: -1, unit: 'min', dec: 1 },
+  };
+  $('mapbg').innerHTML = Object.entries(BG).map(([k, b]) => '<option value="' + k + '">' + b.n + '</option>').join('');
+  ['mapx', 'mapy'].forEach(id => $(id).innerHTML = VARS.map(v => '<option value="' + v.k + '">' + v.n + '</option>').join(''));
+  $('mapx').value = 'hold'; $('mapy').value = 'T';
+  ['mapx', 'mapy'].forEach(id => $(id).addEventListener('change', () => { axesTouched = true; if ($('mapx').value === $('mapy').value) $(id === 'mapx' ? 'mapy' : 'mapx').value = VARS.find(v => v.k !== $(id).value).k; drawMap(true); }));
+  $('mapbg').addEventListener('change', () => drawMap(true));
+  const RAMP = ['#f6e7a1', '#b7dc96', '#5fb79c', '#2b8a9b', '#28517e', '#271f4f'];
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  function ramp(u) { u = clamp(u, 0, 1) * (RAMP.length - 1); const i = Math.min(RAMP.length - 2, Math.floor(u)), f = u - i, a = hex(RAMP[i]), b = hex(RAMP[i + 1]); return 'rgb(' + a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(',') + ')'; }
+  function niceTicks(lo, hi, n = 6) { const span = hi - lo || 1, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw); const out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-9; v += st) out.push(+v.toFixed(6)); return out; }
+  function axisRange(k) {
+    const v = VARS.find(x => x.k === k); let lo = parseFloat($('vmin-' + k).value), hi = parseFloat($('vmax-' + k).value);
+    if (!(lo < hi)) { lo = v.min; hi = v.max; }
+    lo = clamp(lo, v.min, v.max); hi = clamp(hi, v.min, v.max);
+    const n = Math.min(36, Math.round((hi - lo) / v.step) + 1);
+    return { v, lo, hi, n, at: i => n === 1 ? lo : +(Math.round((lo + (hi - lo) * i / (n - 1)) / v.step) * v.step).toFixed(3) };
+  }
+  function drawMap(recompute = true) {
+    const cvs = $('map'), c = cvs.getContext('2d'), W = cvs.width, H = cvs.height;
+    const L = 110, Rm = 24, Tp = 20, B = 96;
+    const css = getComputedStyle(document.documentElement), col = n => css.getPropertyValue(n).trim();
+    const o = OBJ[$('obj').value], nreq = parseInt($('nreq').value, 10), md = mode(), bgk = $('mapbg').value;
+    const bg = bgk === 'obj' ? { n: 'Cel: ' + $('obj').selectedOptions[0].textContent.toLowerCase(), v: o.v, dir: o.dir, unit: o.unit, dec: o.dec, need: { dT: !!o.needDT, boat: !!o.boatOnly } } : BG[bgk];
+    const X = axisRange($('mapx').value), Y = axisRange($('mapy').value);
+    const paint = () => {
+      const M = mapMeta; if (!M) return;
+      c.clearRect(0, 0, W, H);
+      const cw = (W - L - Rm) / M.X.n, ch = (H - Tp - B) / M.Y.n;
+      c.fillStyle = col('--rule'); c.fillRect(L, Tp, W - L - Rm, H - Tp - B);
+      const valid = d => d && d.val != null && !(M.bgk === 'dTmax' && d.val < 0) && (M.bgk !== 'obj' || d.ok);
+      const vals = mapData.filter(valid).map(d => d.val);
+      const vmin = vals.length ? Math.min(...vals) : 0, vmax = vals.length ? Math.max(...vals) : 1;
+      mapData.forEach((d, k) => {
+        if (!valid(d)) return;
+        const xi = k % M.X.n, yi = Math.floor(k / M.X.n), x = L + xi * cw, y = Tp + (M.Y.n - 1 - yi) * ch;
+        let u = vmax > vmin ? (d.val - vmin) / (vmax - vmin) : 1; if (M.bg.dir < 0) u = 1 - u;
+        c.fillStyle = ramp(u); c.fillRect(x, y, Math.ceil(cw), Math.ceil(ch));
+        if (!d.ok) { c.fillStyle = col('--panel'); c.globalAlpha = 0.6; c.fillRect(x, y, Math.ceil(cw), Math.ceil(ch)); c.globalAlpha = 1; }
+      });
+      const px = (k, v) => { const R = M[k]; const f = R.hi > R.lo ? (v - R.lo) / (R.hi - R.lo) : 0.5; return k === 'X' ? L + cw / 2 + f * (W - L - Rm - cw) : Tp + (H - Tp - B) - ch / 2 - f * (H - Tp - B - ch); };
+      c.fillStyle = col('--muted'); c.font = '24px IBM Plex Mono, monospace';
+      c.textAlign = 'right'; niceTicks(M.Y.lo, M.Y.hi).forEach(v => c.fillText(fmt(v, M.Y.v.step < 1 ? 1 : 0), L - 10, px('Y', v) + 8));
+      c.textAlign = 'center'; niceTicks(M.X.lo, M.X.hi, 8).forEach(v => c.fillText(fmt(v, M.X.v.step < 1 ? 1 : 0), px('X', v), H - B + 32));
+      c.font = '26px IBM Plex Sans, sans-serif'; c.fillStyle = col('--ink');
+      c.fillText(M.X.v.n, L + (W - L - Rm) / 2, H - 18);
+      c.save(); c.translate(28, Tp + (H - Tp - B) / 2); c.rotate(-Math.PI / 2); c.fillText(M.Y.v.n, 0, 0); c.restore();
+      const inR = (R, v) => v >= R.lo - 1e-9 && v <= R.hi + 1e-9;
+      const mark = (p, kind) => {
+        if (!p || !inR(M.X, p[M.X.v.k]) || !inR(M.Y, p[M.Y.v.k])) return;
+        const x = px('X', p[M.X.v.k]), y = px('Y', p[M.Y.v.k]);
+        c.lineWidth = 4;
+        if (kind === 'o') { c.strokeStyle = '#ffffff'; c.beginPath(); c.arc(x, y, 13, 0, 6.283); c.stroke(); c.strokeStyle = '#111'; c.lineWidth = 2; c.stroke(); }
+        else { c.strokeStyle = '#ffffff'; c.lineWidth = 7; c.beginPath(); c.moveTo(x - 13, y - 13); c.lineTo(x + 13, y + 13); c.moveTo(x + 13, y - 13); c.lineTo(x - 13, y + 13); c.stroke(); c.strokeStyle = col('--bad'); c.lineWidth = 4; c.stroke(); }
+      };
+      mark(params(), 'o'); if (best) mark(best.p, 'x');
+      const f = v => (M.bgk === 'dTmax' || (M.bgk === 'obj' && M.o === OBJ.dTmax)) && v >= 150 ? '≥ 150' : fmt(v, M.bg.dec);
+      const lo = M.bg.dir > 0 ? vmin : vmax, hi = M.bg.dir > 0 ? vmax : vmin;
+      const crit = M.md === 'boat' ? 'mniej niż ' + M.nreq + ' dobrych próbek na łódce' : 'próbka środkowa poza normą';
+      $('mapscale').innerHTML = vals.length
+        ? '<span>' + f(lo) + '</span><span class="bar" style="background:linear-gradient(90deg,' + RAMP.join(',') + ')"></span><span>' + f(hi) + ' ' + M.bg.unit + '</span><span>→ lepiej</span><span><i style="background:var(--rule)"></i> ' + (M.bgk === 'obj' ? '' : 'przygaszone: ') + crit + '</span>'
+        : 'Brak wartości do pokazania w tym zakresie (' + crit + ').';
+    };
+    $('maptitle').textContent = 'Mapa: ' + bg.n.charAt(0).toLowerCase() + bg.n.slice(1);
+    const base = { ...(best ? best.p : params()) };
+    $('mapnote').textContent = 'Kolor tła: ' + bg.n.charAt(0).toLowerCase() + bg.n.slice(1) + ' (ciemniej = lepiej). Kryterium dobrej nastawy: ' + (md === 'boat' ? 'co najmniej ' + nreq + ' z 9 dobrych próbek przy ΔT z eksperymentu' : 'dobra próbka środkowa, bez wpływu grzałki') + '. Pozostałe zmienne są ustawione ' + (best ? 'na znalezionym optimum' : 'jak w zakładce „Eksperyment”') + '. Kółko: bieżąca nastawa z „Eksperymentu”. Krzyżyk: znalezione optimum.';
+    if (!recompute && mapData && mapMeta) { paint(); return; }
+    const need = { boat: md === 'boat' || !!(bg.need && bg.need.boat), dT: !!(bg.need && bg.need.dT) };
+    mapMeta = { X, Y, o, nreq, md, bg, bgk }; const N = X.n * Y.n; mapData = new Array(N).fill(null);
+    let k = 0; $('maprun').disabled = true;
+    const job = mapMeta;
+    const work = () => {
+      if (job !== mapMeta) return; // nowsze przeliczenie przejęło mapę
+      const t0 = performance.now();
+      while (k < N && performance.now() - t0 < 30) {
+        const xi = k % X.n, yi = Math.floor(k / X.n), p = { ...base, [X.v.k]: X.at(xi), [Y.v.k]: Y.at(yi) };
+        const e = evaluate(p, need); mapData[k] = { ok: feasible(e, md, nreq), val: bg.v(e, p) }; k++;
+      }
+      paint();
+      if (k < N) setTimeout(work, 0); else $('maprun').disabled = false;
+    };
+    work();
+  }
+  $('optrun').onclick = runOpt;
+  $('maprun').onclick = () => drawMap(true);
+  $('optform').addEventListener('submit', e => e.preventDefault());
+
+  // ---------- kalibracja (zakładka wzorów) ----------
+  const ALL = {}; EFFECTS.forEach(e => ALL[e.k] = true);
+  const REF = { a: 80, b: 80, h: 60, r: 40, ramp: 400, dew: 10, d: 2, talc: false, h2: 100, binder: 'org' };
+  const calib = [
+    ['Kataforeza, 1650 °C / 3 min', { T: 1650, hold: 3 }], ['Kataforeza, 1650 °C / 1 min', { T: 1650, hold: 1 }],
+    ['Kataforeza, 1650 °C / 5 min', { T: 1650, hold: 5 }], ['Górna granica, 1700 °C / 3 min', { T: 1700, hold: 3 }],
+    ['Dolna granica, 1600 °C / 5 min', { T: 1600, hold: 5 }], ['Talk, 1600 °C / 7 min', { T: 1600, hold: 7, talc: true }],
+    ['Klej Al(NO₃)₃, 1585 °C / 3 min', { T: 1585, hold: 3, binder: 'inorg' }], ['Klej Al(NO₃)₃, h = 120 µm, 1000 °C/min', { T: 1585, hold: 3, binder: 'inorg', h: 120, ramp: 1000 }],
+    ['Za zimno, 1520 °C / 3 min', { T: 1520, hold: 3 }], ['Za gorąco, 1750 °C / 10 min', { T: 1750, hold: 10 }],
+    ['Suchy H₂ (rosa −40 °C)', { T: 1650, hold: 3, dew: -40 }], ['Mokry H₂ (rosa +45 °C)', { T: 1650, hold: 3, dew: 45 }],
+    ['N₂ + 5 % H₂, rosa +10 °C', { T: 1650, hold: 3, h2: 5 }], ['N₂ + 5 % H₂, rosa −20 °C', { T: 1650, hold: 3, h2: 5, dew: -20 }],
+    ['Ostra krawędź r = 0, h = 150 µm, 1700 °C', { T: 1700, hold: 3, r: 0, h: 150 }],
+  ];
+  const VERD = { ok: 'dobra', warn: 'do sprawdzenia', bad: 'brak' };
+  document.querySelector('#calib tbody').innerHTML = calib.map(([n, v]) => {
+    const r = simulate({ ...REF, ...v }, ALL, false), a = assess(r, null), m = a.m;
+    const c = (o, txt) => '<td class="n ' + (o.st === 'off' ? '' : o.st) + '">' + (o.st === 'off' ? '—' : txt) + '</td>';
+    return '<tr><td>' + n + '</td>' + c(m.rho, fmt(m.rho.v, 2)) + c(m.shrink, fmt(a.shrink, 1)) + c(m.carbon, m.carbon.v != null ? fmt(m.carbon.v, 3) : '') + c(m.B, m.B.v != null ? fmt(m.B.v, 2) : '') + c(m.E, fmt(m.E.v, 2)) + c(m.ox, fmt(m.ox.v, 2)) + '<td class="' + a.overall + '">' + VERD[a.overall] + '</td></tr>';
+  }).join('');
+
+  // ---------- zakładki ----------
+  let mapDone = false;
+  function route() {
+    const h = location.hash.slice(1), v = h === 'wzory' ? 'wzory' : h === 'optymalizacja' ? 'opt' : 'exp';
+    ['exp', 'opt', 'wzory'].forEach(k => { $('view-' + k).hidden = k !== v; $('tab-' + k).setAttribute('aria-selected', String(k === v)); });
+    if (v === 'opt' && !mapDone) { mapDone = true; drawMap(true); }
+    else if (v === 'opt') drawMap(false);
+  }
+  addEventListener('hashchange', route); route();
+})();
+</script>

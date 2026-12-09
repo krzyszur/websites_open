@@ -12,6 +12,7 @@
 | [`lawka-na-buty/`](lawka-na-buty/) | Hallway shoe bench with a built-in Roborock Saros 20 Flow dock, lift-up lid and steel-rod rack: 3D model, clearance checks, drawings, cut list. | Ławka na buty ze stacją Roborock Saros 20 Flow, podnoszoną klapą i rusztem z prętów: model 3D, kontrole wymiarów, rysunki, formatki. |
 | [`mikroperforacja-laser/`](mikroperforacja-laser/) | Laser micro-perforation calculator for SS 304, Cu and Al sheet: wavelength, pulse duration and energy, drilling method, time and machine class. | Kalkulator mikroperforacji laserowej blach SS 304, Cu i Al: długość fali, czas i energia impulsu, metoda wiercenia, czas i klasa maszyny. |
 | [`obrazy-nad-pianinem/`](obrazy-nad-pianinem/) | Planner for hanging three framed pictures above a piano on a true-scale wall photo (LiDAR-measured). | Planer zawieszenia trzech obrazów nad pianinem na zdjęciu ściany w skali 1:1 (wymiary z LiDAR). |
+| [`piec-do-wypalania-alundu/`](piec-do-wypalania-alundu/) | Alumina (Al2O3) firing furnace simulator: H2/N2 atmosphere, sample cross-section, T(t) chart, process-window optimiser. | Symulator pieca do wypalania alundu (Al2O3): atmosfera H2/N2, przekrój próbki, wykres T(t), optymalizacja okna procesu. |
 | [`stek-z-poledwicy/`](stek-z-poledwicy/) | Beef tenderloin steak recipe (PL/EN): prep, searing, oven finish at 180°C, doneness temperature table, resting. | Przepis na stek z polędwicy wołowej (PL/EN): przygotowanie, smażenie, dokończenie w piekarniku 180°C, tabela temperatur, odpoczynek. |
 
 ## Structure / Struktura
