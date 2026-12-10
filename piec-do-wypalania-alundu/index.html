@@ -537,7 +537,7 @@ svg.pid.live .seg { opacity: .22; } svg.pid.live .seg.on { opacity: 1; stroke-da
   <!-- PID-HTML-START -->
 <div id="view-pid" class="view" hidden>
   <div class="pidwrap">
-    <div class="pid-banner" role="note"><b>PROPOZYCJA, NIE PROJEKT WYKONAWCZY.</b> To szkic koncepcyjny układu gazowego (rewizja B), zrobiony na podstawie założeń z projektu i literatury. Numeracja przyrządów jest robocza, dobór elementów nie był sprawdzony przez specjalistę. Przed budową układ z wodorem wymaga przeglądu bezpieczeństwa (HAZOP, ocena ryzyka wybuchu ATEX) i uzgodnienia z dostawcami armatury.</div>
+    <div class="pid-banner" role="note"><b>PROPOZYCJA, NIE PROJEKT WYKONAWCZY.</b> To szkic koncepcyjny układu gazowego (rewizja C), zrobiony na podstawie założeń z projektu i literatury. Numeracja przyrządów jest robocza, dobór elementów nie był sprawdzony przez specjalistę. Przed budową układ z wodorem wymaga przeglądu bezpieczeństwa (HAZOP, ocena ryzyka wybuchu ATEX) i uzgodnienia z dostawcami armatury.</div>
     <div class="pid-bar">
       <div class="pid-modes" role="group" aria-label="Stan układu">
         <button type="button" data-mode="idle" aria-pressed="true">Postój</button>
@@ -608,23 +608,28 @@ svg.pid.live .seg { opacity: .22; } svg.pid.live .seg.on { opacity: 1; stroke-da
 <text class="sm c" x="610" y="392">↑ PLC</text>
 <text class="sm" x="534" y="438" style="display:none"></text>
 <circle class="node" cx="700" cy="280" r="3.5"/>
-<path class="heatband" d="M654 280 H700"/>
-<path class="heatband" d="M700 280 H880"/>
+<path class="heatband" d="M654 280 H800"/>
 <path class="ln mix seg" data-g="mix2a" d="M700 280 H760"/>
-<path class="ln mix seg" data-g="mix3" d="M760 280 H880"/>
-<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="768" y="290" width="110" height="30"/><text class="sm" x="772" y="302">HT-1 linia grzana</text><text class="sm" x="772" y="314">T ≥ T kąpieli + 10 °C</text></g>
+<path class="ln mix seg" data-g="mix3" d="M760 280 H800"/>
+<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="660" y="270" width="138" height="20"/><text class="mono" x="724" y="302">HT-1</text></g>
 <g class="cmp" data-id="AIT-1" tabindex="0" role="button" aria-label="AIT-1"><circle class="hit" cx="730" cy="238" r="19"/><circle class="inst" cx="730" cy="238" r="15"/><path class="thin" d="M715 238 H745"/><text class="mono c" x="730" y="235" style="font-size:9.6px">AIT</text><text class="mono c" x="730" y="248" style="font-size:9.6px">1</text></g>
 <path class="thin" d="M730 253 V280"/><path class="sig" d="M730 223 V100"/>
-<g class="cmp" data-id="PIT-1" tabindex="0" role="button" aria-label="PIT-1"><circle class="hit" cx="830" cy="238" r="19"/><circle class="inst" cx="830" cy="238" r="15"/><path class="thin" d="M815 238 H845"/><text class="mono c" x="830" y="235" style="font-size:9.6px">PIT</text><text class="mono c" x="830" y="248" style="font-size:9.6px">1</text></g>
-<path class="thin" d="M830 253 V280"/><path class="sig" d="M830 223 V100"/>
+<g class="cmp" data-id="PIT-1" tabindex="0" role="button" aria-label="PIT-1"><circle class="hit" cx="775" cy="238" r="19"/><circle class="inst" cx="775" cy="238" r="15"/><path class="thin" d="M760 238 H790"/><text class="mono c" x="775" y="235" style="font-size:9.6px">PIT</text><text class="mono c" x="775" y="248" style="font-size:9.6px">1</text></g>
+<path class="thin" d="M775 253 V280"/><path class="sig" d="M775 223 V100"/>
+<g class="cmp" data-id="HX-1" tabindex="0" role="button" aria-label="HX-1"><rect class="hit" x="796" y="218" width="78" height="80"/><rect class="box hx" x="800" y="222" width="70" height="72" rx="3"/><text class="mono c" x="835" y="262">HX-1</text><text class="sm c" x="835" y="310">wymiennik</text><text class="sm c" x="835" y="322">przeciwprąd</text></g>
+<path class="ln mix seg" data-g="mix3" d="M800 280 H880"/>
+<path class="ln mix seg" data-g="out" d="M880 236 H806 V176 H1064 V250"/>
+<g class="cmp" data-id="TT-4" tabindex="0" role="button" aria-label="TT-4"><circle class="hit" cx="850" cy="176" r="19"/><circle class="inst" cx="850" cy="176" r="15"/><path class="thin" d="M835 176 H865"/><text class="mono c" x="850" y="173" style="font-size:9.6px">TT</text><text class="mono c" x="850" y="186" style="font-size:9.6px">4</text></g>
+<path class="sig" d="M850 161 V100"/>
+<text class="sm" x="884" y="196" style="display:none"></text>
 <g class="cmp" data-id="R-1" tabindex="0" role="button" aria-label="R-1"><rect class="hit" x="880" y="190" width="180" height="262"/><rect class="jacket" x="880" y="190" width="180" height="262" rx="14"/><rect class="inner" x="894" y="206" width="152" height="232" rx="8"/><rect class="shield" x="918" y="320" width="104" height="84" rx="3"/><rect class="shield" x="912" y="312" width="116" height="100" rx="3"/><rect class="shield" x="906" y="304" width="128" height="116" rx="3"/><path class="heater" d="M938 436 V404 L930 384 L934 360 H1006 L1010 384 L1002 404 V436"/><rect class="cath" x="944" y="352" width="9" height="7"/><rect class="cath" x="960" y="352" width="9" height="7"/><rect class="cath" x="976" y="352" width="9" height="7"/><rect class="cath" x="992" y="352" width="9" height="7"/><text class="b c" x="965" y="232">R-1</text><text class="sm c" x="965" y="246">komora 316L</text><text class="sm c" x="965" y="259">płaszcz wodny</text><text class="sm" x="900" y="298">wlot</text></g>
 <rect class="glass" x="1002" y="184" width="20" height="14" rx="2"/>
 <path class="sight" d="M1012 148 V352"/>
 <g class="cmp" data-id="TE-2" tabindex="0" role="button" aria-label="TE-2"><rect class="hit" x="963" y="116" width="98" height="36"/><rect class="box" x="967" y="120" width="90" height="28" rx="3"/><text class="mono c" x="1012.0" y="138.0">Pirometr</text></g>
 <path class="sig" d="M1012 120 V100"/>
-<g class="cmp" data-id="TE-1" tabindex="0" role="button" aria-label="TE-1"><circle class="hit" cx="1068" cy="392" r="19"/><circle class="inst" cx="1068" cy="392" r="15"/><path class="thin" d="M1053 392 H1083"/><text class="mono c" x="1068" y="389" style="font-size:9.6px">TE</text><text class="mono c" x="1068" y="402" style="font-size:9.6px">1</text></g>
-<path class="thin" d="M1055 392 H1034"/><path class="sig" d="M1068 379 V100"/>
-<path class="ln mix seg" data-g="out" d="M1060 250 H1142 M1190 250 H1215 M1239 250 H1280 V222"/>
+<g class="cmp" data-id="TE-1" tabindex="0" role="button" aria-label="TE-1"><circle class="hit" cx="1082" cy="392" r="19"/><circle class="inst" cx="1082" cy="392" r="15"/><path class="thin" d="M1067 392 H1097"/><text class="mono c" x="1082" y="389" style="font-size:9.6px">TE</text><text class="mono c" x="1082" y="402" style="font-size:9.6px">1</text></g>
+<path class="thin" d="M1067 392 H1034"/><text class="sm c" x="1082" y="418">→ PLC</text>
+<path class="ln mix seg" data-g="out" d="M1064 250 H1142 M1190 250 H1215 M1239 250 H1280 V222"/>
 <g class="cmp" data-id="PIT-2" tabindex="0" role="button" aria-label="PIT-2"><circle class="hit" cx="1086" cy="214" r="19"/><circle class="inst" cx="1086" cy="214" r="15"/><path class="thin" d="M1071 214 H1101"/><text class="mono c" x="1086" y="211" style="font-size:9.6px">PIT</text><text class="mono c" x="1086" y="224" style="font-size:9.6px">2</text></g>
 <path class="thin" d="M1086 229 V250"/><path class="sig" d="M1086 199 V100"/>
 <path class="ln mix seg" data-g="out" d="M1128 250 V190"/>
@@ -653,19 +658,20 @@ svg.pid.live .seg { opacity: .22; } svg.pid.live .seg.on { opacity: 1; stroke-da
 <text class="sm" x="1100" y="520">przepływ i temp. wody powrotnej</text>
 <text class="sm" x="926" y="500">zasilanie ↑</text><text class="sm" x="1038" y="568">powrót ↓</text>
 <rect class="zone" x="16" y="542" width="740" height="228" rx="8"/><text class="zt" x="26" y="558">LOGIKA BLOKAD (propozycja do przeglądu bezpieczeństwa)</text>
-<text class="b" x="28" y="578">Otwarcie SV-1 (H₂) tylko gdy jednocześnie:</text>
-<text class="sm2" x="28" y="593.4">1. komora spłukana N₂ (≥ 5 objętości, ok. 50 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty</text>
-<text class="sm2" x="28" y="608.8">2. płomień na B-1 (BS-1, zapalnik IG-1), woda chłodząca OK (FS-1, TT-3 < 45 °C)</text>
-<text class="sm2" x="28" y="624.1999999999999">3. PIT-1 i PIT-2 w oknie ciśnienia, AE-1 < 10 % DGW, wyciąg pracuje, SV-3 (powietrze) zamknięty</text>
-<text class="b" x="28" y="639.5999999999999">Wyzwolenie (warunek zanika, STOP lub brak zasilania):</text>
-<text class="sm2" x="28" y="654.9999999999999">SV-1 zamyka się (NC), SV-2 otwiera się (NO) i płucze N₂ przez RO-1, FCV-1 otwiera się (sucho),</text>
-<text class="sm2" x="28" y="670.3999999999999">XV-1 zamyka się, zasilacz grzałki OFF, komora stygnie w N₂, alarm w PLC i na HMI.</text>
-<text class="b" x="28" y="685.7999999999998">Płukanie powietrzem przed otwarciem komory (serwis):</text>
-<text class="sm2" x="28" y="701.1999999999998">SV-3 wolno otworzyć tylko przy zamkniętym SV-1, T w komorze (TE-1) < 200 °C i po płukaniu N₂;</text>
-<text class="sm2" x="28" y="716.5999999999998">SV-1 jest zablokowany, dopóki SV-3 jest otwarty (wzajemne wykluczenie w przekaźniku bezpieczeństwa).</text>
-<text class="sm2" x="28" y="731.9999999999998">Zamek pokrywy DL-1 zwalnia się dopiero, gdy AIT-2 pokazuje O₂ ≥ 19,5 % przez zadany czas,</text>
-<text class="sm2" x="28" y="747.3999999999997">żeby technik nie otwierał komory pełnej azotu.</text>
-<text class="b" x="28" y="762.7999999999997">Punkt rosy: AIT-1 → PID w PLC → FCV-1 (udział gazu mokrego); kąpiel TB-1 ma stałą temperaturę.</text>
+<text class="b" x="28" y="574">Otwarcie SV-1 (H₂) tylko gdy jednocześnie:</text>
+<text class="sm2" x="28" y="588.2">1. komora spłukana N₂ (≥ 5 objętości, ok. 50 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty</text>
+<text class="sm2" x="28" y="602.4000000000001">2. płomień na B-1 (BS-1, zapalnik IG-1), woda chłodząca OK (FS-1, TT-3 < 45 °C)</text>
+<text class="sm2" x="28" y="616.6000000000001">3. PIT-1 i PIT-2 w oknie ciśnienia, AE-1 < 10 % DGW, wyciąg pracuje, SV-3 (powietrze) zamknięty</text>
+<text class="b" x="28" y="630.8000000000002">Wyzwolenie (warunek zanika, STOP lub brak zasilania):</text>
+<text class="sm2" x="28" y="645.0000000000002">SV-1 zamyka się (NC), SV-2 otwiera się (NO) i płucze N₂ przez RO-1, FCV-1 otwiera się (sucho),</text>
+<text class="sm2" x="28" y="659.2000000000003">XV-1 zamyka się, zasilacz grzałki OFF, komora stygnie w N₂, alarm w PLC i na HMI.</text>
+<text class="b" x="28" y="673.4000000000003">Płukanie powietrzem przed otwarciem komory (serwis):</text>
+<text class="sm2" x="28" y="687.6000000000004">SV-3 wolno otworzyć tylko przy zamkniętym SV-1, T w komorze (TE-1) < 200 °C i po płukaniu N₂;</text>
+<text class="sm2" x="28" y="701.8000000000004">SV-1 jest zablokowany, dopóki SV-3 jest otwarty (wzajemne wykluczenie w przekaźniku bezpieczeństwa).</text>
+<text class="sm2" x="28" y="716.0000000000005">Zamek pokrywy DL-1 zwalnia się dopiero, gdy AIT-2 pokazuje O₂ ≥ 19,5 % przez zadany czas,</text>
+<text class="sm2" x="28" y="730.2000000000005">żeby technik nie otwierał komory pełnej azotu.</text>
+<text class="sm2" x="28" y="744.4000000000005">TT-4 (gaz za HX-1) > 150 °C: alarm, > 200 °C: STOP (ochrona bełkotki olejowej i FA-2).</text>
+<text class="b" x="28" y="758.6000000000006">Punkt rosy: AIT-1 → PID w PLC → FCV-1 (udział gazu mokrego); kąpiel TB-1 ma stałą temperaturę.</text>
 <rect class="zone" x="772" y="542" width="122" height="228" rx="8"/><text class="zt" x="780" y="558">LEGENDA</text>
 <path class="ln h2" d="M780 574 H806"/>
 <text class="sm" x="812" y="578">H₂</text>
@@ -684,7 +690,7 @@ svg.pid.live .seg { opacity: .22; } svg.pid.live .seg.on { opacity: 1; stroke-da
 <text class="sm" x="780" y="698">NC zamk. bez prądu</text><text class="sm" x="780" y="711">NO otw. bez prądu</text>
 <text class="sm" x="780" y="724">PR reduktor, FA</text><text class="sm" x="780" y="737">przerywacz płomienia</text>
 <text class="sm" x="780" y="750">MFC regul. przepł.</text><text class="sm" x="780" y="763">DGW dolna gran. wybuch.</text>
-<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/><path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/><text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text><text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text><text class="sm" x="1080" y="731">Rev. B (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text><text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text><text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text><text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>
+<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/><path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/><text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text><text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text><text class="sm" x="1080" y="731">Rev. C (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text><text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text><text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text><text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>
 </svg></div>
     <div class="pid-cols">
       <div class="pid-card" id="pid-info" aria-live="polite">
@@ -696,9 +702,11 @@ svg.pid.live .seg { opacity: .22; } svg.pid.live .seg.on { opacity: 1; stroke-da
         <label>H₂ (FIC-1)<input type="range" id="pid-h2" min="0.5" max="5" step="0.1" value="3"><output id="pid-h2o"></output></label>
         <label>N₂ do mieszaniny (FIC-2)<input type="range" id="pid-n2" min="0" max="30" step="0.1" value="0"><output id="pid-n2o"></output></label>
         <label>Temperatura kąpieli (TIC-1)<input type="range" id="pid-tb" min="20" max="40" step="1" value="30"><output id="pid-tbo"></output></label>
+        <label>Gaz z komory (przed HX-1)<input type="range" id="pid-tg" min="200" max="1000" step="10" value="500"><output id="pid-tgo"></output></label>
+        <label>Sprawność HX-1 ε<input type="range" id="pid-eps" min="0.5" max="0.95" step="0.01" value="0.8"><output id="pid-epso"></output></label>
         <label>Punkt rosy Td (AIT-1)<input type="range" id="pid-td" min="0" max="40" step="1" value="10"><output id="pid-tdo"></output></label>
         <div class="rd" id="pid-rd"></div>
-        <p class="pid-small">Obliczenia są orientacyjne: gaz mokry nasycony w temperaturze kąpieli, rozcieńczony suchym bypassem (psat(Td) = udział · psat(T kąpieli)), ciśnienie 1 bar, wzór Magnusa. Czy taka wilgotność jest bezpieczna dla grzałki Mo i dla rdzenia katody, sprawdź w zakładce „Eksperyment” i w opisie modelu.</p>
+        <p class="pid-small">Obliczenia są orientacyjne (temperatura gazu z komory jest założona, a nie obliczona; równe pojemności cieplne obu strumieni, ok. 1,3 J/(l·K)): gaz mokry nasycony w temperaturze kąpieli, rozcieńczony suchym bypassem (psat(Td) = udział · psat(T kąpieli)), ciśnienie 1 bar, wzór Magnusa. Czy taka wilgotność jest bezpieczna dla grzałki Mo i dla rdzenia katody, sprawdź w zakładce „Eksperyment” i w opisie modelu.</p>
       </div>
     </div>
     <p class="pid-small">Rysunek w PDF pokazuje układ w stanie neutralnym (bez animacji i stanów zaworów) na arkuszu A3. Wersje: pdf i schemat powstały z tego samego źródła (<code>src/build_pid.py</code>).</p>
@@ -1591,14 +1599,14 @@ svg.pid.live .seg { opacity: .22; } svg.pid.live .seg.on { opacity: 1; stroke-da
       'HUM-1': ['Nawilżacz (saturator)', 'Nasyca gałąź mokrą parą wodną w temperaturze kąpieli.', 'Naczynie nierdzewne lub szklane z rurką zanurzoną w wodzie demineralizowanej, w termostacie TB-1 (np. 30 °C).', 'Gaz za nawilżaczem ma punkt rosy równy temperaturze kąpieli, a po zmieszaniu z gazem suchym spada do zadanej wartości. Punkt rosy nie może przekroczyć temperatury kąpieli.'],
       'TIC-1': ['Regulacja temperatury kąpieli', 'Utrzymuje stałą temperaturę wody w nawilżaczu.', 'Termostat z grzaniem, czujnik Pt100, np. 30 °C (20–40 °C).', 'Stała temperatura kąpieli upraszcza regulację: punkt rosy ustawia bypass FCV-1, nie termostat.'],
       'AIT-1': ['Czujnik punktu rosy', 'Mierzy punkt rosy gazu wchodzącego do komory i zamyka pętlę na FCV-1.', 'Pojemnościowy lub z lustrem schładzanym, odporny na H₂, zakres −20…+40 °C.', 'Mierzy gaz po zmieszaniu gałęzi i za linią grzaną, więc widzi gaz, nie skropliny.'],
-      'HT-1': ['Linia grzana', 'Utrzymuje rurę od nawilżacza do komory powyżej punktu rosy.', 'Taśma grzejna z czujnikiem temperatury, nastawa ≥ T kąpieli + 10 °C.', 'Gałąź mokra wychodzi z nawilżacza z punktem rosy równym temperaturze kąpieli, więc to ona wyznacza minimum. Bez grzania woda skrapla się w rurze.'],
+      'HT-1': ['Linia grzana (do wlotu HX-1)', 'Utrzymuje rurę od nawilżacza do wymiennika powyżej punktu rosy.', 'Taśma grzejna z czujnikiem temperatury, nastawa ≥ T kąpieli + 10 °C.', 'Gałąź mokra wychodzi z nawilżacza z punktem rosy równym temperaturze kąpieli, więc to ona wyznacza minimum. Za HX-1 gaz jest podgrzany ciepłem wylotu, więc dalszego grzania rury do komory nie trzeba.'],
       'PIT-1': ['Ciśnienie na wlocie komory', 'Kontroluje ciśnienie gazu przed komorą.', 'Przetwornik 0–2 bar abs.', 'Wzrost ciśnienia oznacza zatkany wylot; spadek oznacza nieszczelność.'],
       'R-1': ['Komora reaktora z płaszczem wodnym', 'Miejsce wypalania: grzałka z blachy Mo, ekrany, katody z alundem.', 'Stal 316L, płaszcz wodny, ok. 10 l, przepusty prądowe 1000 A chłodzone wodą, wziernik pirometru.', 'Parametry z koncepcji pieca v0.1 i z modelu grzałki (ok. 700 A, 3,7 V, 2,6 kW przy 3 ekranach w H₂).'],
       'TE-1': ['Termopara typu C', 'Pomiar temperatury w komorze i zabezpieczenie nadtemperaturowe.', 'W–Re (typ C) do 2300 °C w H₂.', 'Niezależna od pirometru, służy do kalibracji i zabezpieczenia.'],
       'TE-2': ['Pirometr dwubarwny', 'Pomiar temperatury próbek przez wziernik.', 'Pirometr dwubarwny z zakresem 800–2000 °C.', 'Książka Lebiedińskiego opisuje sterowanie pirometrem i stoperem; okno procesu jest wąskie (±50 K).'],
       'PIT-2': ['Ciśnienie na wylocie', 'Mierzy nadciśnienie w komorze po stronie wylotu.', 'Przetwornik 0–200 mbar (g).', 'Pozwala wykryć zatkanie bełkotki lub palnika.'],
       'PSV-1': ['Zawór nadmiarowy', 'Odpuszcza gaz do wyciągu, gdy ciśnienie przekroczy zadany próg.', 'Ok. 50 mbar (g), wylot do wyciągu.', 'Chroni komorę i szklany wziernik przed nadciśnieniem, gdyby wylot zatkał się.'],
-      'BB-1': ['Bełkotka olejowa', 'Zamknięcie hydrauliczne na wylocie, zatrzymuje cofanie się powietrza.', 'Naczynie z olejem lub wodą, słup ok. 5–20 mbar.', 'Utrzymuje niewielkie nadciśnienie w komorze i nie dopuszcza do wsysania powietrza.'],
+      'BB-1': ['Bełkotka olejowa', 'Zamknięcie hydrauliczne na wylocie, zatrzymuje cofanie się powietrza.', 'Naczynie z olejem lub wodą, słup ok. 5–20 mbar.', 'Utrzymuje niewielkie nadciśnienie w komorze. Gaz po HX-1 jest już chłodny, więc olej się nie przegrzewa.'],
       'B-1': ['Palnik wylotowy H₂', 'Spala wodór opuszczający komorę, zanim trafi do pomieszczenia.', 'Dysza z zapalnikiem ciągłym pod okapem wyciągu. Moc ok. 0,18 kW na każdy l/min H₂.', 'Dla 3 l/min to ok. 0,5 kW, jak w koncepcji v0.1. Mieszanina z dużą ilością N₂ i pary może wymagać zapalnika stałego i podtrzymania płomienia.'],
       'IG-1': ['Zapalnik', 'Zapala i podtrzymuje płomień pilotowy.', 'Iskrownik z płomieniem pilotowym lub grzałka zapłonowa; do uzgodnienia.', 'Płomień na palniku jest warunkiem otwarcia SV-1.'],
       'BS-1': ['Czujnik płomienia', 'Potwierdza, że wylot jest zapalony.', 'Czujnik UV lub jonizacyjny.', 'Brak płomienia zamyka SV-1 i uruchamia płukanie N₂.'],
@@ -1615,32 +1623,36 @@ svg.pid.live .seg { opacity: .22; } svg.pid.live .seg.on { opacity: 1; stroke-da
       'CV-5': ['Zawór zwrotny powietrza', 'Zapobiega cofaniu gazu procesowego do linii powietrza.', 'Zawór zwrotny.', 'Powietrze i wodór nigdy nie mogą spotkać się w linii powietrza.'],
       'AIT-2': ['Analizator tlenu na wylocie', 'Potwierdza, że komora jest wypełniona powietrzem, a nie azotem.', 'Czujnik O₂ (cyrkonowy lub elektrochemiczny), zakres 0–25 %, próg 19,5 %.', 'Azot nie ma zapachu i dusi bez ostrzeżenia. Tylko pomiar O₂ pozwala bezpiecznie zwolnić pokrywę.'],
       'DL-1': ['Zamek pokrywy komory', 'Blokuje otwarcie komory, dopóki w środku jest za mało tlenu lub jest gorąco.', 'Zamek elektromagnetyczny z sygnałem z przekaźnika bezpieczeństwa.', 'Zwalnia się, gdy AIT-2 pokazuje O₂ ≥ 19,5 % przez zadany czas i T < 60 °C. Technik nie otwiera komory pełnej azotu.'],
+      'HX-1': ['Wymiennik rekuperacyjny (przeciwprąd)', 'Gaz wylotowy z komory oddaje ciepło gazowi wlotowemu: wlot jest podgrzewany, wylot chłodzony.', 'Rura w rurze lub płytowy, stal 316L lub Inconel po stronie gorącej, szczelny, ε ok. 0,7–0,9, z możliwością czyszczenia.', 'Wylot z komory jest gorący i zagrażałby bełkotce olejowej, przerywaczowi FA-2 i zaworowi PSV-1. Wlot po HX jest gorący, więc nie skrapla wody, a linia grzana HT-1 kończy się przed HX. Przy 3 l/min odzysk ciepła jest mały (rzędu 20–40 W wobec 2,6 kW grzałki), więc to głównie chłodzenie wylotu i podgrzew wlotu, nie oszczędność energii.'],
+      'TT-4': ['Temperatura gazu za HX-1 (wylot)', 'Pilnuje temperatury gazu płynącego do bełkotki i palnika.', 'Termopara typ K lub Pt100: alarm > 150 °C, STOP > 200 °C.', 'Chroni olej w bełkotce, przerywacz FA-2 i zawór nadmiarowy. Rośnie przy zanieczyszczeniu lub awarii wymiennika.'],
       'TT-3': ['Temperatura wody powrotnej', 'Alarm przy przegrzaniu płaszcza.', 'Pt100, alarm > 45 °C.', 'Wczesne ostrzeżenie przed utratą chłodzenia.']
     };
     const ALL = ['SV-1', 'SV-2', 'SV-3', 'XV-1', 'FCV-1'];
     const MODES = {
       idle: { open: [], seg: [], flame: false, text: 'Postój: butle i powietrze zamknięte zaworami ręcznymi, zawory automatyczne zamknięte, brak przepływu.' },
       purge: { open: ['FCV-1'], seg: ['n2src', 'n2mfc', 'n2out', 'mix0', 'dry', 'mix2a', 'mix3', 'out', 'cw'], flame: true, text: 'Płukanie N₂: jedno MFC azotu (FIC-2) daje pełny przepływ do mieszalnika. XV-1 jest zamknięty, więc gaz idzie suchym bypassem FCV-1 z pominięciem nawilżacza, przez komorę do palnika.' },
-      run: { open: ['SV-1', 'XV-1', 'FCV-1'], seg: ['h2', 'mix0', 'wet', 'mix2a', 'mix3', 'out', 'cw'], flame: true, text: 'Praca: SV-1 i XV-1 otwarte. H₂ (i N₂, jeśli ustawiono) mieszają się w M-1 i dzielą na gałąź mokrą przez HUM-1 i suchy bypass FCV-1. Po zmieszaniu gaz idzie linią grzaną przez AIT-1 do komory, a wylot spala B-1.' },
+      run: { open: ['SV-1', 'XV-1', 'FCV-1'], seg: ['h2', 'mix0', 'wet', 'mix2a', 'mix3', 'out', 'cw'], flame: true, text: 'Praca: SV-1 i XV-1 otwarte. H₂ (i N₂, jeśli ustawiono) mieszają się w M-1 i dzielą na gałąź mokrą przez HUM-1 i suchy bypass FCV-1. Po zmieszaniu gaz idzie linią grzaną przez AIT-1 do wymiennika HX-1, gdzie podgrzewa go gaz wylotowy, a potem do komory. Ochłodzony wylot spala B-1.' },
       air: { open: ['SV-3'], seg: ['air', 'mix3', 'out', 'cw'], flame: true, text: 'Płukanie powietrzem (serwis): po płukaniu N₂ i przy T < 200 °C otwiera się SV-3. SV-1 jest zablokowany, N₂ zamknięty. Zamek pokrywy DL-1 zwalnia się, gdy AIT-2 pokazuje O₂ ≥ 19,5 %. Technik nie otwiera komory pełnej azotu.' },
       stop: { open: ['SV-2', 'FCV-1'], seg: ['n2src', 'n2fs', 'n2out', 'mix0', 'dry', 'mix2a', 'mix3', 'out', 'cw'], flame: true, alarm: true, text: 'AWARIA / STOP: SV-1 zamknięty (NC), SV-2 otwarty (NO) i płucze N₂ przez dławik RO-1, FCV-1 otwarty (sucho), XV-1 zamknięty, zasilacz grzałki wyłączony. To samo dzieje się przy utracie zasilania.' }
     };
     let mode = 'idle';
     svg.classList.add('live');
-    const inp = { h2: document.getElementById('pid-h2'), n2: document.getElementById('pid-n2'), tb: document.getElementById('pid-tb'), td: document.getElementById('pid-td') };
+    const inp = { tg: document.getElementById('pid-tg'), eps: document.getElementById('pid-eps'), h2: document.getElementById('pid-h2'), n2: document.getElementById('pid-n2'), tb: document.getElementById('pid-tb'), td: document.getElementById('pid-td') };
     const f1 = (x, d = 1) => x.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
     const psat = t => 6.112 * Math.exp(17.62 * t / (243.12 + t));
     function calc() {
-      const h = +inp.h2.value, n = +inp.n2.value, tb = +inp.tb.value;
+      const h = +inp.h2.value, n = +inp.n2.value, tb = +inp.tb.value, tg = +inp.tg.value, eps = +inp.eps.value;
       inp.td.max = tb; if (+inp.td.value > tb) inp.td.value = tb;
       const td = +inp.td.value;
       document.getElementById('pid-h2o').textContent = f1(h) + ' l/min';
       document.getElementById('pid-n2o').textContent = f1(n) + ' l/min';
       document.getElementById('pid-tbo').textContent = tb + ' °C';
       document.getElementById('pid-tdo').textContent = td + ' °C';
+      document.getElementById('pid-tgo').textContent = tg + ' °C';
+      document.getElementById('pid-epso').textContent = f1(eps, 2);
       const xw = psat(td) / 1013.25, fw = psat(td) / psat(tb);
       const dry = h + n, xh = (1 - xw) * h / dry, total = dry / (1 - xw);
-      const fl = h / dry * 100;
+      const fl = h / dry * 100, tci = tb + 10;
       const rows = [
         ['Przepływ gazu suchego (H₂ + N₂)', f1(dry) + ' l/min'],
         ['przez nawilżacz HUM-1 (XV-1)', f1(dry * fw) + ' l/min (' + f1(fw * 100, 0) + ' %)'],
@@ -1649,12 +1661,16 @@ svg.pid.live .seg { opacity: .22; } svg.pid.live .seg.on { opacity: 1; stroke-da
         ['H₂ w gazie suchym', f1(fl, 0) + ' %'],
         ['Para wodna w gazie', f1(xw * 100) + ' %'],
         ['Stosunek pH₂O/pH₂', f1(xw / xh, 3)],
-        ['Linia HT-1 co najmniej', (tb + 10) + ' °C'],
+        ['Linia HT-1 (do HX-1) co najmniej', (tb + 10) + ' °C'],
+        ['Gaz wlotowy za HX-1', f1(tci + eps * (tg - tci), 0) + ' °C'],
+        ['Gaz wylotowy za HX-1', f1(tg - eps * (tg - tci), 0) + ' °C'],
+        ['Margines wylotu nad punktem rosy', f1(tg - eps * (tg - tci) - td, 0) + ' K'],
+        ['Moc odzyskana w HX-1', f1(total / 60 * 1.3 * eps * (tg - tci), 0) + ' W'],
         ['Moc palnika B-1 (z H₂)', f1(h * 0.18, 2) + ' kW']
       ];
       document.getElementById('pid-rd').innerHTML = rows.map(r => '<span>' + r[0] + '</span><b>' + r[1] + '</b>').join('')
         + '<span class="' + (fl > 4 ? 'bad' : 'ok') + '">' + (fl > 4 ? 'Gaz suchy jest palny (H₂ > 4 %)' : 'H₂ poniżej 4 %: poza zakresem palności') + '</span><b></b>'
-        + (fw < 0.1 ? '<span class="bad">Bypass prawie cały otwarty: regulacja punktu rosy gruba, obniż temperaturę kąpieli</span><b></b>' : '');
+        + (tg - eps * (tg - tci) - td < 15 ? '<span class="bad">Wylot za HX-1 blisko punktu rosy: ryzyko skroplin</span><b></b>' : '') + (fw < 0.1 ? '<span class="bad">Bypass prawie cały otwarty: regulacja punktu rosy gruba, obniż temperaturę kąpieli</span><b></b>' : '');
       return { h, n, td, fw };
     }
     function apply() {

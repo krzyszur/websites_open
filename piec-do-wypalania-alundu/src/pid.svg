@@ -57,23 +57,28 @@
 <text class="sm c" x="610" y="392">↑ PLC</text>
 <text class="sm" x="534" y="438" style="display:none"></text>
 <circle class="node" cx="700" cy="280" r="3.5"/>
-<path class="heatband" d="M654 280 H700"/>
-<path class="heatband" d="M700 280 H880"/>
+<path class="heatband" d="M654 280 H800"/>
 <path class="ln mix seg" data-g="mix2a" d="M700 280 H760"/>
-<path class="ln mix seg" data-g="mix3" d="M760 280 H880"/>
-<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="768" y="290" width="110" height="30"/><text class="sm" x="772" y="302">HT-1 linia grzana</text><text class="sm" x="772" y="314">T ≥ T kąpieli + 10 °C</text></g>
+<path class="ln mix seg" data-g="mix3" d="M760 280 H800"/>
+<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="660" y="270" width="138" height="20"/><text class="mono" x="724" y="302">HT-1</text></g>
 <g class="cmp" data-id="AIT-1" tabindex="0" role="button" aria-label="AIT-1"><circle class="hit" cx="730" cy="238" r="19"/><circle class="inst" cx="730" cy="238" r="15"/><path class="thin" d="M715 238 H745"/><text class="mono c" x="730" y="235" style="font-size:9.6px">AIT</text><text class="mono c" x="730" y="248" style="font-size:9.6px">1</text></g>
 <path class="thin" d="M730 253 V280"/><path class="sig" d="M730 223 V100"/>
-<g class="cmp" data-id="PIT-1" tabindex="0" role="button" aria-label="PIT-1"><circle class="hit" cx="830" cy="238" r="19"/><circle class="inst" cx="830" cy="238" r="15"/><path class="thin" d="M815 238 H845"/><text class="mono c" x="830" y="235" style="font-size:9.6px">PIT</text><text class="mono c" x="830" y="248" style="font-size:9.6px">1</text></g>
-<path class="thin" d="M830 253 V280"/><path class="sig" d="M830 223 V100"/>
+<g class="cmp" data-id="PIT-1" tabindex="0" role="button" aria-label="PIT-1"><circle class="hit" cx="775" cy="238" r="19"/><circle class="inst" cx="775" cy="238" r="15"/><path class="thin" d="M760 238 H790"/><text class="mono c" x="775" y="235" style="font-size:9.6px">PIT</text><text class="mono c" x="775" y="248" style="font-size:9.6px">1</text></g>
+<path class="thin" d="M775 253 V280"/><path class="sig" d="M775 223 V100"/>
+<g class="cmp" data-id="HX-1" tabindex="0" role="button" aria-label="HX-1"><rect class="hit" x="796" y="218" width="78" height="80"/><rect class="box hx" x="800" y="222" width="70" height="72" rx="3"/><text class="mono c" x="835" y="262">HX-1</text><text class="sm c" x="835" y="310">wymiennik</text><text class="sm c" x="835" y="322">przeciwprąd</text></g>
+<path class="ln mix seg" data-g="mix3" d="M800 280 H880"/>
+<path class="ln mix seg" data-g="out" d="M880 236 H806 V176 H1064 V250"/>
+<g class="cmp" data-id="TT-4" tabindex="0" role="button" aria-label="TT-4"><circle class="hit" cx="850" cy="176" r="19"/><circle class="inst" cx="850" cy="176" r="15"/><path class="thin" d="M835 176 H865"/><text class="mono c" x="850" y="173" style="font-size:9.6px">TT</text><text class="mono c" x="850" y="186" style="font-size:9.6px">4</text></g>
+<path class="sig" d="M850 161 V100"/>
+<text class="sm" x="884" y="196" style="display:none"></text>
 <g class="cmp" data-id="R-1" tabindex="0" role="button" aria-label="R-1"><rect class="hit" x="880" y="190" width="180" height="262"/><rect class="jacket" x="880" y="190" width="180" height="262" rx="14"/><rect class="inner" x="894" y="206" width="152" height="232" rx="8"/><rect class="shield" x="918" y="320" width="104" height="84" rx="3"/><rect class="shield" x="912" y="312" width="116" height="100" rx="3"/><rect class="shield" x="906" y="304" width="128" height="116" rx="3"/><path class="heater" d="M938 436 V404 L930 384 L934 360 H1006 L1010 384 L1002 404 V436"/><rect class="cath" x="944" y="352" width="9" height="7"/><rect class="cath" x="960" y="352" width="9" height="7"/><rect class="cath" x="976" y="352" width="9" height="7"/><rect class="cath" x="992" y="352" width="9" height="7"/><text class="b c" x="965" y="232">R-1</text><text class="sm c" x="965" y="246">komora 316L</text><text class="sm c" x="965" y="259">płaszcz wodny</text><text class="sm" x="900" y="298">wlot</text></g>
 <rect class="glass" x="1002" y="184" width="20" height="14" rx="2"/>
 <path class="sight" d="M1012 148 V352"/>
 <g class="cmp" data-id="TE-2" tabindex="0" role="button" aria-label="TE-2"><rect class="hit" x="963" y="116" width="98" height="36"/><rect class="box" x="967" y="120" width="90" height="28" rx="3"/><text class="mono c" x="1012.0" y="138.0">Pirometr</text></g>
 <path class="sig" d="M1012 120 V100"/>
-<g class="cmp" data-id="TE-1" tabindex="0" role="button" aria-label="TE-1"><circle class="hit" cx="1068" cy="392" r="19"/><circle class="inst" cx="1068" cy="392" r="15"/><path class="thin" d="M1053 392 H1083"/><text class="mono c" x="1068" y="389" style="font-size:9.6px">TE</text><text class="mono c" x="1068" y="402" style="font-size:9.6px">1</text></g>
-<path class="thin" d="M1055 392 H1034"/><path class="sig" d="M1068 379 V100"/>
-<path class="ln mix seg" data-g="out" d="M1060 250 H1142 M1190 250 H1215 M1239 250 H1280 V222"/>
+<g class="cmp" data-id="TE-1" tabindex="0" role="button" aria-label="TE-1"><circle class="hit" cx="1082" cy="392" r="19"/><circle class="inst" cx="1082" cy="392" r="15"/><path class="thin" d="M1067 392 H1097"/><text class="mono c" x="1082" y="389" style="font-size:9.6px">TE</text><text class="mono c" x="1082" y="402" style="font-size:9.6px">1</text></g>
+<path class="thin" d="M1067 392 H1034"/><text class="sm c" x="1082" y="418">→ PLC</text>
+<path class="ln mix seg" data-g="out" d="M1064 250 H1142 M1190 250 H1215 M1239 250 H1280 V222"/>
 <g class="cmp" data-id="PIT-2" tabindex="0" role="button" aria-label="PIT-2"><circle class="hit" cx="1086" cy="214" r="19"/><circle class="inst" cx="1086" cy="214" r="15"/><path class="thin" d="M1071 214 H1101"/><text class="mono c" x="1086" y="211" style="font-size:9.6px">PIT</text><text class="mono c" x="1086" y="224" style="font-size:9.6px">2</text></g>
 <path class="thin" d="M1086 229 V250"/><path class="sig" d="M1086 199 V100"/>
 <path class="ln mix seg" data-g="out" d="M1128 250 V190"/>
@@ -102,19 +107,20 @@
 <text class="sm" x="1100" y="520">przepływ i temp. wody powrotnej</text>
 <text class="sm" x="926" y="500">zasilanie ↑</text><text class="sm" x="1038" y="568">powrót ↓</text>
 <rect class="zone" x="16" y="542" width="740" height="228" rx="8"/><text class="zt" x="26" y="558">LOGIKA BLOKAD (propozycja do przeglądu bezpieczeństwa)</text>
-<text class="b" x="28" y="578">Otwarcie SV-1 (H₂) tylko gdy jednocześnie:</text>
-<text class="sm2" x="28" y="593.4">1. komora spłukana N₂ (≥ 5 objętości, ok. 50 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty</text>
-<text class="sm2" x="28" y="608.8">2. płomień na B-1 (BS-1, zapalnik IG-1), woda chłodząca OK (FS-1, TT-3 < 45 °C)</text>
-<text class="sm2" x="28" y="624.1999999999999">3. PIT-1 i PIT-2 w oknie ciśnienia, AE-1 < 10 % DGW, wyciąg pracuje, SV-3 (powietrze) zamknięty</text>
-<text class="b" x="28" y="639.5999999999999">Wyzwolenie (warunek zanika, STOP lub brak zasilania):</text>
-<text class="sm2" x="28" y="654.9999999999999">SV-1 zamyka się (NC), SV-2 otwiera się (NO) i płucze N₂ przez RO-1, FCV-1 otwiera się (sucho),</text>
-<text class="sm2" x="28" y="670.3999999999999">XV-1 zamyka się, zasilacz grzałki OFF, komora stygnie w N₂, alarm w PLC i na HMI.</text>
-<text class="b" x="28" y="685.7999999999998">Płukanie powietrzem przed otwarciem komory (serwis):</text>
-<text class="sm2" x="28" y="701.1999999999998">SV-3 wolno otworzyć tylko przy zamkniętym SV-1, T w komorze (TE-1) < 200 °C i po płukaniu N₂;</text>
-<text class="sm2" x="28" y="716.5999999999998">SV-1 jest zablokowany, dopóki SV-3 jest otwarty (wzajemne wykluczenie w przekaźniku bezpieczeństwa).</text>
-<text class="sm2" x="28" y="731.9999999999998">Zamek pokrywy DL-1 zwalnia się dopiero, gdy AIT-2 pokazuje O₂ ≥ 19,5 % przez zadany czas,</text>
-<text class="sm2" x="28" y="747.3999999999997">żeby technik nie otwierał komory pełnej azotu.</text>
-<text class="b" x="28" y="762.7999999999997">Punkt rosy: AIT-1 → PID w PLC → FCV-1 (udział gazu mokrego); kąpiel TB-1 ma stałą temperaturę.</text>
+<text class="b" x="28" y="574">Otwarcie SV-1 (H₂) tylko gdy jednocześnie:</text>
+<text class="sm2" x="28" y="588.2">1. komora spłukana N₂ (≥ 5 objętości, ok. 50 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty</text>
+<text class="sm2" x="28" y="602.4000000000001">2. płomień na B-1 (BS-1, zapalnik IG-1), woda chłodząca OK (FS-1, TT-3 < 45 °C)</text>
+<text class="sm2" x="28" y="616.6000000000001">3. PIT-1 i PIT-2 w oknie ciśnienia, AE-1 < 10 % DGW, wyciąg pracuje, SV-3 (powietrze) zamknięty</text>
+<text class="b" x="28" y="630.8000000000002">Wyzwolenie (warunek zanika, STOP lub brak zasilania):</text>
+<text class="sm2" x="28" y="645.0000000000002">SV-1 zamyka się (NC), SV-2 otwiera się (NO) i płucze N₂ przez RO-1, FCV-1 otwiera się (sucho),</text>
+<text class="sm2" x="28" y="659.2000000000003">XV-1 zamyka się, zasilacz grzałki OFF, komora stygnie w N₂, alarm w PLC i na HMI.</text>
+<text class="b" x="28" y="673.4000000000003">Płukanie powietrzem przed otwarciem komory (serwis):</text>
+<text class="sm2" x="28" y="687.6000000000004">SV-3 wolno otworzyć tylko przy zamkniętym SV-1, T w komorze (TE-1) < 200 °C i po płukaniu N₂;</text>
+<text class="sm2" x="28" y="701.8000000000004">SV-1 jest zablokowany, dopóki SV-3 jest otwarty (wzajemne wykluczenie w przekaźniku bezpieczeństwa).</text>
+<text class="sm2" x="28" y="716.0000000000005">Zamek pokrywy DL-1 zwalnia się dopiero, gdy AIT-2 pokazuje O₂ ≥ 19,5 % przez zadany czas,</text>
+<text class="sm2" x="28" y="730.2000000000005">żeby technik nie otwierał komory pełnej azotu.</text>
+<text class="sm2" x="28" y="744.4000000000005">TT-4 (gaz za HX-1) > 150 °C: alarm, > 200 °C: STOP (ochrona bełkotki olejowej i FA-2).</text>
+<text class="b" x="28" y="758.6000000000006">Punkt rosy: AIT-1 → PID w PLC → FCV-1 (udział gazu mokrego); kąpiel TB-1 ma stałą temperaturę.</text>
 <rect class="zone" x="772" y="542" width="122" height="228" rx="8"/><text class="zt" x="780" y="558">LEGENDA</text>
 <path class="ln h2" d="M780 574 H806"/>
 <text class="sm" x="812" y="578">H₂</text>
@@ -133,5 +139,5 @@
 <text class="sm" x="780" y="698">NC zamk. bez prądu</text><text class="sm" x="780" y="711">NO otw. bez prądu</text>
 <text class="sm" x="780" y="724">PR reduktor, FA</text><text class="sm" x="780" y="737">przerywacz płomienia</text>
 <text class="sm" x="780" y="750">MFC regul. przepł.</text><text class="sm" x="780" y="763">DGW dolna gran. wybuch.</text>
-<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/><path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/><text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text><text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text><text class="sm" x="1080" y="731">Rev. B (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text><text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text><text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text><text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>
+<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/><path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/><text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text><text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text><text class="sm" x="1080" y="731">Rev. C (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text><text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text><text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text><text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>
 </svg>

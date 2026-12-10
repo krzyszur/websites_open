@@ -141,17 +141,26 @@ def svg() -> str:
     a('<text class="sm" x="534" y="438" style="display:none"></text>')
     a('<circle class="node" cx="700" cy="280" r="3.5"/>')
 
-    # ---- linia grzana, czujniki
-    a('<path class="heatband" d="M654 280 H700"/>')
-    a('<path class="heatband" d="M700 280 H880"/>')
+    # ---- linia grzana, czujniki, wymiennik HX-1
+    a('<path class="heatband" d="M654 280 H800"/>')
     a('<path class="ln mix seg" data-g="mix2a" d="M700 280 H760"/>')
-    a('<path class="ln mix seg" data-g="mix3" d="M760 280 H880"/>')
-    a('<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="768" y="290" width="110" height="30"/>'
-      '<text class="sm" x="772" y="302">HT-1 linia grzana</text><text class="sm" x="772" y="314">T ≥ T kąpieli + 10 °C</text></g>')
+    a('<path class="ln mix seg" data-g="mix3" d="M760 280 H800"/>')
+    a('<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="660" y="270" width="138" height="20"/>'
+      '<text class="mono" x="724" y="302">HT-1</text></g>')
     a(bubble("AIT-1", 730, 238, "AIT", "1", None, 15))
     a('<path class="thin" d="M730 253 V280"/><path class="sig" d="M730 223 V100"/>')
-    a(bubble("PIT-1", 830, 238, "PIT", "1", None, 15))
-    a('<path class="thin" d="M830 253 V280"/><path class="sig" d="M830 223 V100"/>')
+    a(bubble("PIT-1", 775, 238, "PIT", "1", None, 15))
+    a('<path class="thin" d="M775 253 V280"/><path class="sig" d="M775 223 V100"/>')
+    a('<g class="cmp" data-id="HX-1" tabindex="0" role="button" aria-label="HX-1">'
+      '<rect class="hit" x="796" y="218" width="78" height="80"/>'
+      '<rect class="box hx" x="800" y="222" width="70" height="72" rx="3"/>'
+      '<text class="mono c" x="835" y="262">HX-1</text>'
+      '<text class="sm c" x="835" y="310">wymiennik</text><text class="sm c" x="835" y="322">przeciwprąd</text></g>')
+    a('<path class="ln mix seg" data-g="mix3" d="M800 280 H880"/>')
+    a('<path class="ln mix seg" data-g="out" d="M880 236 H806 V176 H1064 V250"/>')
+    a(bubble("TT-4", 850, 176, "TT", "4", None, 15))
+    a('<path class="sig" d="M850 161 V100"/>')
+    a('<text class="sm" x="884" y="196" style="display:none"></text>')
 
     # ---- komora R-1
     a('<g class="cmp" data-id="R-1" tabindex="0" role="button" aria-label="R-1">'
@@ -171,11 +180,11 @@ def svg() -> str:
     a('<path class="sight" d="M1012 148 V352"/>')
     a(box("TE-2", 967, 120, 90, 28, "Pirometr", None))
     a('<path class="sig" d="M1012 120 V100"/>')
-    a(bubble("TE-1", 1068, 392, "TE", "1", None, 15))
-    a('<path class="thin" d="M1055 392 H1034"/><path class="sig" d="M1068 379 V100"/>')
+    a(bubble("TE-1", 1082, 392, "TE", "1", None, 15))
+    a('<path class="thin" d="M1067 392 H1034"/><text class="sm c" x="1082" y="418">→ PLC</text>')
 
     # ---- wylot
-    a('<path class="ln mix seg" data-g="out" d="M1060 250 H1142 M1190 250 H1215 M1239 250 H1280 V222"/>')
+    a('<path class="ln mix seg" data-g="out" d="M1064 250 H1142 M1190 250 H1215 M1239 250 H1280 V222"/>')
     a(bubble("PIT-2", 1086, 214, "PIT", "2", None, 15))
     a('<path class="thin" d="M1086 229 V250"/><path class="sig" d="M1086 199 V100"/>')
     a('<path class="ln mix seg" data-g="out" d="M1128 250 V190"/>')
@@ -236,12 +245,13 @@ def svg() -> str:
         ("", "SV-1 jest zablokowany, dopóki SV-3 jest otwarty (wzajemne wykluczenie w przekaźniku bezpieczeństwa)."),
         ("", "Zamek pokrywy DL-1 zwalnia się dopiero, gdy AIT-2 pokazuje O₂ ≥ 19,5 % przez zadany czas,"),
         ("", "żeby technik nie otwierał komory pełnej azotu."),
+        ("", "TT-4 (gaz za HX-1) > 150 °C: alarm, > 200 °C: STOP (ochrona bełkotki olejowej i FA-2)."),
         ("b", "Punkt rosy: AIT-1 → PID w PLC → FCV-1 (udział gazu mokrego); kąpiel TB-1 ma stałą temperaturę."),
     ]
-    y = 578
+    y = 574
     for cls, t in L:
         a(f'<text class="{cls or "sm2"}" x="28" y="{y}">{t}</text>')
-        y += 15.4
+        y += 14.2
 
     # ---- legenda
     a('<rect class="zone" x="772" y="542" width="122" height="228" rx="8"/><text class="zt" x="780" y="558">LEGENDA</text>')
@@ -265,7 +275,7 @@ def svg() -> str:
       '<path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/>'
       '<text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text>'
       '<text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text>'
-      '<text class="sm" x="1080" y="731">Rev. B (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text>'
+      '<text class="sm" x="1080" y="731">Rev. C (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text>'
       '<text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text>'
       '<text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text>'
       '<text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>')

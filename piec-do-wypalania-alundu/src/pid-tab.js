@@ -18,14 +18,14 @@
       'HUM-1': ['Nawilżacz (saturator)', 'Nasyca gałąź mokrą parą wodną w temperaturze kąpieli.', 'Naczynie nierdzewne lub szklane z rurką zanurzoną w wodzie demineralizowanej, w termostacie TB-1 (np. 30 °C).', 'Gaz za nawilżaczem ma punkt rosy równy temperaturze kąpieli, a po zmieszaniu z gazem suchym spada do zadanej wartości. Punkt rosy nie może przekroczyć temperatury kąpieli.'],
       'TIC-1': ['Regulacja temperatury kąpieli', 'Utrzymuje stałą temperaturę wody w nawilżaczu.', 'Termostat z grzaniem, czujnik Pt100, np. 30 °C (20–40 °C).', 'Stała temperatura kąpieli upraszcza regulację: punkt rosy ustawia bypass FCV-1, nie termostat.'],
       'AIT-1': ['Czujnik punktu rosy', 'Mierzy punkt rosy gazu wchodzącego do komory i zamyka pętlę na FCV-1.', 'Pojemnościowy lub z lustrem schładzanym, odporny na H₂, zakres −20…+40 °C.', 'Mierzy gaz po zmieszaniu gałęzi i za linią grzaną, więc widzi gaz, nie skropliny.'],
-      'HT-1': ['Linia grzana', 'Utrzymuje rurę od nawilżacza do komory powyżej punktu rosy.', 'Taśma grzejna z czujnikiem temperatury, nastawa ≥ T kąpieli + 10 °C.', 'Gałąź mokra wychodzi z nawilżacza z punktem rosy równym temperaturze kąpieli, więc to ona wyznacza minimum. Bez grzania woda skrapla się w rurze.'],
+      'HT-1': ['Linia grzana (do wlotu HX-1)', 'Utrzymuje rurę od nawilżacza do wymiennika powyżej punktu rosy.', 'Taśma grzejna z czujnikiem temperatury, nastawa ≥ T kąpieli + 10 °C.', 'Gałąź mokra wychodzi z nawilżacza z punktem rosy równym temperaturze kąpieli, więc to ona wyznacza minimum. Za HX-1 gaz jest podgrzany ciepłem wylotu, więc dalszego grzania rury do komory nie trzeba.'],
       'PIT-1': ['Ciśnienie na wlocie komory', 'Kontroluje ciśnienie gazu przed komorą.', 'Przetwornik 0–2 bar abs.', 'Wzrost ciśnienia oznacza zatkany wylot; spadek oznacza nieszczelność.'],
       'R-1': ['Komora reaktora z płaszczem wodnym', 'Miejsce wypalania: grzałka z blachy Mo, ekrany, katody z alundem.', 'Stal 316L, płaszcz wodny, ok. 10 l, przepusty prądowe 1000 A chłodzone wodą, wziernik pirometru.', 'Parametry z koncepcji pieca v0.1 i z modelu grzałki (ok. 700 A, 3,7 V, 2,6 kW przy 3 ekranach w H₂).'],
       'TE-1': ['Termopara typu C', 'Pomiar temperatury w komorze i zabezpieczenie nadtemperaturowe.', 'W–Re (typ C) do 2300 °C w H₂.', 'Niezależna od pirometru, służy do kalibracji i zabezpieczenia.'],
       'TE-2': ['Pirometr dwubarwny', 'Pomiar temperatury próbek przez wziernik.', 'Pirometr dwubarwny z zakresem 800–2000 °C.', 'Książka Lebiedińskiego opisuje sterowanie pirometrem i stoperem; okno procesu jest wąskie (±50 K).'],
       'PIT-2': ['Ciśnienie na wylocie', 'Mierzy nadciśnienie w komorze po stronie wylotu.', 'Przetwornik 0–200 mbar (g).', 'Pozwala wykryć zatkanie bełkotki lub palnika.'],
       'PSV-1': ['Zawór nadmiarowy', 'Odpuszcza gaz do wyciągu, gdy ciśnienie przekroczy zadany próg.', 'Ok. 50 mbar (g), wylot do wyciągu.', 'Chroni komorę i szklany wziernik przed nadciśnieniem, gdyby wylot zatkał się.'],
-      'BB-1': ['Bełkotka olejowa', 'Zamknięcie hydrauliczne na wylocie, zatrzymuje cofanie się powietrza.', 'Naczynie z olejem lub wodą, słup ok. 5–20 mbar.', 'Utrzymuje niewielkie nadciśnienie w komorze i nie dopuszcza do wsysania powietrza.'],
+      'BB-1': ['Bełkotka olejowa', 'Zamknięcie hydrauliczne na wylocie, zatrzymuje cofanie się powietrza.', 'Naczynie z olejem lub wodą, słup ok. 5–20 mbar.', 'Utrzymuje niewielkie nadciśnienie w komorze. Gaz po HX-1 jest już chłodny, więc olej się nie przegrzewa.'],
       'B-1': ['Palnik wylotowy H₂', 'Spala wodór opuszczający komorę, zanim trafi do pomieszczenia.', 'Dysza z zapalnikiem ciągłym pod okapem wyciągu. Moc ok. 0,18 kW na każdy l/min H₂.', 'Dla 3 l/min to ok. 0,5 kW, jak w koncepcji v0.1. Mieszanina z dużą ilością N₂ i pary może wymagać zapalnika stałego i podtrzymania płomienia.'],
       'IG-1': ['Zapalnik', 'Zapala i podtrzymuje płomień pilotowy.', 'Iskrownik z płomieniem pilotowym lub grzałka zapłonowa; do uzgodnienia.', 'Płomień na palniku jest warunkiem otwarcia SV-1.'],
       'BS-1': ['Czujnik płomienia', 'Potwierdza, że wylot jest zapalony.', 'Czujnik UV lub jonizacyjny.', 'Brak płomienia zamyka SV-1 i uruchamia płukanie N₂.'],
@@ -42,32 +42,36 @@
       'CV-5': ['Zawór zwrotny powietrza', 'Zapobiega cofaniu gazu procesowego do linii powietrza.', 'Zawór zwrotny.', 'Powietrze i wodór nigdy nie mogą spotkać się w linii powietrza.'],
       'AIT-2': ['Analizator tlenu na wylocie', 'Potwierdza, że komora jest wypełniona powietrzem, a nie azotem.', 'Czujnik O₂ (cyrkonowy lub elektrochemiczny), zakres 0–25 %, próg 19,5 %.', 'Azot nie ma zapachu i dusi bez ostrzeżenia. Tylko pomiar O₂ pozwala bezpiecznie zwolnić pokrywę.'],
       'DL-1': ['Zamek pokrywy komory', 'Blokuje otwarcie komory, dopóki w środku jest za mało tlenu lub jest gorąco.', 'Zamek elektromagnetyczny z sygnałem z przekaźnika bezpieczeństwa.', 'Zwalnia się, gdy AIT-2 pokazuje O₂ ≥ 19,5 % przez zadany czas i T < 60 °C. Technik nie otwiera komory pełnej azotu.'],
+      'HX-1': ['Wymiennik rekuperacyjny (przeciwprąd)', 'Gaz wylotowy z komory oddaje ciepło gazowi wlotowemu: wlot jest podgrzewany, wylot chłodzony.', 'Rura w rurze lub płytowy, stal 316L lub Inconel po stronie gorącej, szczelny, ε ok. 0,7–0,9, z możliwością czyszczenia.', 'Wylot z komory jest gorący i zagrażałby bełkotce olejowej, przerywaczowi FA-2 i zaworowi PSV-1. Wlot po HX jest gorący, więc nie skrapla wody, a linia grzana HT-1 kończy się przed HX. Przy 3 l/min odzysk ciepła jest mały (rzędu 20–40 W wobec 2,6 kW grzałki), więc to głównie chłodzenie wylotu i podgrzew wlotu, nie oszczędność energii.'],
+      'TT-4': ['Temperatura gazu za HX-1 (wylot)', 'Pilnuje temperatury gazu płynącego do bełkotki i palnika.', 'Termopara typ K lub Pt100: alarm > 150 °C, STOP > 200 °C.', 'Chroni olej w bełkotce, przerywacz FA-2 i zawór nadmiarowy. Rośnie przy zanieczyszczeniu lub awarii wymiennika.'],
       'TT-3': ['Temperatura wody powrotnej', 'Alarm przy przegrzaniu płaszcza.', 'Pt100, alarm > 45 °C.', 'Wczesne ostrzeżenie przed utratą chłodzenia.']
     };
     const ALL = ['SV-1', 'SV-2', 'SV-3', 'XV-1', 'FCV-1'];
     const MODES = {
       idle: { open: [], seg: [], flame: false, text: 'Postój: butle i powietrze zamknięte zaworami ręcznymi, zawory automatyczne zamknięte, brak przepływu.' },
       purge: { open: ['FCV-1'], seg: ['n2src', 'n2mfc', 'n2out', 'mix0', 'dry', 'mix2a', 'mix3', 'out', 'cw'], flame: true, text: 'Płukanie N₂: jedno MFC azotu (FIC-2) daje pełny przepływ do mieszalnika. XV-1 jest zamknięty, więc gaz idzie suchym bypassem FCV-1 z pominięciem nawilżacza, przez komorę do palnika.' },
-      run: { open: ['SV-1', 'XV-1', 'FCV-1'], seg: ['h2', 'mix0', 'wet', 'mix2a', 'mix3', 'out', 'cw'], flame: true, text: 'Praca: SV-1 i XV-1 otwarte. H₂ (i N₂, jeśli ustawiono) mieszają się w M-1 i dzielą na gałąź mokrą przez HUM-1 i suchy bypass FCV-1. Po zmieszaniu gaz idzie linią grzaną przez AIT-1 do komory, a wylot spala B-1.' },
+      run: { open: ['SV-1', 'XV-1', 'FCV-1'], seg: ['h2', 'mix0', 'wet', 'mix2a', 'mix3', 'out', 'cw'], flame: true, text: 'Praca: SV-1 i XV-1 otwarte. H₂ (i N₂, jeśli ustawiono) mieszają się w M-1 i dzielą na gałąź mokrą przez HUM-1 i suchy bypass FCV-1. Po zmieszaniu gaz idzie linią grzaną przez AIT-1 do wymiennika HX-1, gdzie podgrzewa go gaz wylotowy, a potem do komory. Ochłodzony wylot spala B-1.' },
       air: { open: ['SV-3'], seg: ['air', 'mix3', 'out', 'cw'], flame: true, text: 'Płukanie powietrzem (serwis): po płukaniu N₂ i przy T < 200 °C otwiera się SV-3. SV-1 jest zablokowany, N₂ zamknięty. Zamek pokrywy DL-1 zwalnia się, gdy AIT-2 pokazuje O₂ ≥ 19,5 %. Technik nie otwiera komory pełnej azotu.' },
       stop: { open: ['SV-2', 'FCV-1'], seg: ['n2src', 'n2fs', 'n2out', 'mix0', 'dry', 'mix2a', 'mix3', 'out', 'cw'], flame: true, alarm: true, text: 'AWARIA / STOP: SV-1 zamknięty (NC), SV-2 otwarty (NO) i płucze N₂ przez dławik RO-1, FCV-1 otwarty (sucho), XV-1 zamknięty, zasilacz grzałki wyłączony. To samo dzieje się przy utracie zasilania.' }
     };
     let mode = 'idle';
     svg.classList.add('live');
-    const inp = { h2: document.getElementById('pid-h2'), n2: document.getElementById('pid-n2'), tb: document.getElementById('pid-tb'), td: document.getElementById('pid-td') };
+    const inp = { tg: document.getElementById('pid-tg'), eps: document.getElementById('pid-eps'), h2: document.getElementById('pid-h2'), n2: document.getElementById('pid-n2'), tb: document.getElementById('pid-tb'), td: document.getElementById('pid-td') };
     const f1 = (x, d = 1) => x.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
     const psat = t => 6.112 * Math.exp(17.62 * t / (243.12 + t));
     function calc() {
-      const h = +inp.h2.value, n = +inp.n2.value, tb = +inp.tb.value;
+      const h = +inp.h2.value, n = +inp.n2.value, tb = +inp.tb.value, tg = +inp.tg.value, eps = +inp.eps.value;
       inp.td.max = tb; if (+inp.td.value > tb) inp.td.value = tb;
       const td = +inp.td.value;
       document.getElementById('pid-h2o').textContent = f1(h) + ' l/min';
       document.getElementById('pid-n2o').textContent = f1(n) + ' l/min';
       document.getElementById('pid-tbo').textContent = tb + ' °C';
       document.getElementById('pid-tdo').textContent = td + ' °C';
+      document.getElementById('pid-tgo').textContent = tg + ' °C';
+      document.getElementById('pid-epso').textContent = f1(eps, 2);
       const xw = psat(td) / 1013.25, fw = psat(td) / psat(tb);
       const dry = h + n, xh = (1 - xw) * h / dry, total = dry / (1 - xw);
-      const fl = h / dry * 100;
+      const fl = h / dry * 100, tci = tb + 10;
       const rows = [
         ['Przepływ gazu suchego (H₂ + N₂)', f1(dry) + ' l/min'],
         ['przez nawilżacz HUM-1 (XV-1)', f1(dry * fw) + ' l/min (' + f1(fw * 100, 0) + ' %)'],
@@ -76,12 +80,16 @@
         ['H₂ w gazie suchym', f1(fl, 0) + ' %'],
         ['Para wodna w gazie', f1(xw * 100) + ' %'],
         ['Stosunek pH₂O/pH₂', f1(xw / xh, 3)],
-        ['Linia HT-1 co najmniej', (tb + 10) + ' °C'],
+        ['Linia HT-1 (do HX-1) co najmniej', (tb + 10) + ' °C'],
+        ['Gaz wlotowy za HX-1', f1(tci + eps * (tg - tci), 0) + ' °C'],
+        ['Gaz wylotowy za HX-1', f1(tg - eps * (tg - tci), 0) + ' °C'],
+        ['Margines wylotu nad punktem rosy', f1(tg - eps * (tg - tci) - td, 0) + ' K'],
+        ['Moc odzyskana w HX-1', f1(total / 60 * 1.3 * eps * (tg - tci), 0) + ' W'],
         ['Moc palnika B-1 (z H₂)', f1(h * 0.18, 2) + ' kW']
       ];
       document.getElementById('pid-rd').innerHTML = rows.map(r => '<span>' + r[0] + '</span><b>' + r[1] + '</b>').join('')
         + '<span class="' + (fl > 4 ? 'bad' : 'ok') + '">' + (fl > 4 ? 'Gaz suchy jest palny (H₂ > 4 %)' : 'H₂ poniżej 4 %: poza zakresem palności') + '</span><b></b>'
-        + (fw < 0.1 ? '<span class="bad">Bypass prawie cały otwarty: regulacja punktu rosy gruba, obniż temperaturę kąpieli</span><b></b>' : '');
+        + (tg - eps * (tg - tci) - td < 15 ? '<span class="bad">Wylot za HX-1 blisko punktu rosy: ryzyko skroplin</span><b></b>' : '') + (fw < 0.1 ? '<span class="bad">Bypass prawie cały otwarty: regulacja punktu rosy gruba, obniż temperaturę kąpieli</span><b></b>' : '');
       return { h, n, td, fw };
     }
     function apply() {

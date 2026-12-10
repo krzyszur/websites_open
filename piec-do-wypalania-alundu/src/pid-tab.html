@@ -1,6 +1,6 @@
 <div id="view-pid" class="view" hidden>
   <div class="pidwrap">
-    <div class="pid-banner" role="note"><b>PROPOZYCJA, NIE PROJEKT WYKONAWCZY.</b> To szkic koncepcyjny układu gazowego (rewizja B), zrobiony na podstawie założeń z projektu i literatury. Numeracja przyrządów jest robocza, dobór elementów nie był sprawdzony przez specjalistę. Przed budową układ z wodorem wymaga przeglądu bezpieczeństwa (HAZOP, ocena ryzyka wybuchu ATEX) i uzgodnienia z dostawcami armatury.</div>
+    <div class="pid-banner" role="note"><b>PROPOZYCJA, NIE PROJEKT WYKONAWCZY.</b> To szkic koncepcyjny układu gazowego (rewizja C), zrobiony na podstawie założeń z projektu i literatury. Numeracja przyrządów jest robocza, dobór elementów nie był sprawdzony przez specjalistę. Przed budową układ z wodorem wymaga przeglądu bezpieczeństwa (HAZOP, ocena ryzyka wybuchu ATEX) i uzgodnienia z dostawcami armatury.</div>
     <div class="pid-bar">
       <div class="pid-modes" role="group" aria-label="Stan układu">
         <button type="button" data-mode="idle" aria-pressed="true">Postój</button>
@@ -23,9 +23,11 @@
         <label>H₂ (FIC-1)<input type="range" id="pid-h2" min="0.5" max="5" step="0.1" value="3"><output id="pid-h2o"></output></label>
         <label>N₂ do mieszaniny (FIC-2)<input type="range" id="pid-n2" min="0" max="30" step="0.1" value="0"><output id="pid-n2o"></output></label>
         <label>Temperatura kąpieli (TIC-1)<input type="range" id="pid-tb" min="20" max="40" step="1" value="30"><output id="pid-tbo"></output></label>
+        <label>Gaz z komory (przed HX-1)<input type="range" id="pid-tg" min="200" max="1000" step="10" value="500"><output id="pid-tgo"></output></label>
+        <label>Sprawność HX-1 ε<input type="range" id="pid-eps" min="0.5" max="0.95" step="0.01" value="0.8"><output id="pid-epso"></output></label>
         <label>Punkt rosy Td (AIT-1)<input type="range" id="pid-td" min="0" max="40" step="1" value="10"><output id="pid-tdo"></output></label>
         <div class="rd" id="pid-rd"></div>
-        <p class="pid-small">Obliczenia są orientacyjne: gaz mokry nasycony w temperaturze kąpieli, rozcieńczony suchym bypassem (psat(Td) = udział · psat(T kąpieli)), ciśnienie 1 bar, wzór Magnusa. Czy taka wilgotność jest bezpieczna dla grzałki Mo i dla rdzenia katody, sprawdź w zakładce „Eksperyment” i w opisie modelu.</p>
+        <p class="pid-small">Obliczenia są orientacyjne (temperatura gazu z komory jest założona, a nie obliczona; równe pojemności cieplne obu strumieni, ok. 1,3 J/(l·K)): gaz mokry nasycony w temperaturze kąpieli, rozcieńczony suchym bypassem (psat(Td) = udział · psat(T kąpieli)), ciśnienie 1 bar, wzór Magnusa. Czy taka wilgotność jest bezpieczna dla grzałki Mo i dla rdzenia katody, sprawdź w zakładce „Eksperyment” i w opisie modelu.</p>
       </div>
     </div>
     <p class="pid-small">Rysunek w PDF pokazuje układ w stanie neutralnym (bez animacji i stanów zaworów) na arkuszu A3. Wersje: pdf i schemat powstały z tego samego źródła (<code>src/build_pid.py</code>).</p>
