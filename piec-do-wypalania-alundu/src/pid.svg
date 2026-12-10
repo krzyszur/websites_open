@@ -60,7 +60,7 @@
 <path class="heatband" d="M654 280 H800"/>
 <path class="ln mix seg" data-g="mix2a" d="M700 280 H760"/>
 <path class="ln mix seg" data-g="mix3" d="M760 280 H800"/>
-<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="660" y="270" width="138" height="20"/><text class="mono" x="724" y="302">HT-1</text></g>
+<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="660" y="270" width="138" height="20"/><text class="mono" x="724" y="318">HT-1</text></g>
 <g class="cmp" data-id="AIT-1" tabindex="0" role="button" aria-label="AIT-1"><circle class="hit" cx="730" cy="238" r="19"/><circle class="inst" cx="730" cy="238" r="15"/><path class="thin" d="M715 238 H745"/><text class="mono c" x="730" y="235" style="font-size:9.6px">AIT</text><text class="mono c" x="730" y="248" style="font-size:9.6px">1</text></g>
 <path class="thin" d="M730 253 V280"/><path class="sig" d="M730 223 V100"/>
 <g class="cmp" data-id="PIT-1" tabindex="0" role="button" aria-label="PIT-1"><circle class="hit" cx="775" cy="238" r="19"/><circle class="inst" cx="775" cy="238" r="15"/><path class="thin" d="M760 238 H790"/><text class="mono c" x="775" y="235" style="font-size:9.6px">PIT</text><text class="mono c" x="775" y="248" style="font-size:9.6px">1</text></g>
@@ -96,7 +96,7 @@
 <text class="sm" x="1252" y="120">wyciąg</text>
 <g class="cmp" data-id="AIT-2" tabindex="0" role="button" aria-label="AIT-2"><circle class="hit" cx="1086" cy="292" r="19"/><circle class="inst" cx="1086" cy="292" r="15"/><path class="thin" d="M1071 292 H1101"/><text class="mono c" x="1086" y="289" style="font-size:9.6px">AIT</text><text class="mono c" x="1086" y="302" style="font-size:9.6px">2</text></g>
 <path class="thin" d="M1086 250 V277"/><text class="sm c" x="1086" y="321">→ PLC</text>
-<g class="cmp" data-id="DL-1" tabindex="0" role="button" aria-label="DL-1"><rect class="hit" x="876" y="144" width="52" height="28"/><rect class="box" x="880" y="148" width="44" height="20" rx="3"/><text class="mono c" x="902.0" y="162.0">DL-1</text></g><text class="sm" x="930" y="162">zamek pokrywy</text><path class="sig" d="M902 148 V100"/><path class="thin" d="M902 168 V190"/>
+<g class="cmp" data-id="DL-1" tabindex="0" role="button" aria-label="DL-1"><rect class="hit" x="876" y="122" width="52" height="28"/><rect class="box" x="880" y="126" width="44" height="20" rx="3"/><text class="mono c" x="902.0" y="140.0">DL-1</text></g><path class="sig" d="M902 126 V100"/><path class="thin" d="M902 146 V190"/>
 <g class="cmp" data-id="AE-1" tabindex="0" role="button" aria-label="AE-1"><circle class="hit" cx="1200" cy="100" r="19"/><circle class="inst" cx="1200" cy="100" r="15"/><path class="thin" d="M1185 100 H1215"/><text class="mono c" x="1200" y="97" style="font-size:9.6px">AE</text><text class="mono c" x="1200" y="110" style="font-size:9.6px">1</text></g>
 <text class="sm" x="1180" y="94" text-anchor="end">detektor H₂ w pomieszczeniu</text>
 <path class="ln cw seg" data-g="cw" d="M920 590 V452 M1030 452 V540 H1040 V590"/>
@@ -139,5 +139,20 @@
 <text class="sm" x="780" y="698">NC zamk. bez prądu</text><text class="sm" x="780" y="711">NO otw. bez prądu</text>
 <text class="sm" x="780" y="724">PR reduktor, FA</text><text class="sm" x="780" y="737">przerywacz płomienia</text>
 <text class="sm" x="780" y="750">MFC regul. przepł.</text><text class="sm" x="780" y="763">DGW dolna gran. wybuch.</text>
-<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/><path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/><text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text><text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text><text class="sm" x="1080" y="731">Rev. C (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text><text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text><text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text><text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>
+<text class="flow" data-ln="h2up" x="66" y="187">–</text>
+<text class="flow" data-ln="h2dn" x="446" y="232">–</text>
+<text class="flow" data-ln="n2up" x="66" y="377">–</text>
+<text class="flow" data-ln="n2dn" x="446" y="346">–</text>
+<text class="flow" data-ln="mix" x="452" y="262">–</text>
+<text class="flow" data-ln="wet" x="650" y="296">–</text>
+<text class="flow" data-ln="dry" x="636" y="413">–</text>
+<text class="flow" data-ln="cold" x="700" y="296">–</text>
+<text class="flow" data-ln="hotseg" x="812" y="214">–</text>
+<text class="flow" data-ln="afterhx" x="940" y="171">–</text>
+<text class="flow" data-ln="hotin" x="806" y="340">–</text>
+<text class="flow" data-ln="air" x="420" y="477">–</text>
+<text class="flow" data-ln="em" x="388" y="446">–</text>
+<text class="flow" data-ln="cw" x="926" y="514">–</text>
+<text class="sm" x="26" y="120">Etykiety przy liniach: przepływ [l/min norm.] · Ø zewn. rurki [mm], wartości projektowe (tabela w zakładce i na str. 2 PDF)</text>
+<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/><path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/><text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text><text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text><text class="sm" x="1080" y="731">Rev. D (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text><text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text><text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text><text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>
 </svg>

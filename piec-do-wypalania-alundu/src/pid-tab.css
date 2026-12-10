@@ -65,3 +65,14 @@ svg.pid .valve.open .vbody { fill: var(--p-ok); } svg.pid .valve.closed .vbody {
 svg.pid.live .seg { opacity: .22; } svg.pid.live .seg.on { opacity: 1; stroke-dasharray: 9 6; animation: pidflow .7s linear infinite; }
 @keyframes pidflow { to { stroke-dashoffset: -15; } }
 @media (prefers-reduced-motion: reduce) { svg.pid.live .seg.on { animation: none; } }
+
+svg.pid .flow { font-family: var(--mono); font-size: 10px; font-weight: 600; fill: var(--p-ink); paint-order: stroke; stroke: var(--p-paper); stroke-width: 3px; }
+.pid-size { grid-column: 1 / -1; }
+.pid-size .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 24px; }
+.pid-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.pid-tbl th, .pid-tbl td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--p-rule); vertical-align: top; }
+.pid-tbl th { font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--p-muted); }
+.pid-tbl td.n { font-family: var(--mono); text-align: right; white-space: nowrap; }
+.pid-tbl .bad { color: var(--p-bad); } .pid-tbl .ok { color: var(--p-ok); }
+.pid-tbl-wrap { overflow-x: auto; }
+.pid-card ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }

@@ -56,7 +56,7 @@
     };
     let mode = 'idle';
     svg.classList.add('live');
-    const inp = { tg: document.getElementById('pid-tg'), eps: document.getElementById('pid-eps'), h2: document.getElementById('pid-h2'), n2: document.getElementById('pid-n2'), tb: document.getElementById('pid-tb'), td: document.getElementById('pid-td') };
+    const inp = { v: document.getElementById('pid-v'), nn: document.getElementById('pid-nn'), tn: document.getElementById('pid-tn'), na: document.getElementById('pid-na'), ta: document.getElementById('pid-ta'), qem: document.getElementById('pid-qem'), qw: document.getElementById('pid-qw'), len: document.getElementById('pid-len'), vmax: document.getElementById('pid-vmax'), dpmax: document.getElementById('pid-dpmax'), tg: document.getElementById('pid-tg'), eps: document.getElementById('pid-eps'), h2: document.getElementById('pid-h2'), n2: document.getElementById('pid-n2'), tb: document.getElementById('pid-tb'), td: document.getElementById('pid-td') };
     const f1 = (x, d = 1) => x.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
     const psat = t => 6.112 * Math.exp(17.62 * t / (243.12 + t));
     function calc() {
@@ -92,6 +92,98 @@
         + (tg - eps * (tg - tci) - td < 15 ? '<span class="bad">Wylot za HX-1 blisko punktu rosy: ryzyko skroplin</span><b></b>' : '') + (fw < 0.1 ? '<span class="bad">Bypass prawie cały otwarty: regulacja punktu rosy gruba, obniż temperaturę kąpieli</span><b></b>' : '');
       return { h, n, td, fw };
     }
+
+    // ---------- dobór rurek ----------
+    const TUBES = [[3, .5], [4, .5], [6, 1], [8, 1], [10, 1], [12, 1], [16, 1.5], [20, 2], [25, 2], [32, 2], [40, 2], [50, 2]];
+    const MFCS = [0.5, 1, 2, 5, 10, 20, 30, 50, 100, 200];
+    const SP = { H2: { M: 2.016, mu: 8.8e-6 }, N2: { M: 28.01, mu: 17.6e-6 }, AIR: { M: 28.96, mu: 18.1e-6 }, H2O: { M: 18.02, mu: 9.7e-6 } };
+    const stdMfc = x => MFCS.find(r => r >= x) || MFCS[MFCS.length - 1];
+    function gasProps(g, T, p) {
+      const ks = Object.keys(g).filter(k => g[k] > 0), tot = ks.reduce((a, k) => a + g[k], 0), Tk = T + 273.15;
+      const x = {}; ks.forEach(k => x[k] = g[k] / tot);
+      const mu = {}; ks.forEach(k => mu[k] = SP[k].mu * Math.pow(Tk / 293.15, 0.7));
+      const Mm = ks.reduce((a, k) => a + x[k] * SP[k].M, 0);
+      let m = 0;
+      ks.forEach(i => {
+        let den = 0;
+        ks.forEach(k => { const ph = Math.pow(1 + Math.sqrt(mu[i] / mu[k]) * Math.pow(SP[k].M / SP[i].M, 0.25), 2) / Math.sqrt(8 * (1 + SP[i].M / SP[k].M)); den += x[k] * ph; });
+        m += x[i] * mu[i] / den;
+      });
+      return { rho: Mm * 1e-3 * p * 1e5 / (8.314 * Tk), mu: m };
+    }
+    function evalTube(c, tube, p, Leq) {
+      const D = (tube[0] - 2 * tube[1]) / 1000, A = Math.PI * D * D / 4;
+      const Qa = c.Q / 60000 * (c.T + 273.15) / 273.15 * 1.01325 / p, v = Qa / A;
+      const g = gasProps(c.gas, c.T, p), Re = g.rho * v * D / g.mu;
+      const f = Re < 2300 ? 64 / Re : 0.25 / Math.pow(Math.log10(1.5e-6 / (3.7 * D) + 5.74 / Math.pow(Re, 0.9)), 2);
+      return { v, dp: f * (Leq / D) * g.rho * v * v / 2 / 100, Qa: Qa * 60000 };
+    }
+    function pickTube(cases, p, Leq, vmax, dpmax) {
+      let last;
+      for (const t of TUBES) {
+        const ev = cases.map(c => ({ ...evalTube(c, t, p, Leq), c }));
+        const worst = ev.reduce((a, b) => (b.v > a.v ? b : a)), dpw = Math.max(...ev.map(e => e.dp));
+        last = { t, v: worst.v, dp: dpw, Qa: worst.Qa, c: worst.c, ok: false };
+        if (worst.v <= vmax && dpw <= dpmax) { last.ok = true; return last; }
+      }
+      return last;
+    }
+    function sizeCalc() {
+      const V = +inp.v.value, Nn = +inp.nn.value, tn = +inp.tn.value, Na = +inp.na.value, ta = +inp.ta.value, Qem = +inp.qem.value, Qw = +inp.qw.value;
+      const Lm = +inp.len.value, vmax = +inp.vmax.value, dpmax = +inp.dpmax.value;
+      const h = +inp.h2.value, n = +inp.n2.value, tb = +inp.tb.value, td = +inp.td.value, tg = +inp.tg.value, eps = +inp.eps.value;
+      const o = id => document.getElementById(id);
+      o('pid-vo').textContent = V + ' l'; o('pid-nno').textContent = Nn + ' ×'; o('pid-tno').textContent = f1(tn) + ' min';
+      o('pid-nao').textContent = Na + ' ×'; o('pid-tao').textContent = f1(ta) + ' min'; o('pid-qemo').textContent = Qem + ' l/min';
+      o('pid-qwo').textContent = Qw + ' l/min'; o('pid-leno').textContent = f1(Lm) + ' m'; o('pid-vmaxo').textContent = vmax + ' m/s'; o('pid-dpmaxo').textContent = dpmax + ' mbar';
+      const Qp = Nn * V / tn, Qa = Na * V / ta, R1 = stdMfc(1.25 * h), R2 = stdMfc(1.25 * Math.max(n, Qp));
+      const fl = h / (h + n) * 100, nH1 = Math.max(0, Math.log(fl / 1)), nH04 = Math.max(0, Math.log(fl / 0.4)), nO2 = Math.log(1 / (1 - 19.5 / 20.9));
+      const tem = Nn * V / Qem;
+      const q = (a, b, c, d) => '<span>' + a + '</span><b class="' + (d || '') + '">' + b + '</b>';
+      o('pid-size-rd').innerHTML =
+        q('Płukanie N₂: przepływ (N · V / t)', f1(Qp) + ' l/min') +
+        q('Proponowany zakres MFC N₂ (FIC-2), ≥ 1,25 ×', R2 + ' l/min') +
+        q('Proponowany zakres MFC H₂ (FIC-1), ≥ 1,25 ×', R1 + ' l/min') +
+        q('H₂ po ' + Nn + ' wymianach (idealne mieszanie)', f1(fl * Math.exp(-Nn), 2) + ' %', fl * Math.exp(-Nn) < 1 ? 'ok' : 'bad') +
+        q('Wymian N₂ do H₂ < 1 % / < 0,4 % (10 % DGW)', f1(nH1) + ' / ' + f1(nH04), Nn >= nH04 ? 'ok' : 'bad') +
+        q('Czas płukania N₂ w trybie awaryjnym (RO-1, ' + Qem + ' l/min)', f1(tem) + ' min', tem > 10 ? 'bad' : 'ok') +
+        q('Płukanie powietrzem: przepływ (N · V / t)', f1(Qa) + ' l/min') +
+        q('O₂ po ' + Na + ' wymianach powietrza', f1(20.9 * (1 - Math.exp(-Na)), 1) + ' %', 20.9 * (1 - Math.exp(-Na)) >= 19.5 ? 'ok' : 'bad') +
+        q('Wymian powietrza do O₂ ≥ 19,5 %', f1(nO2), Na >= nO2 ? 'ok' : 'bad') +
+        q('Czas płukania komory 10 l N₂ + powietrzem', f1(tn + ta) + ' min');
+      const tci = tb + 10, Tc = tci + eps * (tg - tci), Th = tg - eps * (tg - tci), xs = psat(tb) / 1013.25, xw = psat(td) / 1013.25;
+      const dry = h + n, wet = (Qd, x, T) => ({ Q: Qd / (1 - x), T, gas: { H2: h, N2: n, H2O: Qd * x / (1 - x) } });
+      const mixrun = T => ({ Q: dry, T, gas: { H2: h, N2: Math.max(n, 1e-9) } });
+      const prg = T => ({ Q: Qp, T, gas: { N2: 1 } }), air = T => ({ Q: Qa, T, gas: { AIR: 1 } });
+      const LINES = [
+        ['h2up', 'H₂: butla → FIC-1 (2,5 bar abs)', 'H₂', 2.5, [{ Q: R1, T: 20, gas: { H2: 1 } }]],
+        ['h2dn', 'H₂: FIC-1 → M-1', 'H₂', 1.1, [{ Q: R1, T: 20, gas: { H2: 1 } }]],
+        ['n2up', 'N₂: butla → FIC-2 (2,5 bar abs)', 'N₂', 2.5, [{ Q: R2, T: 20, gas: { N2: 1 } }]],
+        ['n2dn', 'N₂: FIC-2 → M-1', 'N₂', 1.1, [{ Q: R2, T: 20, gas: { N2: 1 } }]],
+        ['mix', 'Za M-1, przed rozdziałem', 'H₂/N₂ suche', 1.1, [mixrun(20), prg(20)]],
+        ['wet', 'Gałąź mokra: XV-1 → HUM-1 → złączenie (f = 1)', 'H₂/N₂/H₂O', 1.1, [wet(dry, xs, tb)]],
+        ['dry', 'Bypass suchy: FCV-1 (f = 0)', 'H₂/N₂ lub N₂', 1.1, [mixrun(20), prg(20)]],
+        ['cold', 'Linia grzana HT-1 → HX-1', 'mokry gaz, N₂, powietrze', 1.1, [wet(dry, xw, tci), prg(20), air(20)]],
+        ['hotseg', 'Komora → HX-1 (gorący wylot)', 'wylot', 1.05, [wet(dry, xw, Math.round(tg)), prg(150), air(100)]],
+        ['hotin', 'HX-1 → komora (podgrzany wlot)', 'wlot', 1.1, [wet(dry, xw, Math.round(Tc)), prg(60), air(60)]],
+        ['afterhx', 'HX-1 → BB-1 → FA-2 → B-1', 'ochłodzony wylot', 1.03, [wet(dry, xw, Math.round(Th)), prg(60), air(40)]],
+        ['air', 'Powietrze serwisowe: SV-3 → węzeł wlotu', 'powietrze', 1.1, [air(20)]],
+        ['em', 'Awaryjny N₂: SV-2 → RO-1', 'N₂', 1.1, [{ Q: Qem, T: 20, gas: { N2: 1 } }]]
+      ];
+      const rows = [];
+      LINES.forEach(([id, name, med, p, cases]) => {
+        const r = pickTube(cases, p, Lm * 1.5, vmax, dpmax);
+        const lab = document.querySelector('svg.pid .flow[data-ln="' + id + '"]');
+        if (lab) lab.textContent = f1(r.c.Q, r.c.Q < 10 ? 1 : 0) + '·Ø' + r.t[0];
+        rows.push('<tr><td>' + name + '</td><td>' + med + '</td><td class="n">' + Math.round(r.c.T) + '</td><td class="n">' + f1(r.c.Q, r.c.Q < 10 ? 1 : 0) + '</td><td class="n">' + f1(r.Qa, r.Qa < 10 ? 1 : 0) + '</td><td class="n ' + (r.ok ? '' : 'bad') + '">' + r.t[0] + '×' + r.t[1] + (r.ok ? '' : ' !') + '</td><td class="n">' + f1(r.v) + '</td><td class="n">' + f1(r.dp, r.dp < 10 ? 2 : 1) + '</td></tr>');
+      });
+      const wl = document.querySelector('svg.pid .flow[data-ln="cw"]');
+      const wt = TUBES.find(t => { const D = (t[0] - 2 * t[1]) / 1000; return Qw / 60000 / (Math.PI * D * D / 4) <= 1.5; }) || TUBES[TUBES.length - 1];
+      const wD = (wt[0] - 2 * wt[1]) / 1000, wv = Qw / 60000 / (Math.PI * wD * wD / 4);
+      if (wl) wl.textContent = f1(Qw, 0) + '·Ø' + wt[0];
+      rows.push('<tr><td>Woda chłodząca: CH-1 ↔ płaszcz R-1 (v ≤ 1,5 m/s)</td><td>woda</td><td class="n">25</td><td class="n">' + f1(Qw, 0) + ' l/min</td><td class="n">' + f1(Qw, 0) + ' l/min</td><td class="n">' + wt[0] + '×' + wt[1] + '</td><td class="n">' + f1(wv) + '</td><td class="n">–</td></tr>');
+      o('pid-size-tbody').innerHTML = rows.join('');
+    }
     function apply() {
       const m = MODES[mode], { n, fw } = calc();
       svg.querySelectorAll('.valve').forEach(v => { const id = v.dataset.id, o = m.open.includes(id); v.classList.toggle('open', o); v.classList.toggle('closed', !o && ALL.includes(id)); });
@@ -104,6 +196,7 @@
       svg.classList.toggle('flame-on', m.flame);
       st.textContent = m.text; st.classList.toggle('alarm', !!m.alarm);
       document.querySelectorAll('.pid-modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+      sizeCalc();
     }
     document.querySelectorAll('.pid-modes button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; apply(); }));
     Object.values(inp).forEach(i => i.addEventListener('input', apply));

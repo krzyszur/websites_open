@@ -25,3 +25,11 @@ svg.pid .shield { fill: none; stroke: var(--p-muted); stroke-width: 1.3; } svg.p
 svg.pid .cath { fill: var(--p-ink); } svg.pid .glass { fill: #9fd3e6; stroke: var(--p-ink); stroke-width: 1; }
 svg.pid .sight { fill: none; stroke: var(--p-heat); stroke-width: 1; stroke-dasharray: 3 3; }
 svg.pid .flame { fill: var(--p-heat); opacity: .9; } svg.pid .hood { fill: none; stroke: var(--p-muted); stroke-width: 1.5; }
+
+svg.pid .flow { font-family: "Liberation Mono", monospace; font-size: 10px; font-weight: 700; fill: #1b2224; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.page2 { page-break-before: always; font-family: "Liberation Sans", Arial, sans-serif; font-size: 11px; color: #1b2224; }
+.page2 h1 { font-size: 16px; margin: 0 0 4px; } .page2 h2 { font-size: 13px; margin: 10px 0 4px; }
+.page2 table { border-collapse: collapse; width: 100%; } .page2 th, .page2 td { border-bottom: 1px solid #c3cac5; padding: 3px 6px; text-align: left; vertical-align: top; }
+.page2 td.n { text-align: right; white-space: nowrap; font-family: "Liberation Mono", monospace; } .page2 th { font-size: 10px; text-transform: uppercase; color: #4f5b59; }
+.page2 ul { margin: 2px 0; padding-left: 16px; } .page2 .warn { color: #b3261e; font-weight: 700; }
+.page2 .rd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 18px; }

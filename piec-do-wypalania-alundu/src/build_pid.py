@@ -3,11 +3,11 @@
 
 Użycie (z katalogu piec-do-wypalania-alundu/):
     python3 src/build_pid.py          # wstawia zakładkę do index.html i zapisuje src/pid.svg
-    python3 src/build_pid.py --pdf    # dodatkowo drukuje uklad-gazowy-pid.pdf przez google-chrome (headless)
+    python3 src/make_pdf.py           # drukuje uklad-gazowy-pid.pdf (wymaga venv z src/requirements.txt, patrz README)
 
 Tylko biblioteka standardowa. Wstawianie jest idempotentne (znaczniki PID-*-START/END).
 """
-import re, subprocess, sys, tempfile, os
+import re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -146,7 +146,7 @@ def svg() -> str:
     a('<path class="ln mix seg" data-g="mix2a" d="M700 280 H760"/>')
     a('<path class="ln mix seg" data-g="mix3" d="M760 280 H800"/>')
     a('<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="660" y="270" width="138" height="20"/>'
-      '<text class="mono" x="724" y="302">HT-1</text></g>')
+      '<text class="mono" x="724" y="318">HT-1</text></g>')
     a(bubble("AIT-1", 730, 238, "AIT", "1", None, 15))
     a('<path class="thin" d="M730 253 V280"/><path class="sig" d="M730 223 V100"/>')
     a(bubble("PIT-1", 775, 238, "PIT", "1", None, 15))
@@ -215,7 +215,7 @@ def svg() -> str:
 
     a(bubble("AIT-2", 1086, 292, "AIT", "2", None, 15))
     a('<path class="thin" d="M1086 250 V277"/><text class="sm c" x="1086" y="321">→ PLC</text>')
-    a(box("DL-1", 880, 148, 44, 20, "DL-1") + '<text class="sm" x="930" y="162">zamek pokrywy</text><path class="sig" d="M902 148 V100"/><path class="thin" d="M902 168 V190"/>')
+    a(box("DL-1", 880, 126, 44, 20, "DL-1") + '<path class="sig" d="M902 126 V100"/><path class="thin" d="M902 146 V190"/>')
     # ---- detektor H2 w pomieszczeniu
     a(bubble("AE-1", 1200, 100, "AE", "1", None, 15))
     a('<text class="sm" x="1180" y="94" text-anchor="end">detektor H₂ w pomieszczeniu</text>')
@@ -270,12 +270,21 @@ def svg() -> str:
     a('<text class="sm" x="780" y="724">PR reduktor, FA</text><text class="sm" x="780" y="737">przerywacz płomienia</text>')
     a('<text class="sm" x="780" y="750">MFC regul. przepł.</text><text class="sm" x="780" y="763">DGW dolna gran. wybuch.</text>')
 
+
+    # ---- etykiety przepływów (wypełnia JS: przepływ l/min norm. · Ø rurki mm)
+    FT = [("h2up", 66, 187), ("h2dn", 446, 232), ("n2up", 66, 377), ("n2dn", 446, 346), ("mix", 452, 262),
+          ("wet", 650, 296), ("dry", 636, 413), ("cold", 700, 296), ("hotseg", 812, 214), ("afterhx", 940, 171),
+          ("hotin", 806, 340), ("air", 420, 477), ("em", 388, 446), ("cw", 926, 514)]
+    for k, x, y in FT:
+        a(f'<text class="flow" data-ln="{k}" x="{x}" y="{y}">–</text>')
+    a('<text class="sm" x="26" y="120">Etykiety przy liniach: przepływ [l/min norm.] · Ø zewn. rurki [mm], wartości projektowe (tabela w zakładce i na str. 2 PDF)</text>')
+
     # ---- tabliczka rysunkowa
     a('<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/>'
       '<path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/>'
       '<text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text>'
       '<text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text>'
-      '<text class="sm" x="1080" y="731">Rev. C (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text>'
+      '<text class="sm" x="1080" y="731">Rev. D (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text>'
       '<text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text>'
       '<text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text>'
       '<text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>')
@@ -320,17 +329,6 @@ def main():
     assert "h === 'pid'" in t and "'wzory', 'pid'" in t
     idx.write_text(t, encoding="utf-8")
     print("index.html zaktualizowany, src/pid.svg zapisany")
-
-    if "--pdf" in sys.argv:
-        pdf = ROOT / "uklad-gazowy-pid.pdf"
-        pcss = (SRC / "pid-print.css").read_text(encoding="utf-8")
-        page = f'<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Spiekarka – układ gazowy P&ID (propozycja)</title><style>{pcss}</style></head><body>{s}</body></html>'
-        with tempfile.TemporaryDirectory() as d:
-            f = Path(d) / "pid.html"
-            f.write_text(page, encoding="utf-8")
-            subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
-                            f"--print-to-pdf={pdf}", f"file://{f}"], check=True, capture_output=True)
-        print("PDF:", pdf, pdf.stat().st_size, "B")
 
 
 if __name__ == "__main__":
