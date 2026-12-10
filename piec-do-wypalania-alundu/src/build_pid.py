@@ -20,7 +20,7 @@ W, H = 1360, 780
 def valve(tag, x, y, sub, kind="sol"):
     """Zawór: kształt „kokardka”, siłownik elektromagnetyczny nad nim, opis pod spodem."""
     act = '<rect class="act" x="-6" y="-21" width="12" height="9"/><path class="thin" d="M0 -12 V-7"/>' if kind == "sol" else \
-          '<path class="thin" d="M0 -7 V-17 M-6 -17 H6"/>'
+          ('<path class="act" d="M-8 -14 A8 8 0 0 1 8 -14 Z"/><path class="thin" d="M0 -14 V-7"/>' if kind == "ctl" else '<path class="thin" d="M0 -7 V-17 M-6 -17 H6"/>')
     return (f'<g class="cmp valve" data-id="{tag}" transform="translate({x} {y})" tabindex="0" role="button" aria-label="{tag}">'
             f'<rect class="hit" x="-16" y="-26" width="32" height="52"/>'
             f'<path class="vbody" d="M-10 -7 L0 0 L-10 7 Z M10 -7 L0 0 L10 7 Z"/>{act}'
@@ -66,8 +66,8 @@ def svg() -> str:
     a(f'<text class="wm" x="{W / 2}" y="{H / 2 + 40}" transform="rotate(-14 {W / 2} {H / 2})">PROPOZYCJA</text>')
 
     # strefy
-    a('<rect class="zone" x="16" y="128" width="470" height="378" rx="8"/><text class="zt" x="26" y="146">ŹRÓDŁA I DOZOWANIE GAZÓW</text>')
-    a('<rect class="zone" x="546" y="186" width="216" height="216" rx="8"/><text class="zt" x="556" y="396">NAWILŻANIE PO ZMIESZANIU</text>')
+    a('<rect class="zone" x="16" y="128" width="480" height="406" rx="8"/><text class="zt" x="26" y="146">ŹRÓDŁA I DOZOWANIE GAZÓW</text>')
+    a('<rect class="zone" x="518" y="186" width="198" height="286" rx="8"/><text class="zt" x="526" y="466">NAWILŻANIE I BYPASS</text>')
     a('<rect class="zone" x="1070" y="112" width="270" height="262" rx="8"/><text class="zt" x="1080" y="368">WYLOT I DOPALANIE</text>')
 
     # ---- magistrala sygnałów i PLC
@@ -77,7 +77,7 @@ def svg() -> str:
     a('<path class="sig" d="M610 68 V100 M250 100 H1290"/>')
     a('<text class="sm" x="262" y="94">sygnały I/O → PLC</text>')
 
-    # ---- H2: butla i linia
+    # ---- H2
     a('<rect class="cylH" x="30" y="150" width="34" height="90" rx="12"/><text class="b c" x="47" y="258">H₂</text><text class="sm c" x="47" y="271">5.0</text>')
     a('<path class="ln h2 seg" data-g="h2" d="M64 195 H105 M127 195 H145 M155 195 H178 M200 195 H234 M266 195 H290 M360 195 H388 M412 195 H440 V280"/>')
     a(box("PR-1", 105, 185, 22, 20, "PR") + '<text class="sm c" x="116" y="224">PR-1</text>')
@@ -87,52 +87,71 @@ def svg() -> str:
     a(box("FIC-1", 290, 181, 70, 28, "MFC H₂", "0–5 l/min"))
     a(check("CV-1", 400, 195))
     a('<path class="sig" d="M250 100 V174 M325 100 V181"/>')
-    a('<circle class="node" cx="440" cy="280" r="3.5"/>')
 
-    # ---- N2: butla i linie
+    # ---- N2: jedno MFC (dozowanie i płukanie), równoległa gałąź awaryjna
     a('<rect class="cylN" x="30" y="340" width="34" height="90" rx="12"/><text class="b c" x="47" y="448">N₂</text><text class="sm c" x="47" y="461">5.0</text>')
-    a('<path class="ln n2 seg" data-g="n2src" d="M64 385 H105 M127 385 H145 M155 385 H180"/>')
+    a('<path class="ln n2 seg" data-g="n2src" d="M64 385 H105 M127 385 H145 M155 385 H215"/>')
     a(box("PR-2", 105, 375, 22, 20, "PR") + '<text class="sm c" x="116" y="414">PR-2</text>')
     a(valve("HV-2", 150, 385, "ręczny", "man"))
-    a('<path class="ln n2 seg" data-g="n2mix" d="M180 385 H290 M360 385 H388 M412 385 H440 V280"/>')
-    a('<circle class="node" cx="180" cy="385" r="3.5"/>')
-    a(box("FIC-2", 290, 371, 70, 28, "MFC N₂", "0–10 l/min"))
+    a('<path class="ln n2 seg" data-g="n2mfc" d="M215 385 H290 M360 385 H380"/>')
+    a('<path class="ln n2 seg" data-g="n2out" d="M380 385 H388 M412 385 H440 V280"/>')
+    a(box("FIC-2", 290, 371, 70, 28, "MFC N₂", "0–30 l/min"))
     a(check("CV-2", 400, 385))
-    # gałąź płukania
-    a('<path class="ln n2 seg" data-g="purge" d="M180 385 V480 H224 M256 480 H290 M360 480 H388 M412 480 H770 V280"/>')
-    a(valve("SV-2", 240, 480, "NO"))
-    a(box("FIC-3", 290, 466, 70, 28, "MFC płuk.", "0–30 l/min"))
-    a('<path class="sig" d="M240 459 V442 H352 M293 399 V442 M352 442 V466"/>')
-    a('<text class="sm" x="362" y="446">→ PLC</text>')
-    a(check("CV-3", 400, 480))
-    a('<circle class="node" cx="770" cy="280" r="3.5"/>')
-    a('<text class="sm" x="430" y="500">linia płukania omija nawilżacz (suchy N₂)</text>')
+    a('<circle class="node" cx="215" cy="385" r="3.5"/><circle class="node" cx="380" cy="385" r="3.5"/>')
+    a('<path class="ln n2 seg" data-g="n2fs" d="M215 385 V430 H240 M260 430 H300 M340 430 H380 V385"/>')
+    a(valve("SV-2", 250, 430, "NO"))
+    a(box("RO-1", 300, 420, 40, 20, "RO-1"))
+    a('<text class="sm" x="228" y="414" style="display:none"></text><text class="sm c" x="250" y="404">↑ PLC</text>')
+    a('<text class="sm" x="296" y="456">awaryjne płukanie (brak prądu)</text>')
 
-    # ---- mieszalnik i nawilżacz
-    a('<path class="ln mix seg" data-g="mix1" d="M440 280 H468 M508 280 H560"/>')
+    # ---- powietrze serwisowe
+    a('<rect class="box" x="24" y="470" width="68" height="28" rx="3"/><text class="mono c" x="58" y="488" style="font-size:9.6px">POWIETRZE</text>')
+    a('<path class="ln air seg" data-g="air" d="M92 484 H105 M127 484 H138 M162 484 H178 M202 484 H224 M256 484 H280 M320 484 H346 M374 484 H760 V280"/>')
+    a(box("PR-3", 105, 474, 22, 20, "PR") + '<text class="sm c" x="116" y="510">PR-3</text>')
+    a(box("FL-1", 138, 474, 24, 20, "FL") + '<text class="sm c" x="150" y="510">FL-1</text>')
+    a(valve("HV-3", 190, 484, "ręczny", "man"))
+    a(valve("SV-3", 240, 484, "NC"))
+    a(box("FI-1", 280, 474, 40, 20, "FI-1") + '<text class="sm c" x="300" y="510">0–60 l/min</text>')
+    a(check("CV-5", 360, 484))
+    a('<path class="sig" d="M240 463 V454" style="display:none"/>')
+    a('<text class="sm" x="400" y="506">powietrze serwisowe omija nawilżacz; tylko po płukaniu N₂ i przy T &lt; 200 °C</text>')
+    a('<circle class="node" cx="760" cy="280" r="3.5"/>')
+
+    # ---- mieszalnik, bypass i nawilżacz
+    a('<path class="ln mix seg" data-g="mix0" d="M440 280 H468 M508 280 H528"/>')
     a(box("M-1", 468, 268, 40, 24, "M-1") + '<text class="sm c" x="488" y="308">mieszalnik</text>')
-    # termostat + naczynie
-    a('<rect class="bath" x="570" y="226" width="100" height="150" rx="6"/><text class="sm" x="576" y="240">termostat TB-1</text>')
+    a('<circle class="node" cx="528" cy="280" r="3.5"/>')
+    # gałąź mokra
+    a('<path class="ln mix seg" data-g="wet" d="M528 280 H540 M564 280 H586 M654 280 H700"/>')
+    a(valve("XV-1", 552, 280, "NC"))
+    a('<path class="sig" d="M552 100 V259"/>')
+    a('<rect class="bath" x="572" y="226" width="96" height="150" rx="6"/><text class="sm" x="578" y="240">termostat TB-1</text>')
     a('<g class="cmp" data-id="HUM-1" tabindex="0" role="button" aria-label="HUM-1">'
       '<rect class="hit" x="580" y="256" width="80" height="106"/>'
       '<rect class="liq" x="586" y="310" width="68" height="46"/>'
       '<rect class="vessel" x="586" y="256" width="68" height="100" rx="8"/>'
       '<path class="ln mix" d="M586 280 H606 V338"/>'
       '<text class="mono c" x="620" y="372">HUM-1</text></g>')
-    a('<path class="ln mix seg" data-g="mix1" d="M654 280 H690"/>')
     a(bubble("TIC-1", 620, 210, "TIC", "1", None, 15))
-    a('<path class="sig" d="M620 197 V100"/>')
-    a('<path class="sig" d="M620 223 V256"/>')
+    a('<path class="sig" d="M620 195 V100"/><path class="sig" d="M620 225 V256"/>')
+    # gałąź sucha (bypass)
+    a('<path class="ln mix seg" data-g="dry" d="M528 280 V420 H590 M630 420 H700 V280"/>')
+    a(valve("FCV-1", 610, 420, "regul.", "ctl"))
+    a('<text class="sm c" x="610" y="392">↑ PLC</text>')
+    a('<text class="sm" x="534" y="438" style="display:none"></text>')
+    a('<circle class="node" cx="700" cy="280" r="3.5"/>')
 
-    # ---- linia grzana, czujnik punktu rosy
-    a('<path class="heatband" d="M690 280 H880"/>')
-    a('<path class="ln mix seg" data-g="mix2" d="M690 280 H880"/>')
-    a('<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="776" y="290" width="104" height="30"/>'
-      '<text class="sm" x="780" y="302">HT-1 linia grzana</text><text class="sm" x="780" y="314">T ≥ Td + 10 °C</text></g>')
-    a(bubble("AIT-1", 722, 238, "AIT", "1", None, 15))
-    a('<path class="thin" d="M722 252 V280"/><path class="sig" d="M722 224 V100"/>')
+    # ---- linia grzana, czujniki
+    a('<path class="heatband" d="M654 280 H700"/>')
+    a('<path class="heatband" d="M700 280 H880"/>')
+    a('<path class="ln mix seg" data-g="mix2a" d="M700 280 H760"/>')
+    a('<path class="ln mix seg" data-g="mix3" d="M760 280 H880"/>')
+    a('<g class="cmp" data-id="HT-1" tabindex="0" role="button" aria-label="HT-1"><rect class="hit" x="768" y="290" width="110" height="30"/>'
+      '<text class="sm" x="772" y="302">HT-1 linia grzana</text><text class="sm" x="772" y="314">T ≥ T kąpieli + 10 °C</text></g>')
+    a(bubble("AIT-1", 730, 238, "AIT", "1", None, 15))
+    a('<path class="thin" d="M730 253 V280"/><path class="sig" d="M730 223 V100"/>')
     a(bubble("PIT-1", 830, 238, "PIT", "1", None, 15))
-    a('<path class="thin" d="M830 251 V280"/><path class="sig" d="M830 225 V100"/>')
+    a('<path class="thin" d="M830 253 V280"/><path class="sig" d="M830 223 V100"/>')
 
     # ---- komora R-1
     a('<g class="cmp" data-id="R-1" tabindex="0" role="button" aria-label="R-1">'
@@ -185,6 +204,9 @@ def svg() -> str:
     a('<path class="thin" d="M1303 183 L1288 195"/><path class="sig" d="M1318 165 V100"/>')
     a('<text class="sm" x="1252" y="120">wyciąg</text>')
 
+    a(bubble("AIT-2", 1086, 292, "AIT", "2", None, 15))
+    a('<path class="thin" d="M1086 250 V277"/><text class="sm c" x="1086" y="321">→ PLC</text>')
+    a(box("DL-1", 880, 148, 44, 20, "DL-1") + '<text class="sm" x="930" y="162">zamek pokrywy</text><path class="sig" d="M902 148 V100"/><path class="thin" d="M902 168 V190"/>')
     # ---- detektor H2 w pomieszczeniu
     a(bubble("AE-1", 1200, 100, "AE", "1", None, 15))
     a('<text class="sm" x="1180" y="94" text-anchor="end">detektor H₂ w pomieszczeniu</text>')
@@ -200,29 +222,31 @@ def svg() -> str:
     a('<text class="sm" x="926" y="500">zasilanie ↑</text><text class="sm" x="1038" y="568">powrót ↓</text>')
 
     # ---- blok blokad
-    a('<rect class="zone" x="16" y="516" width="740" height="248" rx="8"/><text class="zt" x="26" y="534">LOGIKA BLOKAD (propozycja do przeglądu bezpieczeństwa)</text>')
+    a('<rect class="zone" x="16" y="542" width="740" height="228" rx="8"/><text class="zt" x="26" y="558">LOGIKA BLOKAD (propozycja do przeglądu bezpieczeństwa)</text>')
     L = [
-        ("b", "Zezwolenie na otwarcie SV-1 (H₂) tylko gdy jednocześnie:"),
-        ("", "1. komora spłukana N₂: ≥ 5 objętości komory (ok. 10 l) przez FIC-3, czas z PLC"),
-        ("", "2. płomień na palniku B-1 potwierdzony przez BS-1 (zapalnik IG-1 ciągły)"),
-        ("", "3. FS-1 i TT-3: przepływ wody OK, woda powrotna < 45 °C"),
-        ("", "4. PIT-1 i PIT-2 w oknie ciśnienia, AE-1 poniżej 10 % DGW, wyciąg pracuje"),
-        ("b", "Wyzwolenie (dowolny warunek zanika, STOP, utrata zasilania):"),
-        ("", "SV-1 zamyka się (NC), SV-2 otwiera się (NO) i płucze N₂, zasilacz grzałki OFF,"),
-        ("", "grzałka stygnie w przepływie N₂, alarm w PLC i na HMI."),
-        ("b", "Pętla punktu rosy:"),
-        ("", "AIT-1 → regulator PID w PLC → zadana temperatura kąpieli TIC-1 (kaskada);"),
-        ("", "linia HT-1 (TIC-2) grzana powyżej punktu rosy, by woda nie skraplała się w rurze."),
+        ("b", "Otwarcie SV-1 (H₂) tylko gdy jednocześnie:"),
+        ("", "1. komora spłukana N₂ (≥ 5 objętości, ok. 50 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty"),
+        ("", "2. płomień na B-1 (BS-1, zapalnik IG-1), woda chłodząca OK (FS-1, TT-3 < 45 °C)"),
+        ("", "3. PIT-1 i PIT-2 w oknie ciśnienia, AE-1 < 10 % DGW, wyciąg pracuje, SV-3 (powietrze) zamknięty"),
+        ("b", "Wyzwolenie (warunek zanika, STOP lub brak zasilania):"),
+        ("", "SV-1 zamyka się (NC), SV-2 otwiera się (NO) i płucze N₂ przez RO-1, FCV-1 otwiera się (sucho),"),
+        ("", "XV-1 zamyka się, zasilacz grzałki OFF, komora stygnie w N₂, alarm w PLC i na HMI."),
+        ("b", "Płukanie powietrzem przed otwarciem komory (serwis):"),
+        ("", "SV-3 wolno otworzyć tylko przy zamkniętym SV-1, T w komorze (TE-1) < 200 °C i po płukaniu N₂;"),
+        ("", "SV-1 jest zablokowany, dopóki SV-3 jest otwarty (wzajemne wykluczenie w przekaźniku bezpieczeństwa)."),
+        ("", "Zamek pokrywy DL-1 zwalnia się dopiero, gdy AIT-2 pokazuje O₂ ≥ 19,5 % przez zadany czas,"),
+        ("", "żeby technik nie otwierał komory pełnej azotu."),
+        ("b", "Punkt rosy: AIT-1 → PID w PLC → FCV-1 (udział gazu mokrego); kąpiel TB-1 ma stałą temperaturę."),
     ]
-    y = 554
+    y = 578
     for cls, t in L:
         a(f'<text class="{cls or "sm2"}" x="28" y="{y}">{t}</text>')
-        y += 17.5
+        y += 15.4
 
     # ---- legenda
-    a('<rect class="zone" x="772" y="516" width="122" height="248" rx="8"/><text class="zt" x="780" y="534">LEGENDA</text>')
-    leg = [("h2", "H₂"), ("n2", "N₂"), ("mix", "mieszanina"), ("cw", "woda chł."), ("sig", "sygnał I/O"), ("heat", "linia grzana")]
-    y = 556
+    a('<rect class="zone" x="772" y="542" width="122" height="228" rx="8"/><text class="zt" x="780" y="558">LEGENDA</text>')
+    leg = [("h2", "H₂"), ("n2", "N₂"), ("air", "powietrze"), ("mix", "mieszanina"), ("cw", "woda chł."), ("sig", "sygnał I/O"), ("heat", "linia grzana")]
+    y = 574
     for k, t in leg:
         if k == "sig":
             a(f'<path class="sig" d="M780 {y} H806"/>')
@@ -231,17 +255,17 @@ def svg() -> str:
         else:
             a(f'<path class="ln {k}" d="M780 {y} H806"/>')
         a(f'<text class="sm" x="812" y="{y + 4}">{t}</text>')
-        y += 20
-    a('<text class="sm" x="780" y="684">NC zamk. bez prądu</text><text class="sm" x="780" y="697">NO otw. bez prądu</text>')
-    a('<text class="sm" x="780" y="710">PR reduktor, FA</text><text class="sm" x="780" y="723">przerywacz płomienia</text>')
-    a('<text class="sm" x="780" y="736">MFC regul. przepł.</text><text class="sm" x="780" y="749">DGW dolna gran. wybuch.</text>')
+        y += 17
+    a('<text class="sm" x="780" y="698">NC zamk. bez prądu</text><text class="sm" x="780" y="711">NO otw. bez prądu</text>')
+    a('<text class="sm" x="780" y="724">PR reduktor, FA</text><text class="sm" x="780" y="737">przerywacz płomienia</text>')
+    a('<text class="sm" x="780" y="750">MFC regul. przepł.</text><text class="sm" x="780" y="763">DGW dolna gran. wybuch.</text>')
 
     # ---- tabliczka rysunkowa
     a('<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/>'
       '<path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/>'
       '<text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text>'
       '<text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text>'
-      '<text class="sm" x="1080" y="731">Rev. A (szkic)</text><text class="sm" x="1080" y="745">2026-12-09</text>'
+      '<text class="sm" x="1080" y="731">Rev. B (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text>'
       '<text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text>'
       '<text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text>'
       '<text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>')

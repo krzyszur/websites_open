@@ -4,9 +4,9 @@
 
 **EN** – An interactive simulator of firing an alumina (Al2O3) coating on a cathode core in a hydrogen furnace: furnace settings (temperature, time, H2/N2 flow and humidity), sample cross-section (rectangular core with rounded edges, coating, organic or Al(NO3)3 binder), T(t) chart, a boat with 9 samples and an optimisation tab (T×t process-window map, random search + Hooke–Jeeves). One HTML file, works offline (Google Fonts optional, system fallbacks).
 
-**PL** – Zakładka „Układ gazowy P&ID” to **propozycja** (rewizja A, nie projekt wykonawczy): interaktywny schemat z trybami Postój / Płukanie N₂ / Praca / Awaria, panelem opisu elementów i kalkulatorem punktu rosy. Rysunek do pobrania: [`uklad-gazowy-pid.pdf`](uklad-gazowy-pid.pdf) (A3, wektorowy).
+**PL** – Zakładka „Układ gazowy P&ID” to **propozycja** (rewizja B, nie projekt wykonawczy): interaktywny schemat (jedno MFC azotu, bypass nawilżacza za mieszalnikiem, płukanie komory powietrzem przed otwarciem) z trybami Postój / Płukanie N₂ / Praca / Awaria, panelem opisu elementów i kalkulatorem punktu rosy. Rysunek do pobrania: [`uklad-gazowy-pid.pdf`](uklad-gazowy-pid.pdf) (A3, wektorowy).
 
-**EN** – The “Układ gazowy P&ID” tab is a **proposal** (revision A, not a construction design): an interactive diagram with Idle / N₂ purge / Run / Emergency-stop modes, a component info panel and a dew-point calculator. Downloadable drawing: [`uklad-gazowy-pid.pdf`](uklad-gazowy-pid.pdf) (A3, vector).
+**EN** – The “Układ gazowy P&ID” tab is a **proposal** (revision B, not a construction design): an interactive diagram with Idle / N₂ purge / Run / Air purge (service) / Emergency-stop modes, a component info panel and a dew-point calculator. Downloadable drawing: [`uklad-gazowy-pid.pdf`](uklad-gazowy-pid.pdf) (A3, vector).
 
 ## Jak powstała / How it was made
 
