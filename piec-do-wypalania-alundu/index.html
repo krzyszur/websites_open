@@ -670,7 +670,7 @@ svg.pid .flow { font-family: var(--mono); font-size: 10px; font-weight: 600; fil
 <text class="sm" x="926" y="500">zasilanie ↑</text><text class="sm" x="1038" y="568">powrót ↓</text>
 <rect class="zone" x="16" y="542" width="740" height="228" rx="8"/><text class="zt" x="26" y="558">LOGIKA BLOKAD (propozycja do przeglądu bezpieczeństwa)</text>
 <text class="b" x="28" y="574">Otwarcie SV-1 (H₂) tylko gdy jednocześnie:</text>
-<text class="sm2" x="28" y="588.2">1. komora spłukana N₂ (≥ 5 objętości, ok. 50 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty</text>
+<text class="sm2" x="28" y="588.2">1. komora spłukana N₂ (≥ 5 objętości, ok. 190 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty</text>
 <text class="sm2" x="28" y="602.4000000000001">2. płomień na B-1 (BS-1, zapalnik IG-1), woda chłodząca OK (FS-1, TT-3 < 45 °C)</text>
 <text class="sm2" x="28" y="616.6000000000001">3. PIT-1 i PIT-2 w oknie ciśnienia, AE-1 < 10 % DGW, wyciąg pracuje, SV-3 (powietrze) zamknięty</text>
 <text class="b" x="28" y="630.8000000000002">Wyzwolenie (warunek zanika, STOP lub brak zasilania):</text>
@@ -716,7 +716,7 @@ svg.pid .flow { font-family: var(--mono); font-size: 10px; font-weight: 600; fil
 <text class="flow" data-ln="em" x="388" y="446">–</text>
 <text class="flow" data-ln="cw" x="926" y="514">–</text>
 <text class="sm" x="26" y="120">Etykiety przy liniach: przepływ [l/min norm.] · Ø zewn. rurki [mm], wartości projektowe (tabela w zakładce i na str. 2 PDF)</text>
-<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/><path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/><text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text><text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text><text class="sm" x="1080" y="731">Rev. D (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text><text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text><text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text><text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>
+<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/><path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/><text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text><text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text><text class="sm" x="1080" y="731">Rev. E (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text><text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text><text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text><text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>
 </svg></div>
     <div class="pid-cols">
       <div class="pid-card" id="pid-info" aria-live="polite">
@@ -738,12 +738,12 @@ svg.pid .flow { font-family: var(--mono); font-size: 10px; font-weight: 600; fil
         <h3>Objętość komory, przepływy i dobór rurek</h3>
         <div class="grid">
           <div class="pid-card" style="border:0;padding:0">
-            <label>Objętość komory V<input type="range" id="pid-v" min="1" max="200" step="1" value="10"><output id="pid-vo"></output></label>
+            <label>Objętość komory V (Ø440 × 250 mm = 38 l)<input type="range" id="pid-v" min="1" max="200" step="1" value="38"><output id="pid-vo"></output></label>
             <label>Wymian N₂ (płukanie)<input type="range" id="pid-nn" min="3" max="10" step="1" value="5"><output id="pid-nno"></output></label>
-            <label>Czas płukania N₂<input type="range" id="pid-tn" min="0.5" max="15" step="0.5" value="2"><output id="pid-tno"></output></label>
+            <label>Czas płukania N₂<input type="range" id="pid-tn" min="0.5" max="15" step="0.5" value="5"><output id="pid-tno"></output></label>
             <label>Wymian powietrza<input type="range" id="pid-na" min="2" max="8" step="1" value="4"><output id="pid-nao"></output></label>
-            <label>Czas płukania powietrzem<input type="range" id="pid-ta" min="0.5" max="15" step="0.5" value="3"><output id="pid-tao"></output></label>
-            <label>Przepływ awaryjny N₂ (RO-1)<input type="range" id="pid-qem" min="2" max="30" step="1" value="10"><output id="pid-qemo"></output></label>
+            <label>Czas płukania powietrzem<input type="range" id="pid-ta" min="0.5" max="15" step="0.5" value="5"><output id="pid-tao"></output></label>
+            <label>Przepływ awaryjny N₂ (RO-1)<input type="range" id="pid-qem" min="2" max="30" step="1" value="20"><output id="pid-qemo"></output></label>
             <label>Woda chłodząca<input type="range" id="pid-qw" min="3" max="30" step="1" value="10"><output id="pid-qwo"></output></label>
           </div>
           <div class="pid-card" style="border:0;padding:0">
@@ -1647,7 +1647,7 @@ svg.pid .flow { font-family: var(--mono); font-size: 10px; font-weight: 600; fil
       'FA-1': ['Przerywacz płomienia H₂', 'Zatrzymuje cofnięcie płomienia do butli lub reduktora.', 'Przerywacz do H₂ przy butli, certyfikowany.', 'Wodór ma bardzo szeroki zakres palności, więc przerywacz stawia się na wejściu i na wylocie.'],
       'FA-2': ['Przerywacz płomienia na wylocie', 'Chroni bełkotkę i komorę przed cofnięciem płomienia z palnika.', 'Przerywacz do H₂ na linii wylotowej.', 'Druga bariera obok bełkotki, która jest też zamknięciem hydraulicznym.'],
       'SV-1': ['Zawór elektromagnetyczny H₂, NC', 'Otwiera dopływ H₂ do układu. Zamknięty bez prądu.', 'Zawór normalnie zamknięty, nierdzewny, do H₂, zasilany z przekaźnika bezpieczeństwa.', 'Awaryjnie (utrata zasilania, STOP, brak płomienia, brak wody) zamyka H₂ sam.'],
-      'SV-2': ['Zawór awaryjnego płukania N₂, NO', 'Równoległa gałąź wokół FIC-2 z dławikiem RO-1, otwarta bez prądu.', 'Zawór normalnie otwarty, nierdzewny, w szereg z dławikiem RO-1 (ok. 10 l/min).', 'Przy braku zasilania MFC zamyka się, więc bez tej gałęzi nie byłoby płukania. Dławik ogranicza przepływ do bezpiecznej wartości.'],
+      'SV-2': ['Zawór awaryjnego płukania N₂, NO', 'Równoległa gałąź wokół FIC-2 z dławikiem RO-1, otwarta bez prądu.', 'Zawór normalnie otwarty, nierdzewny, w szereg z dławikiem RO-1 (ok. 20 l/min).', 'Przy braku zasilania MFC zamyka się, więc bez tej gałęzi nie byłoby płukania. Dławik ogranicza przepływ do bezpiecznej wartości.'],
       'FIC-1': ['Regulator przepływu H₂ (MFC)', 'Dozuje wodór do mieszaniny.', 'Termiczny MFC, 0–5 l/min, kalibrowany na H₂, dokładność ok. ±1 % zakresu.', 'Robocze 3 l/min H₂ (ok. 180 l/h) z koncepcji pieca v0.1 mieści się w środku zakresu.'],
       'FIC-2': ['Regulator przepływu N₂ (jedyne MFC azotu)', 'Dozuje N₂ do mieszaniny H₂/N₂ i jest też źródłem N₂ do płukania komory.', 'Termiczny MFC, 0–30 l/min, kalibrowany na N₂.', 'Jedno MFC wystarcza: przy płukaniu idzie pełny przepływ przez mieszalnik i suchy bypass, przy pracy mały przepływ do mieszaniny (albo zero dla czystego H₂).'],
       'CV-1': ['Zawór zwrotny H₂', 'Zapobiega cofaniu się gazu z mieszalnika do linii H₂.', 'Zawór zwrotny, mały opór otwarcia.', 'Chroni MFC i butlę przed zanieczyszczeniem N₂ lub wilgocią.'],
@@ -1658,7 +1658,7 @@ svg.pid .flow { font-family: var(--mono); font-size: 10px; font-weight: 600; fil
       'AIT-1': ['Czujnik punktu rosy', 'Mierzy punkt rosy gazu wchodzącego do komory i zamyka pętlę na FCV-1.', 'Pojemnościowy lub z lustrem schładzanym, odporny na H₂, zakres −20…+40 °C.', 'Mierzy gaz po zmieszaniu gałęzi i za linią grzaną, więc widzi gaz, nie skropliny.'],
       'HT-1': ['Linia grzana (do wlotu HX-1)', 'Utrzymuje rurę od nawilżacza do wymiennika powyżej punktu rosy.', 'Taśma grzejna z czujnikiem temperatury, nastawa ≥ T kąpieli + 10 °C.', 'Gałąź mokra wychodzi z nawilżacza z punktem rosy równym temperaturze kąpieli, więc to ona wyznacza minimum. Za HX-1 gaz jest podgrzany ciepłem wylotu, więc dalszego grzania rury do komory nie trzeba.'],
       'PIT-1': ['Ciśnienie na wlocie komory', 'Kontroluje ciśnienie gazu przed komorą.', 'Przetwornik 0–2 bar abs.', 'Wzrost ciśnienia oznacza zatkany wylot; spadek oznacza nieszczelność.'],
-      'R-1': ['Komora reaktora z płaszczem wodnym', 'Miejsce wypalania: grzałka z blachy Mo, ekrany, katody z alundem.', 'Stal 316L, płaszcz wodny, ok. 10 l, przepusty prądowe 1000 A chłodzone wodą, wziernik pirometru.', 'Parametry z koncepcji pieca v0.1 i z modelu grzałki (ok. 700 A, 3,7 V, 2,6 kW przy 3 ekranach w H₂).'],
+      'R-1': ['Komora reaktora z płaszczem wodnym', 'Miejsce wypalania: grzałka z blachy Mo, ekrany, katody z alundem.', 'Stal 316L, płaszcz wodny, Ø440 × 250 mm w świetle (ok. 38 l), przepusty prądowe 1000 A chłodzone wodą, wziernik pirometru.', 'Parametry z koncepcji pieca v0.1 i z modelu grzałki (ok. 700 A, 3,7 V, 2,6 kW przy 3 ekranach w H₂).'],
       'TE-1': ['Termopara typu C', 'Pomiar temperatury w komorze i zabezpieczenie nadtemperaturowe.', 'W–Re (typ C) do 2300 °C w H₂.', 'Niezależna od pirometru, służy do kalibracji i zabezpieczenia.'],
       'TE-2': ['Pirometr dwubarwny', 'Pomiar temperatury próbek przez wziernik.', 'Pirometr dwubarwny z zakresem 800–2000 °C.', 'Książka Lebiedińskiego opisuje sterowanie pirometrem i stoperem; okno procesu jest wąskie (±50 K).'],
       'PIT-2': ['Ciśnienie na wylocie', 'Mierzy nadciśnienie w komorze po stronie wylotu.', 'Przetwornik 0–200 mbar (g).', 'Pozwala wykryć zatkanie bełkotki lub palnika.'],
@@ -1669,14 +1669,14 @@ svg.pid .flow { font-family: var(--mono); font-size: 10px; font-weight: 600; fil
       'BS-1': ['Czujnik płomienia', 'Potwierdza, że wylot jest zapalony.', 'Czujnik UV lub jonizacyjny.', 'Brak płomienia zamyka SV-1 i uruchamia płukanie N₂.'],
       'AE-1': ['Detektor H₂ w pomieszczeniu', 'Wykrywa wyciek wodoru do pomieszczenia.', 'Czujnik H₂ pod sufitem: alarm 10 % DGW, odcięcie 25 % DGW (DGW wodoru: 4 %).', 'Ostatnia bariera, gdyby wodór wyciekł poza układ.'],
       'FS-1': ['Czujnik przepływu wody', 'Pilnuje, że płaszcz wodny jest chłodzony.', 'Przepływomierz lub przełącznik przepływu.', 'Brak chłodzenia przy 1600 °C grozi uszkodzeniem uszczelek i przepustów. Wyzwala STOP.'],
-      'RO-1': ['Dławik przepływu awaryjnego', 'Ogranicza przepływ N₂ w gałęzi awaryjnej SV-2.', 'Kryza lub zawór igłowy ustawiony na ok. 10 l/min.', 'Pięć objętości komory (ok. 50 l) przy awaryjnym przepływie to ok. 5 min. Komora stygnie w gazie obojętnym.'],
+      'RO-1': ['Dławik przepływu awaryjnego', 'Ogranicza przepływ N₂ w gałęzi awaryjnej SV-2.', 'Kryza lub zawór igłowy ustawiony na ok. 20 l/min.', 'Pięć objętości komory (ok. 190 l) przy 20 l/min to ok. 9,5 min. Dla większej komory zwiększ dławik albo wydłuż czas.'],
       'XV-1': ['Zawór odcinający gałąź mokrą, NC', 'Włącza gazowanie przez nawilżacz HUM-1.', 'Zawór normalnie zamknięty, otwierany tylko w pracy.', 'Przy płukaniu N₂, płukaniu powietrzem i awarii gaz idzie wyłącznie suchym bypassem.'],
       'FCV-1': ['Zawór regulacyjny bypassu (suchy)', 'Reguluje, jaka część gazu omija nawilżacz, czyli ustawia punkt rosy.', 'Zawór regulacyjny z siłownikiem, otwiera się sam bez sygnału, regulator PID w PLC z AIT-1.', 'Punkt rosy zależy od udziału gazu mokrego: Td wynika z psat(Td) = f · psat(T kąpieli). Przy płukaniu zawór jest otwarty na całość.'],
       'PR-3': ['Reduktor powietrza', 'Obniża ciśnienie sprężonego powietrza do ok. 1–2 bar (g).', 'Reduktor z manometrem.', 'Powietrze serwisowe ma płynąć łagodnie i nie przekraczać ciśnienia komory.'],
       'FL-1': ['Filtr i osuszacz powietrza', 'Usuwa olej, cząstki i wilgoć z powietrza.', 'Filtr koalescencyjny i osuszacz, punkt rosy poniżej −20 °C.', 'Olej i wilgoć z instalacji powietrza zanieczyściłyby grzałkę Mo i komorę.'],
       'HV-3': ['Zawór ręczny powietrza', 'Ręczne odcięcie linii powietrza.', 'Zawór kulowy.', 'Linia powietrza jest odcięta, gdy nie trwa serwis.'],
       'SV-3': ['Zawór powietrza serwisowego, NC', 'Wpuszcza powietrze do komory po płukaniu N₂.', 'Zawór normalnie zamknięty, nierdzewny.', 'Otwiera się tylko po spełnieniu blokad: SV-1 zamknięty, T w komorze < 200 °C, komora spłukana N₂. Dopóki jest otwarty, SV-1 jest zablokowany.'],
-      'FI-1': ['Wskaźnik przepływu powietrza', 'Pokazuje przepływ powietrza serwisowego i pozwala go ustawić.', 'Rotametr z zaworem, 0–60 l/min.', 'Powietrze wypiera N₂ po tej samej drodze co N₂. Ok. 5 objętości komory to 50 l, czyli kilka minut.'],
+      'FI-1': ['Wskaźnik przepływu powietrza', 'Pokazuje przepływ powietrza serwisowego i pozwala go ustawić.', 'Rotametr z zaworem, 0–60 l/min.', 'Powietrze wypiera N₂ po tej samej drodze co N₂. Cztery objętości komory (ok. 150 l) przy 30 l/min to ok. 5 min.'],
       'CV-5': ['Zawór zwrotny powietrza', 'Zapobiega cofaniu gazu procesowego do linii powietrza.', 'Zawór zwrotny.', 'Powietrze i wodór nigdy nie mogą spotkać się w linii powietrza.'],
       'AIT-2': ['Analizator tlenu na wylocie', 'Potwierdza, że komora jest wypełniona powietrzem, a nie azotem.', 'Czujnik O₂ (cyrkonowy lub elektrochemiczny), zakres 0–25 %, próg 19,5 %.', 'Azot nie ma zapachu i dusi bez ostrzeżenia. Tylko pomiar O₂ pozwala bezpiecznie zwolnić pokrywę.'],
       'DL-1': ['Zamek pokrywy komory', 'Blokuje otwarcie komory, dopóki w środku jest za mało tlenu lub jest gorąco.', 'Zamek elektromagnetyczny z sygnałem z przekaźnika bezpieczeństwa.', 'Zwalnia się, gdy AIT-2 pokazuje O₂ ≥ 19,5 % przez zadany czas i T < 60 °C. Technik nie otwiera komory pełnej azotu.'],
@@ -1788,7 +1788,7 @@ svg.pid .flow { font-family: var(--mono); font-size: 10px; font-weight: 600; fil
         q('Płukanie powietrzem: przepływ (N · V / t)', f1(Qa) + ' l/min') +
         q('O₂ po ' + Na + ' wymianach powietrza', f1(20.9 * (1 - Math.exp(-Na)), 1) + ' %', 20.9 * (1 - Math.exp(-Na)) >= 19.5 ? 'ok' : 'bad') +
         q('Wymian powietrza do O₂ ≥ 19,5 %', f1(nO2), Na >= nO2 ? 'ok' : 'bad') +
-        q('Czas płukania komory 10 l N₂ + powietrzem', f1(tn + ta) + ' min');
+        q('Czas płukania komory ' + V + ' l: N₂ + powietrze', f1(tn + ta) + ' min');
       const tci = tb + 10, Tc = tci + eps * (tg - tci), Th = tg - eps * (tg - tci), xs = psat(tb) / 1013.25, xw = psat(td) / 1013.25;
       const dry = h + n, wet = (Qd, x, T) => ({ Q: Qd / (1 - x), T, gas: { H2: h, N2: n, H2O: Qd * x / (1 - x) } });
       const mixrun = T => ({ Q: dry, T, gas: { H2: h, N2: Math.max(n, 1e-9) } });

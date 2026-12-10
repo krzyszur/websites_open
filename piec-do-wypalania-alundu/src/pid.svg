@@ -108,7 +108,7 @@
 <text class="sm" x="926" y="500">zasilanie ↑</text><text class="sm" x="1038" y="568">powrót ↓</text>
 <rect class="zone" x="16" y="542" width="740" height="228" rx="8"/><text class="zt" x="26" y="558">LOGIKA BLOKAD (propozycja do przeglądu bezpieczeństwa)</text>
 <text class="b" x="28" y="574">Otwarcie SV-1 (H₂) tylko gdy jednocześnie:</text>
-<text class="sm2" x="28" y="588.2">1. komora spłukana N₂ (≥ 5 objętości, ok. 50 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty</text>
+<text class="sm2" x="28" y="588.2">1. komora spłukana N₂ (≥ 5 objętości, ok. 190 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty</text>
 <text class="sm2" x="28" y="602.4000000000001">2. płomień na B-1 (BS-1, zapalnik IG-1), woda chłodząca OK (FS-1, TT-3 < 45 °C)</text>
 <text class="sm2" x="28" y="616.6000000000001">3. PIT-1 i PIT-2 w oknie ciśnienia, AE-1 < 10 % DGW, wyciąg pracuje, SV-3 (powietrze) zamknięty</text>
 <text class="b" x="28" y="630.8000000000002">Wyzwolenie (warunek zanika, STOP lub brak zasilania):</text>
@@ -154,5 +154,5 @@
 <text class="flow" data-ln="em" x="388" y="446">–</text>
 <text class="flow" data-ln="cw" x="926" y="514">–</text>
 <text class="sm" x="26" y="120">Etykiety przy liniach: przepływ [l/min norm.] · Ø zewn. rurki [mm], wartości projektowe (tabela w zakładce i na str. 2 PDF)</text>
-<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/><path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/><text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text><text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text><text class="sm" x="1080" y="731">Rev. D (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text><text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text><text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text><text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>
+<rect class="box" x="1070" y="660" width="270" height="106" rx="0"/><path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/><text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text><text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text><text class="sm" x="1080" y="731">Rev. E (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text><text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text><text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text><text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>
 </svg>

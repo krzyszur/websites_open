@@ -234,7 +234,7 @@ def svg() -> str:
     a('<rect class="zone" x="16" y="542" width="740" height="228" rx="8"/><text class="zt" x="26" y="558">LOGIKA BLOKAD (propozycja do przeglądu bezpieczeństwa)</text>')
     L = [
         ("b", "Otwarcie SV-1 (H₂) tylko gdy jednocześnie:"),
-        ("", "1. komora spłukana N₂ (≥ 5 objętości, ok. 50 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty"),
+        ("", "1. komora spłukana N₂ (≥ 5 objętości, ok. 190 l, przez FIC-2 przy otwartym bypassie FCV-1), XV-1 zamknięty"),
         ("", "2. płomień na B-1 (BS-1, zapalnik IG-1), woda chłodząca OK (FS-1, TT-3 < 45 °C)"),
         ("", "3. PIT-1 i PIT-2 w oknie ciśnienia, AE-1 < 10 % DGW, wyciąg pracuje, SV-3 (powietrze) zamknięty"),
         ("b", "Wyzwolenie (warunek zanika, STOP lub brak zasilania):"),
@@ -284,7 +284,7 @@ def svg() -> str:
       '<path class="thin" d="M1070 688 H1340 M1070 716 H1340 M1170 716 V747"/>'
       '<text class="b" x="1080" y="679" style="font-size:14px;fill:var(--p-bad)">PROPOZYCJA – NIE DO BUDOWY</text>'
       '<text class="b" x="1080" y="705">Spiekarka: układ gazowy pieca, P&amp;ID</text>'
-      '<text class="sm" x="1080" y="731">Rev. D (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text>'
+      '<text class="sm" x="1080" y="731">Rev. E (szkic)</text><text class="sm" x="1080" y="745">2026-12-10</text>'
       '<text class="sm" x="1178" y="731">Opracowano z Claude (AI)</text>'
       '<text class="sm" x="1178" y="745">Bez skali, numeracja robocza</text>'
       '<text class="sm" x="1080" y="760">Wymaga przeglądu HAZOP / ATEX</text>')
