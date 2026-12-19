@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buty narciarskie Oli</title>
+<meta name="claude:search" content="Notatki i zdjęcia z przymiarki damskich butów narciarskich, tabela dostępności rozmiarów w sklepie: porównanie trzech przymierzonych modeli na paskach ocen, lista kolejnych modeli do przymierzenia i schematyczna mapa sklepów narciarskich w Polsce. Jasny, lodowy wygląd z granatowym tekstem i różowym akcentem. Poradnik zakupowy, porównywarka butów.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f9);--soft:light-dark(#ffffff,#0c3242);--mute:light-dark(#3d5c69,#9fc0cc);--line:light-dark(#b9dbe6,#1d4a5c);--acc:#ff2e7e;--good:light-dark(#0b7a5a,#4fd1a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,3.6vw,34px)}h3{font-size:19px}
+section{padding:40px 16px}.w{max-width:1240px;margin:0 auto}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+small,.m{color:var(--mute);font-size:14px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding-top:28px}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:start}
+@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:18px;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.facts span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.board{background:var(--soft);border-radius:14px;padding:20px}
+.boot{padding:12px 0;border-bottom:1px solid var(--line)}.boot:last-child{border:0}
+.boot h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.boot h3 b{font-size:13px;font-weight:600;color:var(--mute);font-family:Inter}
+.bars{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;font-size:14px;align-items:center}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.top{background:var(--acc)}
+.verdict{border-left:4px solid var(--acc);padding:8px 0 8px 14px;margin:18px 0 0;font-weight:600}
+</style>
+<section class="hero"><div class="w hg">
+  <div>
+    <h1>Tecnica trzyma najlepiej — szukamy jej trzymania z wygodą Salomona</h1>
+    <p class="lead">Ola przechodzi z butów o flexie 80 na 95: od średnio zaawansowanej jazdy do szlifowania techniki. Pierwsza przymiarka (nartywarszawa.pl, 18.12.2026, każdy but z wkładkami) pokazała wąskie, <a href="#stopa">niskie podbicie</a> — w butach z luźnym grzbietem stopa pływa nawet z wkładką.</p>
+    <div class="facts"><span>Mondo 24/24,5</span><span>Wszystkie przymierzane z wkładkami</span><span>Flex 95 W</span><span>Skarpety X-Socks 37–38</span><span>Bootfitting opłacony: 200 zł</span></div>
+    <p class="verdict">Następny krok: przymierzyć 3–4 buty o niskim podbiciu (lista niżej), a Tecnicę Mach1 LV porównać z wersją po odbarczeniu kostki i palców.</p>
+  </div>
+  <div class="board" id="board"></div>
+</div></section>
+
+<style>
+.foot .fg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:end;margin:18px 0}
+.foot .lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:820px){.foot .fg,.foot .lg{grid-template-columns:minmax(0,1fr)}}
+.foot figure{margin:0}.foot figcaption{margin-top:6px}
+.fs{width:100%;height:auto;display:block}.fs.top{max-width:300px;margin:0 auto}
+.ft{fill:var(--soft)}.fo{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.instep{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round;opacity:.85}
+.bone{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 3}
+.floor{stroke:var(--mute);stroke-width:1.5}
+.dim{stroke:var(--ink);stroke-width:1.5}.ext{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.girth{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4}
+.mk{fill:var(--ink)}
+.nb circle{fill:var(--ink)}.nb text{fill:var(--bg);font:600 15px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.tg rect{fill:var(--acc)}.tg text{fill:#fff;font:600 14px "Space Grotesk",sans-serif;text-anchor:middle;dominant-baseline:central}
+.zl{font:13px Inter,sans-serif;fill:var(--mute)}.zs{stroke:var(--mute);stroke-width:1;stroke-dasharray:2 4}
+.leg{list-style:none;padding:0;margin:0}.leg li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;margin:0 0 10px}
+.bd{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px}
+.bd.l{border-radius:5px;background:var(--acc);color:#fff;font-family:"Space Grotesk"}
+.tie{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:22px}.tie ul{padding-left:1.1em;margin:.4em 0 0}.tie li{margin:.35em 0}
+</style>
+<section class="foot" id="stopa"><div class="w">
+  <h2>Stopa: co gdzie jest i jak się nazywają wymiary</h2>
+  <p class="m" style="max-width:75ch">Cyfry to części stopy, różowe litery to wymiary. Różowa linia na rysunku z boku to podbicie, czyli to, czego dotyczy luz z notatek Oli. Rysunek jest schematyczny, nie w skali.</p>
+  <div class="fg">
+    <figure>
+      <svg class="fs" viewBox="0 0 600 310" role="img" aria-label="Stopa z boku, od strony palucha: palce, przodostopie, podbicie, łuk, kostka, pięta, ścięgno Achillesa oraz wymiary A, B, C, D">
+        <defs><marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 1L10 5L0 9z"/></marker></defs>
+        <line class="floor" x1="20" y1="250" x2="590" y2="250"/>
+        <path class="ft" d="M80 250L130 250Q250 222 370 250L515 250Q548 250 546 232Q544 218 520 214L470 212Q420 205 370 190Q300 168 245 128Q222 108 214 60L210 14L132 14L134 70Q128 150 96 180Q60 200 64 232Q66 250 80 250Z"/>
+        <path class="fo" d="M210 14L214 60Q222 108 245 128Q300 168 370 190Q420 205 470 212L520 214Q544 218 546 232Q548 250 515 250L370 250Q250 222 130 250L80 250Q66 250 64 232Q60 200 96 180Q128 150 134 70L132 14"/>
+        <path class="fo" style="stroke-width:1.5" d="M520 217Q536 219 539 230"/>
+        <path class="instep" d="M370 190Q300 168 245 128"/>
+        <circle class="bone" cx="170" cy="150" r="18"/>
+        <line class="ext" x1="64" y1="240" x2="64" y2="296"/><line class="ext" x1="546" y1="236" x2="546" y2="296"/>
+        <line class="dim" x1="66" y1="285" x2="544" y2="285" marker-start="url(#arS)" marker-end="url(#arS)"/>
+        <line class="dim" x1="304" y1="248" x2="304" y2="166" marker-start="url(#arS)" marker-end="url(#arS)"/>
+        <ellipse class="girth" cx="345" cy="213" rx="9" ry="33"/>
+        <line class="girth" x1="66" y1="234" x2="240" y2="122"/>
+        <g class="tg"><rect x="289" y="274" width="22" height="22" rx="5"/><text x="300" y="285">A</text></g>
+        <g class="tg"><rect x="293" y="199" width="22" height="22" rx="5"/><text x="304" y="210">B</text></g>
+        <g class="tg"><rect x="361" y="149" width="22" height="22" rx="5"/><text x="372" y="160">C</text></g>
+        <g class="tg"><rect x="107" y="188" width="22" height="22" rx="5"/><text x="118" y="199">D</text></g>
+        <g class="nb"><circle cx="566" cy="210" r="13"/><text x="566" y="210">1</text></g>
+        <g class="nb"><circle cx="445" cy="232" r="13"/><text x="445" y="232">2</text></g>
+        <g class="nb"><circle cx="288" cy="130" r="13"/><text x="288" y="130">3</text></g>
+        <g class="nb"><circle cx="232" cy="212" r="13"/><text x="232" y="212">4</text></g>
+        <g class="nb"><circle cx="170" cy="150" r="13"/><text x="170" y="150">5</text></g>
+        <g class="nb"><circle cx="40" cy="222" r="13"/><text x="40" y="222">6</text></g>
+        <g class="nb"><circle cx="110" cy="92" r="13"/><text x="110" y="92">7</text></g>
+      </svg>
+      <figcaption class="m">Prawa stopa z boku, od strony palucha.</figcaption>
+    </figure>
+    <figure>
+      <svg class="fs top" viewBox="0 0 300 430" role="img" aria-label="Prawa stopa z góry: strefy palce, przodostopie, śródstopie, tyłostopie oraz wymiary A, E, F">
+        <defs><marker id="arT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 1L10 5L0 9z"/></marker></defs>
+        <path class="ft" d="M110 405Q72 405 72 360L66 260Q58 190 56 150Q54 110 62 70Q66 30 92 28Q114 28 116 62Q120 42 132 44Q144 48 144 68Q150 58 158 62Q166 68 164 86Q172 82 176 94Q180 106 174 118Q182 122 180 136L168 190Q160 240 152 300L148 360Q148 405 110 405Z"/>
+        <path class="fo" d="M110 405Q72 405 72 360L66 260Q58 190 56 150Q54 110 62 70Q66 30 92 28Q114 28 116 62Q120 42 132 44Q144 48 144 68Q150 58 158 62Q166 68 164 86Q172 82 176 94Q180 106 174 118Q182 122 180 136L168 190Q160 240 152 300L148 360Q148 405 110 405Z"/>
+        <line class="zs" x1="50" y1="120" x2="192" y2="120"/><line class="zs" x1="50" y1="225" x2="192" y2="225"/><line class="zs" x1="50" y1="290" x2="192" y2="290"/>
+        <text class="zl" x="196" y="78">palce</text><text class="zl" x="196" y="176">przodostopie</text><text class="zl" x="196" y="262">śródstopie</text><text class="zl" x="196" y="352">tyłostopie</text>
+        <line class="ext" x1="88" y1="28" x2="18" y2="28"/><line class="ext" x1="106" y1="405" x2="18" y2="405"/>
+        <line class="dim" x1="26" y1="30" x2="26" y2="403" marker-start="url(#arT)" marker-end="url(#arT)"/>
+        <line class="dim" x1="57" y1="140" x2="177" y2="140" marker-start="url(#arT)" marker-end="url(#arT)"/>
+        <line class="dim" x1="74" y1="368" x2="146" y2="368" marker-start="url(#arT)" marker-end="url(#arT)"/>
+        <g class="tg"><rect x="15" y="205" width="22" height="22" rx="5"/><text x="26" y="216">A</text></g>
+        <g class="tg"><rect x="106" y="129" width="22" height="22" rx="5"/><text x="117" y="140">E</text></g>
+        <g class="tg"><rect x="99" y="357" width="22" height="22" rx="5"/><text x="110" y="368">F</text></g>
+      </svg>
+      <figcaption class="m">Ta sama stopa z góry. Tyłostopie to pięta i kość skokowa, śródstopie leży pod podbiciem, przodostopie to kości śródstopia z palcami.</figcaption>
+    </figure>
+  </div>
+  <div class="lg">
+    <div>
+      <h3>Części stopy</h3>
+      <ul class="leg">
+        <li><span class="bd">1</span><span><b>Palce.</b> W bucie narciarskim w pozycji wyprostowanej lekko dotykają przodu skorupy, a po ugięciu kolan od niego odchodzą.</span></li>
+        <li><span class="bd">2</span><span><b>Przodostopie (kłąb).</b> Najszersze miejsce stopy, pod główkami kości śródstopia. Tu mierzy się szerokość kopyta buta.</span></li>
+        <li><span class="bd">3</span><span><b>Podbicie.</b> Górna, wypukła część stopy między palcami a kostką (grzbiet śródstopia). Wysokie podbicie to stopa „gruba” w pionie, niskie to stopa płaska od góry. Nie myl go z łukiem: podbicie jest na górze, łuk na spodzie.</span></li>
+        <li><span class="bd">4</span><span><b>Łuk podłużny (sklepienie).</b> Wklęsły spód stopy od strony wewnętrznej. Podpiera go wkładka.</span></li>
+        <li><span class="bd">5</span><span><b>Kostka.</b> Wystający koniec kości; zewnętrzna jest po drugiej stronie, trochę niżej i bardziej z tyłu. To typowe miejsce ucisku i odbarczania skorupy.</span></li>
+        <li><span class="bd">6</span><span><b>Pięta.</b> But ma ją zamknąć w „kieszeni”, żeby nie unosiła się przy pochylaniu do przodu.</span></li>
+        <li><span class="bd">7</span><span><b>Ścięgno Achillesa.</b> Z tyłu nad piętą.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Wymiary</h3>
+      <ul class="leg">
+        <li><span class="bd l">A</span><span><b>Długość stopy</b>: od tyłu pięty do czubka najdłuższego palca. Podana w centymetrach to rozmiar Mondo (Ola: 24–24,5).</span></li>
+        <li><span class="bd l">B</span><span><b>Wysokość podbicia</b>: od podłogi do najwyższego punktu podbicia. Od niej zależy, czy grzbiet buta dociśnie stopę.</span></li>
+        <li><span class="bd l">C</span><span><b>Obwód podbicia</b>: taśma dookoła stopy przez najwyższy punkt podbicia i pod łukiem.</span></li>
+        <li><span class="bd l">D</span><span><b>Obwód skośny pięta–podbicie</b>: taśma od tyłu pięty do zgięcia stopy z przodu kostki. Pokazuje, jak ciasno but może zamknąć piętę i kostkę.</span></li>
+        <li><span class="bd l">E</span><span><b>Szerokość przodostopia</b>: w najszerszym miejscu, przez kłąb. Odpowiada „szerokości kopyta”, np. 98 mm.</span></li>
+        <li><span class="bd l">F</span><span><b>Szerokość pięty.</b></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="tie">
+    <h3>Jak to się ma do butów i notatek Oli</h3>
+    <ul>
+      <li><b>Mondo</b> to wymiar A. <b>Kopyto</b> (np. 98 mm) to wymiar E wnętrza buta, podawany dla rozmiaru wzorcowego (zwykle 26,5), więc w rozmiarze 24,5 but jest w środku węższy.</li>
+      <li><b>LV / MV / HV</b> opisuje całą objętość buta: szerokość (E), ale też wysokość nad podbiciem (B, C). Dlatego dwa buty z kopytem 98 mm mogą mieć różny luz nad podbiciem, jak Salomon i Tecnica.</li>
+      <li><b>Luz nad grzbietem stopy</b> (Salomon, Nordica) oznacza, że B i C u Oli są mniejsze niż wnętrze buta, czyli Ola ma niskie podbicie.</li>
+      <li><b>Wałek za kostką</b> (Tecnica) to okolica między punktami 5 i 7: ucisk punktowy, który da się odbarczyć. <b>Mało miejsca na palce</b> to okolica 1–2.</li>
+      <li><b>Pomiar w domu:</b> A i E na stojąco, na kartce, wieczorem, w skarpecie narciarskiej. C i D taśmą krawiecką. Zmierz obie stopy i pokaż wyniki bootfitterowi.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.notes{background:var(--soft)}
+.ng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.ng{grid-template-columns:minmax(0,1fr)}}
+.card h3{margin-bottom:2px}
+.ph{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin:0 0 12px}
+.ph img{width:100%;height:220px;object-fit:cover;border-radius:10px;display:block;background:var(--bg)}
+.ph img+img{object-fit:contain}.card ul{padding-left:1.1em;margin:.5em 0}
+.card .q{font-style:italic;border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--bg)}
+</style>
+<section class="notes"><div class="w">
+  <h2>Co Ola poczuła w każdym bucie</h2>
+  <p class="m">Zdjęcia z przymiarki (but i etykieta pudełka). Każdy but był mierzony z wkładkami. Cytaty to notatki Oli; pod spodem moje odczytanie, co z nich wynika i co bootfitter może poprawić.</p>
+  <div class="ng" id="notes"></div>
+</div></section>
+
+<style>
+.recs table{width:100%;border-collapse:collapse;background:var(--soft);border-radius:12px;overflow:hidden}
+.recs th,.recs td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.recs th{font-family:"Space Grotesk";font-weight:600;font-size:14px}
+.prio{color:var(--acc);font-weight:600}
+</style>
+<section class="recs"><div class="w">
+  <h2>Co jeszcze przymierzyć</h2>
+  <p class="m" style="max-width:70ch">Kryteria: damski, flex 95 (105, jeśli Ola jest silna lub cięższa — nie wyżej), wąska stopa i <b>niskie podbicie</b>, mocne trzymanie pięty, możliwość formowania skorupy. Ceny z polskich sklepów w grudniu 2026, orientacyjne. Dostępność w Ski Fanatic — tabela niżej.</p>
+  <table class="stack" id="recs"><thead><tr><th>Model</th><th>Kopyto</th><th>Dlaczego warto</th><th>Na co uważać</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<style>
+.sf{background:var(--soft)}
+.sf td.y{color:var(--good);font-weight:600}.sf td.n{color:var(--acc);font-weight:600}
+.sf table{width:100%;border-collapse:collapse}
+.sf th,.sf td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.sf th{font-family:"Space Grotesk";font-weight:600;font-size:14px}
+.sf ul{max-width:75ch;padding-left:1.1em}
+</style>
+<section class="sf"><div class="w">
+  <h2>Ski Fanatic: 6 z 8 modeli jest w rozmiarze 24,5</h2>
+  <p class="m" style="max-width:75ch">Stan sklepu internetowego skifanatic.pl sprawdzony 19.12.2026 (Claude w Chrome, odczyt danych wariantów, bez logowania i koszyka). Sklep ma rozmiary skorupy 22,5 / 23,5 / 24,5 / 25,5 — „24,5” to skorupa 24/24,5 (konwencja producentów, potwierdzić w sklepie). Liczba w nawiasie = sztuki na stanie online; dostępność w salonie przy al. KEN 51 trzeba potwierdzić telefonicznie (22 241 12 99).</p>
+  <table class="stack" id="sft"><thead><tr><th>Model</th><th>Flex</th><th>Kopyto</th><th>24/24,5</th><th>Cena</th></tr></thead><tbody></tbody></table>
+  <h3 style="margin-top:24px">Wnioski</h3>
+  <ul>
+    <li><b>Nie ma tu Tecniki Mach1 ani K2 Cortex</b> — Tecnikę porównywać w nartywarszawa.pl, Cortexa szukać gdzie indziej (np. Sportano).</li>
+    <li><b>Najciekawsze do przymiarki w Ski Fanatic:</b> Head Kaliber Pro 95 W LV (najwęższy: 94 mm przy 24,5), Lange Shadow 95 W LV (97 mm), Atomic Hawx Ultra 95 W (98 mm, z BOA lub tańszy bez), Fischer RC4 95 LV VAC (98 mm, najtańszy — 1 699 zł).</li>
+    <li><b>Spoza pierwotnej listy, też LV w 24,5:</b> Dalbello Cabrio LV 95 W 3DWrap (98 mm, 2 799 zł) i Head Formula 95 W LV (1 999 zł, szerokości nie sprawdzono).</li>
+    <li>Nordica Promachine 3 i Dalbello Veloce 105 W — brak 24,5.</li>
+  </ul>
+</div></section>
+
+<style>
+.map{background:var(--soft)}
+.mg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.mg{grid-template-columns:minmax(0,1fr)}}
+#pl{width:100%;height:auto;display:block}
+#pl path{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+#pl circle{cursor:pointer}
+#pl text{font:600 14px Inter;fill:var(--ink)}
+.city{border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer;text-align:left}
+.shop{padding:10px 0;border-bottom:1px solid var(--line)}
+.shop.on{background:var(--bg);margin:0 -10px;padding:10px}
+.shop b{font-family:"Space Grotesk"}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<section class="map"><div class="w">
+  <h2>Gdzie jeszcze mierzyć</h2>
+  <p class="m">Mapa schematyczna (punkty to miasta). Adres każdego sklepu otwiera Mapy Google. Przed wizytą zadzwoń: zapytaj o rozmiar 24/24,5 w wersjach LV i umów bootfittera.</p>
+  <div class="mg">
+    <svg id="pl" viewBox="0 0 640 610" role="img" aria-label="Schematyczna mapa Polski z miastami, w których są sklepy narciarskie"></svg>
+    <div><div class="chips" id="chips"></div><div id="shops"></div></div>
+  </div>
+</div></section>
+
+<style>
+.tips ol{padding-left:1.2em;max-width:75ch}.tips li{margin:.4em 0}
+footer{padding:24px 16px 40px;font-size:14px;color:var(--mute)}
+</style>
+<section class="tips"><div class="w">
+  <h2>Jak przymierzać przy kolejnej wizycie</h2>
+  <ol>
+    <li><b>Najpierw sama skorupa</b> (bez botka): stopa dotyka palcami przodu, za piętą mieści się 1–1,5 palca. Przy 24/24,5 to pewny rozmiar; nie brać większego „dla wygody”.</li>
+    <li><b>Te same skarpety</b> (X-Socks 37–38) i <b>15 minut</b> w zapiętym bucie, w pozycji narciarskiej z ugiętymi kolanami — wtedy wychodzi luz na grzbiecie stopy i ucisk języka.</li>
+    <li><b>Test podbicia:</b> zapiąć/zakręcić BOA do oporu. Jeśli nadal czuć luz nad śródstopiem, ten but ma za wysokie podbicie — żadna klamra tego nie naprawi.</li>
+    <li><b>Test pięty:</b> w przysiadzie unieść piętę; nie powinna odchodzić od podeszwy botka.</li>
+    <li><b>Ucisk punktowy jest do naprawy, luz nie:</b> wałek za kostką i ciasne palce bootfitter odbarczy w skorupie; zbyt dużej objętości nie da się dobrze usunąć.</li>
+    <li><b>Wkładki:</b> mierzyć zawsze z tymi samymi wkładkami co na pierwszej przymiarce, żeby porównanie było uczciwe. Skoro luz nad podbiciem został mimo wkładek, szukać buta o niższym podbiciu, a nie kolejnej wkładki.</li>
+    <li><b>Zapytać w Sport Produkt</b>, czy opłacone 200 zł za dopasowanie zostanie zaliczone na poczet zakupu butów u nich.</li>
+  </ol>
+</div></section>
+
+<footer><div class="w">
+  Jak powstała strona: notatki Oli i zdjęcia z przymiarki 18.12.2026 (zmniejszone do strony) → wyszukiwanie aktualnych modeli i sklepów (GearJunkie, SKI Magazine, REI, K2, Head, Sportano, 8a.pl, Decathlon, wroclaw.pl, skifanatic.pl) → sprawdzenie stanów w Ski Fanatic przez Claude w Chrome (19.12.2026) → strona HTML napisana przez Claude (Opus), bez bibliotek; mapa i schemat stopy to własne rysunki SVG. Ceny i dostępność mogą się zmienić — sprawdź przed wizytą.<br>
+  Źródła: <a href="https://gearjunkie.com/winter/best-ski-boots-for-women">GearJunkie — najlepsze buty damskie 2026</a> · <a href="https://www.skimag.com/gear/ski-boot-reviews/all-mountain-boots/best-alpine-ski-boots/">SKI — test butów 2027</a> · <a href="https://www.rei.com/product/253262/atomic-hawx-ultra-85-boa-w-ski-boots-womens-20262027">REI — Atomic Hawx Ultra BOA W</a> · <a href="https://k2snow.com/en-sc/p/cortex-95-boa-womens-ski-boots-ks251160">K2 Cortex 95 BOA W</a> · <a href="https://www.head.com/pl_PL/shop-ski/boots/women">Head — buty damskie</a> · <a href="https://sportano.pl/bootfitting">Sportano bootfitting</a> · <a href="https://www.skifanatic.pl/sklep-narciarski-warszawa/">Ski Fanatic</a> · <a href="https://www.wroclaw.pl/dla-mieszkanca/serwisy-narciarskie-we-wroclawiu-gdzie-mozna-sprawdzic-sprzet-adresy">wroclaw.pl — serwisy narciarskie</a>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tried=[
+ {n:'Salomon S/Pro Alpha C BOA 95 W',k:'kopyto 98 mm · BOA',r:{'Komfort':5,'Pięta':3,'Podbicie':2,'Palce':5}},
+ {n:'Tecnica Mach1 LV 95 W TD2',k:'kopyto 98 mm (LV) · klamry',r:{'Komfort':3,'Pięta':5,'Podbicie':4,'Palce':3}},
+ {n:'Nordica Speedmachine 3 95 W BOA',k:'kopyto 100 mm · BOA · 2200 zł',r:{'Komfort':3,'Pięta':3,'Podbicie':2,'Palce':null}}
+];
+const best={};for(const t of tried)for(const[k,v]of Object.entries(t.r))best[k]=Math.max(best[k]||0,v||0);
+document.getElementById('board').innerHTML='<p class="m" style="margin:0 0 4px">Ocena 1–5 odczytana z notatek Oli; różowy = najlepszy w kategorii</p>'+tried.map(t=>`<div class="boot"><h3>${esc(t.n)} <b>${esc(t.k)}</b></h3><div class="bars">${Object.entries(t.r).map(([k,v])=>`<span>${k}</span>${v==null?'<small>brak notatki</small>':`<div class="bar" aria-label="${k} ${v} z 5"><i class="${v===best[k]?'top':''}" style="width:${v*20}%"></i></div>`}`).join('')}</div></div>`).join('');
+
+const notes=[
+ {n:'Salomon S/Pro Alpha C BOA 95 W',t:'Najwygodniejszy',i:'salomon',q:'Najwygodniejsze, ale trzymają podobnie do starych butów. Na grzbiecie stopy dużo luzu, nie trzyma tak dobrze jak Tecnica.',a:['To wąski model (98 mm), a mimo to — nawet z wkładką — zostaje luz nad śródstopiem. To mocny znak, że Ola ma niskie podbicie.','Wkładka była już w środku, więc to rozwiązanie jest wyczerpane; zostaje ewentualnie grubszy język lub podkładka nad podbiciem, ale but będzie „pływał” przy krawędziowaniu.','Wniosek: nie pierwszy wybór na progres.']},
+ {n:'Tecnica Mach1 LV 95 W TD2',t:'Najlepsze trzymanie',i:'tecnica',q:'Przeszkadza wałeczek za kostką, mniej miejsca na palce niż w Salomonie, ale lepiej trzyma piętę.',a:['Najlepsze trzymanie pięty — to najważniejsze dla nauki techniki carvingowej.','Wałek za kostką i ciasne palce to ucisk punktowy: skorupa C.A.S. Tecniki jest właśnie do takiego formowania (odbarczenie kostki i palców).','Wniosek: główny kandydat, jeśli bootfitter potwierdzi, że odbarczy oba miejsca. Do porównania: Mach1 MV 95 W (100 mm) — więcej miejsca na palce, sprawdzić, czy nie traci trzymania.']},
+ {n:'Nordica (pudełko: Speedmachine 3 95 W BOA, 100 mm)',t:'Odpada',i:'nordica',q:'Ma to samo co Salomon. Dziwne odczucie nadmiaru materiału, jakby język był tak sztywny, że czujesz go na górze śródstopia.',a:['Kopyto 100 mm — szersze od dwóch pozostałych, więc luz nie dziwi.','Na zdjęciu but ma napis Promachine (węższy model Nordiki), a pudełko to Speedmachine 3 — warto dopytać sklep, który model był przymierzany.','Wniosek: Speedmachine odrzucić; Promachine 3 95/105 W (98 mm) jest węższy, ale ucisk sztywnego języka może zostać.']}
+];
+document.getElementById('notes').innerHTML=notes.map(x=>`<div class="card"><div class="ph"><img src="img/${x.i}.jpg" alt="${esc(x.n)} na stopie Oli" loading="lazy"><img src="img/${x.i}-etykieta.jpg" alt="Etykieta pudełka: ${esc(x.n)}" loading="lazy"></div><span class="tag">${esc(x.t)}</span><h3 style="margin-top:8px">${esc(x.n)}</h3><p class="q">${esc(x.q)}</p><ul>${x.a.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`).join('');
+
+const recs=[
+ {m:'Tecnica Mach1 LV 95 W — po odbarczeniu',p:1,k:'98 mm, LV',w:'Już najlepiej trzyma piętę; po formowaniu kostki i palców może być idealna. Seria Mach1 jest najwyżej oceniana wśród butów damskich (GearJunkie 2026).',u:'Ustal z bootfitterem zakres zmian przed zakupem.'},
+ {m:'Tecnica Mach1 MV 95 W',p:1,k:'100 mm, MV',w:'Ta sama konstrukcja co LV, więcej miejsca na palce.',u:'Może wrócić luz nad podbiciem — porównaj z LV na tej samej stopie.'},
+ {m:'K2 Cortex 95 BOA W',p:1,k:'96–98 mm, LV',w:'Producent opisuje go jako prawdziwie niskoobjętościowy; wersja 105 Zonal BOA wygrała kategorię „wąska stopa” u GearJunkie.',u:'Wąski — sprawdź palce. Cena w PL ok. 2000 zł (Cortex 105 BOA W, Sportano). Brak w Ski Fanatic.'},
+ {m:'Atomic Hawx Ultra 95 BOA W',p:1,k:'98 mm, LV',w:'Niski profil nad śródstopiem, skorupa Memory Fit do termoformowania w sklepie.',u:'Nie mylić z Hawx Prime (100 mm, więcej objętości).'},
+ {m:'Head Kaliber Pro 95 W LV GW BOA',p:2,k:'LV',w:'Wąska wersja z BOA; Head prowadzi Race Competence Center z bootfittingiem w Krakowie. Cena ok. 2400 zł (head.com).',u:'Nowy model — mało niezależnych testów. W Ski Fanatic: 94 mm przy 24,5, 2 399 zł, rozmiar dostępny.'},
+ {m:'Lange Shadow 95 W (wersja LV)',p:2,k:'97 mm (LV) / 100 mm (MV)',w:'Lange słynie z ciasnego trzymania pięty i kostki.',u:'LV 97 mm w 24,5 jest w Ski Fanatic (2 149 zł, 6 szt. online).'},
+ {m:'Fischer RC4 95 MV S BOA W',p:3,k:'MV',w:'Dostępny w PL (ok. 1300–1700 zł, Sportano), formowanie skorupy.',u:'MV — sprawdzić podbicie tak jak w Salomonie.'},
+ {m:'Dalbello Veloce 95/105 W',p:3,k:'MV',w:'Konstrukcja trzyczęściowa (cabrio), płynny flex, dobre ceny w PL (ok. 1450–1800 zł, 8a.pl).',u:'Osobny język może uciskać śródstopie jak w Nordice.'}
+];
+const pl=['','pierwsza kolejność','warto','jeśli zostanie czas'];
+document.querySelector('#recs tbody').innerHTML=recs.map(r=>`<tr><td><b>${esc(r.m)}</b><br><span class="${r.p===1?'prio':'m'}">${pl[r.p]}</span></td><td>${esc(r.k)}</td><td>${esc(r.w)}</td><td>${esc(r.u)}</td></tr>`).join('');
+
+const sf=[
+ ['Tecnica Mach1 LV / MV 95 W','–','–','n:brak w sklepie','–',''],
+ ['K2 Cortex 95 / 105 BOA W','–','–','n:brak w sklepie','–',''],
+ ['Atomic Hawx Ultra 95 BOA W (czarno-miętowe)','95','98 mm','y:tak (2)','2 449 zł','https://www.skifanatic.pl/sklep/p/buty-narciarskie-atomic-hawx-ultra-95-boa-w-czarno-mietowe/'],
+ ['Atomic Hawx Ultra 95 W, bez BOA (oliwkowe)','95','98 mm','y:tak (4)','1 999 zł','https://www.skifanatic.pl/sklep/p/buty-narciarskie-atomic-hawx-ultra-95-w-oliwkowe/'],
+ ['Head Kaliber Pro 95 W LV GW BOA','95 (reg. 105)','94 mm przy 24,5','y:tak (2)','2 399 zł','https://www.skifanatic.pl/sklep/p/buty-narciarskie-head-kaliber-pro-95-w-lv-gw-boa-antracytowo-rozowe/'],
+ ['Lange Shadow 95 W LV GW (granatowe)','95','97 mm','y:tak (6)','2 149 zł','https://www.skifanatic.pl/sklep/p/buty-narciarskie-lange-shadow-95-w-lv-gw-granatowe/'],
+ ['Lange Shadow 95 W MV GW (granatowe)','95','100 mm','y:tak (2)','2 149 zł','https://www.skifanatic.pl/sklep/p/buty-narciarskie-lange-shadow-95-w-mv-gw-granatowe-2/'],
+ ['Fischer RC4 95 LV VAC GW (białe)','95','98 mm','y:tak (2)','1 699 zł','https://www.skifanatic.pl/sklep/p/buty-narciarskie-fischer-rc4-95-lv-vac-gw-biale/'],
+ ['Fischer RC4 95 MV VAC BOA W (czarne)','95','MV (nie podano)','y:tak (2)','2 099 zł','https://www.skifanatic.pl/sklep/p/fisher-rc4-95-mv-vac-boa-czarne/'],
+ ['Dalbello Veloce Space 95 W BOA','95','101 mm','y:tak (1)','2 249 zł','https://www.skifanatic.pl/sklep/p/dalbello-veloce-space-boa-95-w-buty/'],
+ ['Dalbello Veloce 105 W GW','105','–','n:nie (tylko 25,5)','2 069 zł','https://www.skifanatic.pl/sklep/p/buty-narciarskie-dalbello-veloce-105-w-gw-czarne/'],
+ ['Nordica Promachine 3 95 W / 105 W','95 / 105','98 mm','n:nie (tylko 23,5)','2 099 / 2 399 zł',''],
+ ['Dalbello Cabrio LV 95 W 3DWrap','95','98 mm','y:tak (2)','2 799 zł',''],
+ ['Head Formula 95 W LV GW','95','LV','y:tak (2)','1 999 zł','']
+];
+document.querySelector('#sft tbody').innerHTML=sf.map(([m,f,k,a,c,u])=>{const[t,v]=a.split(/:(.*)/);return`<tr><td>${u?`<a href="${esc(u)}">${esc(m)}</a>`:`<b>${esc(m)}</b>`}</td><td>${esc(f)}</td><td>${esc(k)}</td><td class="${t}">${esc(v)}</td><td>${esc(c)}</td></tr>`}).join('');
+const cities={'Warszawa':[52.23,21.01],'Kraków':[50.06,19.94],'Wrocław':[51.11,17.03],'Poznań':[52.41,16.93],'Zakopane':[49.30,19.95]};
+const shops=[
+ {c:'Warszawa',n:'Sport Produkt — nartywarszawa.pl',a:'ul. Mangalia 4, Warszawa',d:'Tu była pierwsza przymiarka; opłacony bootfitting.',v:1},
+ {c:'Warszawa',n:'Ski Fanatic',a:'al. Komisji Edukacji Narodowej 51 lok. U4, 02-797 Warszawa',d:'Specjalistyczny sklep skupiony na doborze butów i bootfittingu; między metrem Natolin a Imielin. Obowiązują zapisy — umów wizytę (tel. 22 241 12 99).'},
+ {c:'Warszawa',n:'Sportano — serwis i bootfitting',a:'ul. Malborska 47, Homepark Targówek, Warszawa',d:'Bootfitting: formowanie wkładek i skorupy; duży wybór marek online do zamówienia na przymiarkę.'},
+ {c:'Kraków',n:'Kraków Sport — HEAD Race Competence Center',a:'Kraków Sport, Kraków',d:'Bootfitting w standardzie Head; dobre miejsce na Kaliber Pro LV. Adres sprawdź na head.com/pl_PL/rcc.'},
+ {c:'Kraków',n:'Decathlon Zakopianka',a:'ul. Zakopiańska 62a, Kraków',d:'Szeroki wybór marek (Dalbello, Fischer, Rossignol), serwis narciarski.'},
+ {c:'Wrocław',n:'Centrum Narciarsko-Snowboardowe nartywroclaw.pl',a:'ul. Krzemieniecka 116, Wrocław',d:'Specjalistyczny sklep i serwis.'},
+ {c:'Wrocław',n:'Sports Shop',a:'ul. Nowowiejska 25, Wrocław',d:'Sklep i serwis narciarski z wieloletnim doświadczeniem.'},
+ {c:'Wrocław',n:'8a.pl Wrocław',a:'ul. Oławska 35, Wrocław',d:'Dalbello, Lange, K2 w ofercie sieci.'},
+ {c:'Poznań',n:'Decathlon Franowo',a:'ul. Szwedzka 8, Poznań',d:'Sklep i serwis narciarski.'},
+ {c:'Zakopane',n:'Decathlon Krupówki',a:'ul. Krupówki 14A, Zakopane',d:'Przyda się na wyjeździe w Tatry do poprawek.'}
+];
+const P=(la,lo)=>[(lo-14)*61.6+10,(55.1-la)*100+10];
+const border=[[14.2,53.9],[15.6,54.2],[16.9,54.6],[17.6,54.78],[18.35,54.84],[18.55,54.5],[18.9,54.35],[19.6,54.45],[21.0,54.38],[22.8,54.36],[23.5,54.0],[23.9,53.5],[23.9,53.1],[23.9,52.7],[23.2,52.3],[23.6,52.0],[23.7,51.5],[24.1,50.85],[23.7,50.4],[23.0,49.95],[22.7,49.6],[22.9,49.1],[22.56,49.08],[21.5,49.4],[20.9,49.3],[20.1,49.2],[19.5,49.55],[18.85,49.52],[18.0,50.0],[17.7,50.3],[16.9,50.2],[16.6,50.15],[16.2,50.45],[16.0,50.65],[14.82,50.87],[14.95,51.1],[14.7,51.6],[14.75,52.07],[14.55,52.4],[14.15,52.85],[14.4,53.25]];
+let sel='Wszystkie';
+const draw=()=>{
+ const svg=document.getElementById('pl');
+ const d='M'+border.map(([lo,la])=>P(la,lo).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
+ svg.innerHTML=`<path d="${d}"/>`+Object.entries(cities).map(([c,[la,lo]])=>{const[x,y]=P(la,lo),n=shops.filter(s=>s.c===c).length,on=sel===c,v=shops.some(s=>s.c===c&&s.v);return`<g data-c="${c}" role="button" tabindex="0" aria-label="${c}, sklepów: ${n}"><circle cx="${x}" cy="${y}" r="${on?16:12}" fill="${v?'var(--acc)':'var(--ink)'}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:var(--bg);font-size:13px">${n}</text><text x="${x+(c==='Zakopane'||c==='Kraków'?20:18)}" y="${y+5}">${c}</text></g>`}).join('');
+ svg.querySelectorAll('g').forEach(g=>{const f=()=>{sel=g.dataset.c;render()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+};
+const render=()=>{
+ draw();
+ document.getElementById('chips').innerHTML=['Wszystkie',...Object.keys(cities)].map(c=>`<button aria-pressed="${sel===c}" data-c="${c}">${c}</button>`).join('');
+ document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.c;render()}));
+ document.getElementById('shops').innerHTML=shops.filter(s=>sel==='Wszystkie'||s.c===sel).map(s=>`<div class="shop${s.v?' on':''}"><b>${esc(s.n)}</b>${s.v?' <span class="prio">· odwiedzony</span>':''}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.a)}">${esc(s.a)}</a><br><small>${esc(s.d)}</small></div>`).join('');
+};
+render();
+}
+</script>
+</body>
+</html>

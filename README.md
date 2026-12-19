@@ -8,6 +8,7 @@
 
 | Project | Description (EN) | Opis (PL) |
 |---|---|---|
+| [`buty-narciarskie-oli/`](buty-narciarskie-oli/) | Women's ski boot fitting notes: three boots rated with photos, foot diagram, models to try, size 24.5 stock at Ski Fanatic, map of ski shops in Poland. | Notatki z doboru damskich butów narciarskich: oceny trzech modeli ze zdjęciami, schemat stopy, modele do przymierzenia, dostępność 24,5 w Ski Fanatic, mapa sklepów. |
 | [`gabinet/`](gabinet/) | 3D layout planner for a small study + guest room: 15 layouts, day/night mode, collision and passage checks. | Planer 3D małego gabinetu z pokojem gościnnym: 15 układów, tryb dzień/noc, kontrola kolizji i przejść. |
 | [`lawka-na-buty/`](lawka-na-buty/) | Hallway shoe bench with a built-in Roborock Saros 20 Flow dock, lift-up lid and steel-rod rack: 3D model, clearance checks, drawings, cut list. | Ławka na buty ze stacją Roborock Saros 20 Flow, podnoszoną klapą i rusztem z prętów: model 3D, kontrole wymiarów, rysunki, formatki. |
 | [`mikroperforacja-laser/`](mikroperforacja-laser/) | Laser micro-perforation calculator for SS 304, Cu and Al sheet: wavelength, pulse duration and energy, drilling method, time and machine class. | Kalkulator mikroperforacji laserowej blach SS 304, Cu i Al: długość fali, czas i energia impulsu, metoda wiercenia, czas i klasa maszyny. |
