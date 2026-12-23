@@ -76,7 +76,7 @@ a{color:var(--acc)}
     <div id="stage"></div>
     <div class="hud">
       <div class="grp"><div class="seg"><label><input type="radio" name="variant" value="A" checked>stacja po lewej</label><label><input type="radio" name="variant" value="B">po prawej</label></div></div>
-      <div class="grp"><label><input type="checkbox" id="cLid">klapa stacji otwarta</label><label><input type="checkbox" id="cDoor">klapa z butami otwarta</label><label><input type="checkbox" id="cRobot">robot sprząta</label><label><input type="checkbox" id="cShoes" checked>buty</label><label><input type="checkbox" id="cDim" checked>wymiary</label></div>
+      <div class="grp"><label><input type="checkbox" id="cLid">klapa otwarta</label><label><input type="checkbox" id="cRobot">robot sprząta</label><label><input type="checkbox" id="cShoes" checked>buty</label><label><input type="checkbox" id="cDim" checked>wymiary</label></div>
       <div class="grp"><button data-cam="persp">Perspektywa</button><button data-cam="front">Front</button><button data-cam="side">Z boku</button><button data-cam="top">Z góry</button><button data-cam="lid">Klapa</button>
         <label>ściany <select id="sWall"><option value="full">pełne</option><option value="low">niskie</option></select></label><button id="shot" title="Zapisz obraz PNG">PNG</button></div>
     </div>
@@ -90,7 +90,7 @@ a{color:var(--acc)}
       <div class="sk"><img src="img/szkic.jpg" alt="Szkic odręczny ławki: 1 – stacja, 2 – klapa, 3 – ruszt"></div>
       <div class="legend">
         <b>1</b><span>Komora na stację dokującą – zakryta jednolitym, gładkim frontem na całą długość ławki, bez dna; przegroda bez nóżki (kończy się równo z dolną krawędzią frontu, 16 cm nad podłogą), więc robot przejeżdża pod nią prosto pod ruszt; robot wyjeżdża szczeliną 16 cm pod frontem. Serwis stacji tylko od góry, przez klapę (2).</span>
-        <b>2</b><span>Podnoszona klapa nad całą stacją (drewno lite 28 mm, zawias na stałym pasie z tyłu, 2 siłowniki gazowe) – zbiorniki wody i worek wyjmuje się z góry stacji.</span>
+        <b>2</b><span>Jedna podnoszona klapa nad stacją i butami (drewno lite 28 mm, zawias na stałym pasie z tyłu, 2 siłowniki gazowe) – od góry wyjmuje się zbiorniki wody i worek oraz odkłada buty.</span>
         <b>3</b><span>Ruszt z rurek ze stali nierdzewnej Ø12 mocowanych końcami w przegrodzie i boku, komora 700 mm za frontem – buty stoją na prętach, brud spada na podłogę. Pod frontem szczelina 16 cm: robot wjeżdża i myje podłogę pod rusztem.</span>
 
       </div>
@@ -118,9 +118,8 @@ a{color:var(--acc)}
 
     <h3>Okucia i drobne</h3>
     <ul>
-      <li><b>Klapa stacji:</b> zawias taśmowy 480 mm na przedniej krawędzi tylnego pasa + 2 siłowniki gazowe (ok. 30 N każdy, klapa ok. 4,5 kg), skok ograniczający otwarcie do ok. 88°.</li>
-      <li><b>Klapa z butami (siedzisko):</b> zawias taśmowy 700 mm na przedniej krawędzi tylnego pasa + 2 siłowniki gazowe (ok. 80 N każdy, klapa z poduchą ok. 11,5 kg), otwarcie do ok. 88°. Dobór siły siłowników sprawdź u dostawcy dla masy i wymiaru klapy.</li>
-      <li><b>Poducha:</b> jedna na całą długość ławki, 50 mm: sklejka 12 mm + pianka HR 38 mm w tkaninie (sklejka usztywnia część wystającą nad stację), sklejka przykręcona do klapy z butami, pianka z pokrowcem na rzep (można zdjąć do prania) – podnosi się razem z klapą (wspólna oś zawiasów obu klap). Do stacji: najpierw klapa z butami, potem klapa stacji; zamykanie odwrotnie.</li>
+      <li><b>Klapa wspólna:</b> zawias taśmowy 1200 mm na przedniej krawędzi tylnego pasa + 2 siłowniki gazowe przy bokach (ok. 70 N każdy, klapa ok. 11 kg, z poduchą ok. 12,5 kg), otwarcie do ok. 88°. Dobór siły siłowników sprawdź u dostawcy dla masy gotowej klapy.</li>
+      <li><b>Poducha:</b> jedna na całą długość ławki, pianka HR 50 mm w zdejmowanym pokrowcu, na rzep bezpośrednio do klapy – podnosi się razem z nią.</li>
       <li><b>Bez kotwienia do ściany</b> – sztywność daje skrzynia z plecami; opcjonalnie 2 ukryte kątowniki, jeśli ławka miałaby się przesuwać po płytkach.</li>      <li><b>Materiał:</b> cała szafka z jasnego, jednolitego drewna litego (jesion, klon lub buk; płyty klejone z lameli na całą szerokość), wykończenie olej-wosk bezbarwny lub lakier wodny matowy.</li>
       <li><b>Ruszt:</b> 15 rurek nierdzewnych Ø12×1 (AISI 304), końce wsunięte po 10 mm w otwory w przegrodzie i boku – rurki wkłada się przy skręcaniu korpusu.</li>
       <li>Konfirmaty lub kołki + klej do korpusu; blaty mocowane od spodu wkrętami w otworach owalnych (praca drewna).</li>
@@ -131,19 +130,19 @@ a{color:var(--acc)}
     <h3>Połączenia</h3>
     <ul>
       <li><b>Front jednolity = belka:</b> jedna deska na całą długość, wpuszczona między boki i przechodząca przed przegrodą; klej + kołki Ø8 co ok. 100 mm w boki i w przednią krawędź przegrody. Usztywnia korpus i niesie przegrodę.</li>
-      <li><b>Plecy z deski:</b> od wysokości rusztu do góry, od boku do boku, kołki Ø8 + klej w boki i przegrodę. Razem z frontem i bokami tworzą zamkniętą skrzynię, więc ławki nie trzeba kotwić do ściany. Na plecach i bokach leży stały pas 56 mm, a na jego przedniej krawędzi są zawiasy obu klap. Oś jest 57 mm od ściany, żeby otwarta poducha zmieściła się przed ścianą. Pod rusztem plecków nie ma – robot ma wolną drogę, listwa przypodłogowa zostaje.</li>
-      <li><b>Przegroda wisząca:</b> nie sięga podłogi; wklejona na kołki między front a plecy, od góry podpiera siedzisko (listwa nośna).</li>      <li><b>Boki ↔ front i plecy:</b> front z każdym bokiem: 5 kołków Ø8 co ok. 60 mm + klej + 2 konfirmaty 7×50 z zaślepkami; plecy tak samo; przy drewnie litym słoje w bokach pionowo, w listwach i froncie poziomo.</li>
-     <li><b>Zawiasy klap:</b> zawiasy taśmowe przykręcone do tylnego pasa; siłowniki gazowe mocowane do boku/przegrody (punkt stały) i spodu klapy (punkt ruchomy), po 2 na klapę; cylinder przy klapie, tłoczysko w dół. Montuj je na końcu, gdy sklejka poduchy jest już przykręcona, i sprawdź, czy klapy same zostają zamknięte.</li>
+      <li><b>Plecy z deski:</b> od wysokości rusztu do góry, od boku do boku, kołki Ø8 + klej w boki i przegrodę. Razem z frontem i bokami tworzą zamkniętą skrzynię, więc ławki nie trzeba kotwić do ściany. Na plecach i bokach leży stały pas 56 mm, a na jego przedniej krawędzi jest zawias klapy. Oś jest 57 mm od ściany, żeby otwarta poducha zmieściła się przed ścianą. Pod rusztem plecków nie ma – robot ma wolną drogę, listwa przypodłogowa zostaje.</li>
+      <li><b>Przegroda wisząca:</b> nie sięga podłogi; wklejona na kołki między front a plecy, jej górna krawędź podpiera klapę w środku.</li>      <li><b>Boki ↔ front i plecy:</b> front z każdym bokiem: 5 kołków Ø8 co ok. 60 mm + klej + 2 konfirmaty 7×50 z zaślepkami; plecy tak samo; przy drewnie litym słoje w bokach pionowo, w listwach i froncie poziomo.</li>
+     <li><b>Zawias i siłowniki:</b> zawias taśmowy przykręcony do tylnego pasa i klapy; 2 siłowniki gazowe, po jednym przy każdym boku ławki (punkt stały na boku, ruchomy pod klapą); cylinder przy klapie, tłoczysko w dół. Załóż je na końcu i sprawdź, czy klapa sama zostaje zamknięta także bez poduchy.</li>
       <li><b>Ruszt:</b> rurki nierdzewne Ø12 wsunięte po 10 mm w otwory w przegrodzie i boku (otwory wiercone razem, z szablonu), na końcach kropla kleju montażowego – brak spawania i kątowników.</li>
-      <li><b>Praca drewna:</b> klapy z drewna litego klejonego, z listwami przeciwpaczeniowymi pod spodem (wpust na jaskółczy ogon lub wkręty w otworach owalnych).</li>
+      <li><b>Praca drewna:</b> klapa z drewna litego klejonego, z listwami przeciwpaczeniowymi wpuszczonymi w spód na jaskółczy ogon, równo z powierzchnią – nad stacją jest tylko 12 mm luzu.</li>
     </ul>
 
     <h3>Montaż – kolejność</h3>
     <ol>
       <li>Ustal długość ławki i zmierz ścianę taśmą; wpisz wyniki wyżej – formatki przeliczą się same.</li>
-      <li>Sklej korpus (boki, plecy, front, przegroda, listwa nośna) razem z rurkami rusztu – sprawdź przekątne.</li>
-      <li>Dosuń do ściany i wypoziomuj (filcowe ślizgi pod bokami) – bez wiercenia w ścianie.</li>      <li>Rurki rusztu wsuń w otwory w przegrodzie i boku podczas skręcania korpusu (przed przykręceniem siedziska).</li>
-      <li>Poprowadź kabel stacji, wstaw stację (88 mm od ściany), przykręć klapę stacji, siedzisko (w wersji B na zawiasie) i fronty; ustaw szczelinę pod frontami 160 mm i sprawdź dokowanie robota z zamkniętym frontem.</li>
+      <li>Sklej korpus (boki, plecy, front, przegroda) razem z rurkami rusztu – sprawdź przekątne.</li>
+      <li>Dosuń do ściany i wypoziomuj (filcowe ślizgi pod bokami) – bez wiercenia w ścianie.</li>      <li>Rurki rusztu wsuń w otwory w przegrodzie i boku podczas skręcania korpusu (przed założeniem klapy).</li>
+      <li>Poprowadź kabel stacji, wstaw stację (88 mm od ściany), przykręć klapę do zawiasu, a na końcu załóż siłowniki; sprawdź szczelinę 160 mm pod frontem i dokowanie robota.</li>
       <li>Uruchom robota: dokowanie i wyjazd z komory, przejazd pod rusztem. W aplikacji możesz ustawić strefę „pod ławką” do częstszego mycia.</li>
     </ol>
 

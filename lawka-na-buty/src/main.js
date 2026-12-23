@@ -68,7 +68,7 @@ M.body = M.oak; // cała szafka z jasnego, jednolitego drewna litego
 const root = new THREE.Group(); scene.add(root);
 function drop(grp) { if (!grp) return; grp.traverse((o) => { if (o.isCSS2DObject && o.element.parentNode) o.element.parentNode.removeChild(o.element); }); root.remove(grp); }
 let struts = [];
-let benchGroup, lidPivot, seatPivot, doorPivots = [], robot, shoesGroup, dimsGroup, roomGroup, cableGroup;
+let benchGroup, lidPivot, doorPivots = [], robot, shoesGroup, dimsGroup, roomGroup, cableGroup;
 let lidAngle = 0, doorAngle = 0, robotT = 0;
 
 function box(x, y, z, m, opts = {}) {
@@ -148,7 +148,7 @@ function stationBoxes(st) {
 }
 function buildBench() {
   drop(benchGroup);
-  benchGroup = new THREE.Group(); doorPivots = []; seatPivot = null;
+  benchGroup = new THREE.Group(); doorPivots = [];
   const g = G;
   for (const q of g.parts) {
     if (q.kind === 'panel' && q.notch) { // bok z podcięciem na listwę przypodłogową
@@ -165,28 +165,18 @@ function buildBench() {
       if (!q.fixed) { const gz = q.z[1] - zh - 12; pv.add(box([gx - 60, gx + 60], [-12, 1], [gz, gz + 10], M.oakEnd, { cast: false })); doorPivots.push(pv); }
       benchGroup.add(pv);
     }
-    else if (q.kind === 'top' && q.id === 'S') {
-      const m = roundedTop(q.x, q.y, q.z, q.round, state.variant === 'A');
-      if (!q.hinge) benchGroup.add(m);
-      else { // wersja B: siedzisko-klapa z zawiasem przy ścianie
-        seatPivot = new THREE.Group(); seatPivot.position.copy(V(0, q.hinge.y, q.hinge.z));
-        m.position.sub(seatPivot.position); seatPivot.add(m);
-        benchGroup.add(seatPivot);
-      }
-    }
     else if (q.kind === 'top') benchGroup.add(box(q.x, q.y, q.z, M.oak));
     else if (q.kind === 'lid') {
       lidPivot = new THREE.Group();
       lidPivot.position.copy(V(0, q.hinge.y, q.hinge.z));
-      const m = box(q.x, [q.y[0] - q.hinge.y, q.y[1] - q.hinge.y], [q.z[0] - q.hinge.z, q.z[1] - q.hinge.z], M.oak);
-      m.position.x = (q.x[0] + q.x[1]) / 2000;
-      lidPivot.add(m);
+      const m = roundedTop(q.x, q.y, q.z, q.round, state.variant === 'A');
+      m.position.sub(lidPivot.position); lidPivot.add(m);
       benchGroup.add(lidPivot);
     } else if (q.kind === 'cushion') {
       const geo = new THREE.BoxGeometry((q.x[1] - q.x[0]) / 1000, (q.z[1] - q.z[0]) / 1000, (q.y[1] - q.y[0]) / 1000, 1, 1, 1);
       const m = new THREE.Mesh(geo, M.fabric); m.castShadow = m.receiveShadow = true;
       m.position.copy(V((q.x[0] + q.x[1]) / 2, (q.y[0] + q.y[1]) / 2, (q.z[0] + q.z[1]) / 2));
-      if (seatPivot) { m.position.sub(seatPivot.position); seatPivot.add(m); } else benchGroup.add(m);
+      m.position.sub(lidPivot.position); lidPivot.add(m); // poducha na rzep do klapy
     } else if (q.kind === 'rod') {
       const len = (q.x[1] - q.x[0]) / 1000;
       const c = new THREE.Mesh(new THREE.CylinderGeometry(DEF.rod / 2000, DEF.rod / 2000, len, 12), M.steel);
@@ -201,18 +191,16 @@ function buildBench() {
       benchGroup.add(box(xv, q.y, q.z, M.alu));
     }
   }
-  // siłowniki gazowe (po 2 na klapę) – punkt stały na boku/przegrodzie, punkt ruchomy pod klapą
+  // siłowniki gazowe (2, przy bokach) – punkt stały na boku, punkt ruchomy pod klapą
   struts = [];
-  const K = g.parts.find((q) => q.id === 'K'), S = g.parts.find((q) => q.id === 'S');
-  const xs = [Math.min(g.xs0, g.xs1), Math.max(g.xs0, g.xs1)], xr = [Math.min(g.xr0, g.xr1), Math.max(g.xr0, g.xr1)];
-  const mkStrut = (pivot, x, hinge) => {
+  const xb0 = Math.min(g.x0, g.xR) + g.p.t, xb1 = Math.max(g.x0, g.xR) - g.p.t;
+  const mkStrut = (pivot, x) => {
     const body = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.19, 12), M.strut);
     const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 1, 8), M.chrome);
     body.castShadow = true; benchGroup.add(body, rod);
     struts.push({ pivot, base: V(x, 90, 270), local: new THREE.Vector3(x / 1000, (-G.p.T - 12) / 1000, 115 / 1000), body, rod });
   };
-  if (lidPivot) { mkStrut(lidPivot, xs[0] + 12, K.hinge); mkStrut(lidPivot, xs[1] - 12, K.hinge); }
-  if (seatPivot) { mkStrut(seatPivot, xr[0] + 12, S.hinge); mkStrut(seatPivot, xr[1] - 12, S.hinge); }
+  mkStrut(lidPivot, xb0 + 12); mkStrut(lidPivot, xb1 - 12);
   // kotwy w listwach przy ścianie (łby wkrętów)
   for (const a of g.anchors) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.004, 12), M.chrome); c.rotation.x = Math.PI / 2; c.position.copy(V(a.x, G.p.t + 2, a.z)); benchGroup.add(c); }
   // stacja
@@ -308,7 +296,7 @@ function poseStruts() {
   }
 }
 function poseLid() { if (lidPivot) lidPivot.rotation.x = -lidAngle * THREE.MathUtils.degToRad(LID_DEG); poseStruts(); }
-function poseDoor() { for (const pv of doorPivots) pv.rotation.x = doorAngle * THREE.MathUtils.degToRad(90); if (seatPivot) seatPivot.rotation.x = -doorAngle * THREE.MathUtils.degToRad(LID_DEG); poseStruts(); }
+function poseDoor() { for (const pv of doorPivots) pv.rotation.x = doorAngle * THREE.MathUtils.degToRad(90); }
 function poseRobot() {
   if (!robot) return;
   const g = G, d = g.robotDock;
@@ -373,7 +361,7 @@ function svgFront(g) {
   s += `<text x="${X((st.x[0] + st.x[1]) / 2)}" y="${Y(360)}" text-anchor="middle" fill="#555">stacja ${STATION.w}×${STATION.h}</text>`;
   const rc = g.robotDock; s += `<rect x="${X(rc.x - ROBOT.w / 2)}" y="${Y(ROBOT.h)}" width="${ROBOT.w * sc}" height="${ROBOT.h * sc}" rx="4" fill="#fafafa" stroke="#888"/>`;
   for (const q of g.parts) {
-    if (q.kind === 'panel' && q.id !== 'BK' && q.id !== 'CL') s += R(q, 'pnl');
+    if (q.kind === 'panel' && q.id !== 'BK') s += R(q, 'pnl');
     if (q.kind === 'door') s += R(q, 'dr');
     if (q.kind === 'cushion') s += `<rect x="${X(Math.min(...q.x))}" y="${Y(q.z[1])}" width="${Math.abs(q.x[1] - q.x[0]) * sc}" height="${(q.z[1] - q.z[0]) * sc}" rx="6" fill="#c9c3b8" stroke="#8a8478"/>`;
     if (q.kind === 'top' || q.kind === 'lid') s += R(q, 'oak');
@@ -517,8 +505,7 @@ function renderPanel() {
 // ---------- UI ----------
 function rebuild() { G = build(state); buildRoom(); buildBench(); renderPanel(); }
 document.querySelectorAll('input[name=variant]').forEach((r) => r.addEventListener('change', (e) => { state.variant = e.target.value; rebuild(); }));
-$('cLid').addEventListener('change', (e) => { state.lid = e.target.checked; if (state.lid && !state.door) { state.door = true; $('cDoor').checked = true; } });
-$('cDoor').addEventListener('change', (e) => { state.door = e.target.checked; if (!state.door && state.lid) { state.lid = false; $('cLid').checked = false; } }); // poducha leży też na klapie stacji
+$('cLid').addEventListener('change', (e) => { state.lid = e.target.checked; });
 document.querySelectorAll('input[name=front]').forEach((r) => r.addEventListener('change', (e) => { state.front = e.target.value; rebuild(); }));
 $('lenv').addEventListener('change', (e) => { state.len = Math.max(800, Math.min(state.wall - 7, +e.target.value || DEF.len)); rebuild(); });
 $('cRobot').addEventListener('change', (e) => { state.robotOut = e.target.checked; });
