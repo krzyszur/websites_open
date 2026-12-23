@@ -139,11 +139,11 @@ function stationBoxes(st) {
   return [
     { x, y: [y0, y0 + STATION.d], z: [0, 12], m: 'st2' },                     // płyta z najazdem
     { x, y: [y0, y0 + 100], z: [12, H - 5], m: 'st' },                         // tylna wieża
-    { x, y: [y0, y0 + 330], z: [152, 255], m: 'st' },                          // osłona nad robotem
-    { x: [x[0] + 3, x[1] - 3], y: [y0 + 326, y0 + 331], z: [255, 259], m: 'st2' },  // linia podziału
-    { x, y: [y0, y0 + 335], z: [259, H - 5], m: 'st' },                        // blok zbiorników
-    { x: [x[0] + 6, (x[0] + x[1]) / 2 - 2], y: [y0 + 12, y0 + 320], z: [H - 5, H], m: 'st2' }, // pokrywy zbiorników
-    { x: [(x[0] + x[1]) / 2 + 2, x[1] - 6], y: [y0 + 12, y0 + 320], z: [H - 5, H], m: 'st2' },
+    { x, y: [y0, y0 + STATION.d], z: [140, 255], m: 'st' },                          // osłona nad robotem
+    { x: [x[0] + 3, x[1] - 3], y: [y0 + STATION.d - 4, y0 + STATION.d + 1], z: [255, 259], m: 'st2' },  // linia podziału
+    { x, y: [y0, y0 + STATION.d], z: [259, H - 5], m: 'st' },                        // blok zbiorników
+    { x: [x[0] + 6, (x[0] + x[1]) / 2 - 2], y: [y0 + 12, y0 + STATION.d - 15], z: [H - 5, H], m: 'st2' }, // pokrywy zbiorników
+    { x: [(x[0] + x[1]) / 2 + 2, x[1] - 6], y: [y0 + 12, y0 + STATION.d - 15], z: [H - 5, H], m: 'st2' },
   ];
 }
 function buildBench() {
@@ -171,8 +171,6 @@ function buildBench() {
       else { // wersja B: siedzisko-klapa z zawiasem przy ścianie
         seatPivot = new THREE.Group(); seatPivot.position.copy(V(0, q.hinge.y, q.hinge.z));
         m.position.sub(seatPivot.position); seatPivot.add(m);
-        const gx = (q.x[0] + q.x[1]) / 2;
-        seatPivot.add(box([gx - 60, gx + 60], [q.y[1] - q.hinge.y - 14, q.y[1] - q.hinge.y + 1], [q.z[0] - q.hinge.z - 1, q.z[0] - q.hinge.z + 12], M.oakEnd, { cast: false }));
         benchGroup.add(seatPivot);
       }
     }
@@ -183,9 +181,6 @@ function buildBench() {
       const m = box(q.x, [q.y[0] - q.hinge.y, q.y[1] - q.hinge.y], [q.z[0] - q.hinge.z, q.z[1] - q.hinge.z], M.oak);
       m.position.x = (q.x[0] + q.x[1]) / 2000;
       lidPivot.add(m);
-      // uchwyt na palce
-      const grip = box([(q.x[0] + q.x[1]) / 2 - 60, (q.x[0] + q.x[1]) / 2 + 60], [q.y[1] - q.hinge.y - 14, q.y[1] - q.hinge.y + 1], [q.z[0] - q.hinge.z - 1, q.z[0] - q.hinge.z + 12], M.oakEnd, { cast: false });
-      lidPivot.add(grip);
       benchGroup.add(lidPivot);
     } else if (q.kind === 'cushion') {
       const geo = new THREE.BoxGeometry((q.x[1] - q.x[0]) / 1000, (q.z[1] - q.z[0]) / 1000, (q.y[1] - q.y[0]) / 1000, 1, 1, 1);
@@ -211,13 +206,13 @@ function buildBench() {
   const K = g.parts.find((q) => q.id === 'K'), S = g.parts.find((q) => q.id === 'S');
   const xs = [Math.min(g.xs0, g.xs1), Math.max(g.xs0, g.xs1)], xr = [Math.min(g.xr0, g.xr1), Math.max(g.xr0, g.xr1)];
   const mkStrut = (pivot, x, hinge) => {
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.2, 12), M.strut);
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 8), M.chrome);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.19, 12), M.strut);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 1, 8), M.chrome);
     body.castShadow = true; benchGroup.add(body, rod);
-    struts.push({ pivot, base: V(x, 70, G.hp - 190), local: new THREE.Vector3(x / 1000, (-G.p.T - 8) / 1000, 230 / 1000), body, rod });
+    struts.push({ pivot, base: V(x, 90, 270), local: new THREE.Vector3(x / 1000, (-G.p.T - 12) / 1000, 115 / 1000), body, rod });
   };
   if (lidPivot) { mkStrut(lidPivot, xs[0] + 12, K.hinge); mkStrut(lidPivot, xs[1] - 12, K.hinge); }
-  if (seatPivot) { mkStrut(seatPivot, xr[0] + 14, S.hinge); mkStrut(seatPivot, xr[1] - 14, S.hinge); }
+  if (seatPivot) { mkStrut(seatPivot, xr[0] + 12, S.hinge); mkStrut(seatPivot, xr[1] - 12, S.hinge); }
   // kotwy w listwach przy ścianie (łby wkrętów)
   for (const a of g.anchors) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.004, 12), M.chrome); c.rotation.x = Math.PI / 2; c.position.copy(V(a.x, G.p.t + 2, a.z)); benchGroup.add(c); }
   // stacja
@@ -257,9 +252,8 @@ function buildBench() {
   const xEnd = ox > G.xR ? G.xR : G.x0, xIn = ox > G.xR ? G.xR - 30 : G.x0 + 30;
   const sxp = stc + (ox > stc ? 120 : -120);
   const pts = behind ? [V(ox, 15, SITE.outletZ), V(sxp, 15, SITE.outletZ - 40), V(sxp, 15, 60)]
-    : outside ? [V(ox, 20, SITE.outletZ), V(ox, 20, 90), V(xEnd + 20, 20, 90), V(xIn, 25, hp - 60), V(sxp, 25, hp - 60), V(sxp, 25, 60)]
-    : [V(ox, 25, SITE.outletZ), V(ox, 25, hp - 60), V(sxp, 25, hp - 60), V(sxp, 25, 60)];
-  if (outside) cableGroup.add(box([Math.min(ox, xEnd), Math.max(ox, xEnd)], [SITE.skirting.t, SITE.skirting.t + 15], [75, 105], M.skirt)); // listwa kablowa
+    : outside ? [V(ox, 20, SITE.outletZ), V(ox, 20, 95), V(xEnd, 10, 95), V(xIn, 10, 170), V(sxp, 10, 170), V(sxp, 40, 60)]
+    : [V(ox, 10, 170), V(sxp, 10, 170), V(sxp, 40, 60)];
   const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.05);
   cableGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.004, 6), M.cable));
   benchGroup.add(cableGroup);
@@ -309,7 +303,7 @@ function poseStruts() {
     const end = s.local.clone().applyEuler(s.pivot.rotation).add(s.pivot.position);
     const dir = end.clone().sub(s.base), len = dir.length(); dir.normalize();
     const q = new THREE.Quaternion().setFromUnitVectors(up, dir);
-    s.body.quaternion.copy(q); s.body.position.copy(s.base).addScaledVector(dir, 0.1);
+    s.body.quaternion.copy(q); s.body.position.copy(s.base).addScaledVector(dir, len - 0.095);
     s.rod.quaternion.copy(q); s.rod.scale.set(1, len, 1); s.rod.position.copy(s.base).addScaledVector(dir, len / 2);
   }
 }
@@ -376,7 +370,7 @@ function svgFront(g) {
   const R = (q, cls) => `<rect class="${cls}" x="${X(Math.min(...q.x))}" y="${Y(q.z[1])}" width="${Math.abs(q.x[1] - q.x[0]) * sc}" height="${(q.z[1] - q.z[0]) * sc}"/>`;
   const st = g.station;
   s += `<rect class="stn" x="${X(st.x[0])}" y="${Y(12)}" width="${STATION.w * sc}" height="${12 * sc}"/><rect class="stn" x="${X(st.x[0])}" y="${Y(STATION.h)}" width="${STATION.w * sc}" height="${(STATION.h - 152) * sc}" rx="3"/><line x1="${X(st.x[0])}" y1="${Y(257)}" x2="${X(st.x[1])}" y2="${Y(257)}" stroke="#999"/><rect x="${X(st.x[0])}" y="${Y(152)}" width="${STATION.w * sc}" height="${140 * sc}" fill="#e4e7eb" opacity=".6"/>`;
-  s += `<text x="${X((st.x[0] + st.x[1]) / 2)}" y="${Y(360)}" text-anchor="middle" fill="#555">stacja 381×451</text>`;
+  s += `<text x="${X((st.x[0] + st.x[1]) / 2)}" y="${Y(360)}" text-anchor="middle" fill="#555">stacja ${STATION.w}×${STATION.h}</text>`;
   const rc = g.robotDock; s += `<rect x="${X(rc.x - ROBOT.w / 2)}" y="${Y(ROBOT.h)}" width="${ROBOT.w * sc}" height="${ROBOT.h * sc}" rx="4" fill="#fafafa" stroke="#888"/>`;
   for (const q of g.parts) {
     if (q.kind === 'panel' && q.id !== 'BK' && q.id !== 'CL') s += R(q, 'pnl');
@@ -427,9 +421,11 @@ function svgSection(g, where) {
     s += sidePoly(g, X, Y, sc);
     if (p.front === 'drop') s += `<rect class="oak" x="${X(0)}" y="${Y(H)}" width="${D * sc}" height="${p.T * sc}"/>`;
     else {
-      const ang = THREE.MathUtils.degToRad(LID_DEG), L = D - 2;
-      s += `<rect class="oak" x="${X(2)}" y="${Y(H)}" width="${L * sc}" height="${p.T * sc}" opacity=".35" stroke-dasharray="3 2"/>`;
-      const c = [[1, 0], [L, 0], [L, -p.T], [1, -p.T]].map(([dy, dz]) => [1 + dy * Math.cos(ang) - dz * Math.sin(ang), H + dy * Math.sin(ang) + dz * Math.cos(ang)]);
+      const ang = THREE.MathUtils.degToRad(LID_DEG), L = D + p.over - p.strip - 1;
+      s += `<rect class="oak" x="${X(0)}" y="${Y(H)}" width="${p.strip * sc}" height="${p.T * sc}"/><rect class="oak" x="${X(p.strip + 2)}" y="${Y(H)}" width="${(L - 1) * sc}" height="${p.T * sc}" opacity=".35" stroke-dasharray="3 2"/>`;
+      const Q = (a) => a.map(([dy, dz]) => [p.strip + 1 + dy * Math.cos(ang) - dz * Math.sin(ang), H + dy * Math.sin(ang) + dz * Math.cos(ang)]);
+      const c = Q([[1, 0], [L, 0], [L, -p.T], [1, -p.T]]), pd = Q([[8, 0], [D - 8 - p.strip - 1, 0], [D - 8 - p.strip - 1, 50], [8, 50]]);
+      s += `<polygon points="${pd.map(([y, z]) => `${X(y)},${Y(z)}`).join(' ')}" fill="#c9c3b8" stroke="#8a8478"/>`;
       s += `<polygon class="oak" points="${c.map(([y, z]) => `${X(y)},${Y(z)}`).join(' ')}"/>`;
     }
     s += `<rect class="dr" x="${X(D - 18)}" y="${Y(p.front === 'drop' ? g.hp - 2 : g.hp)}" width="${18 * sc}" height="${((p.front === 'drop' ? g.hp - 2 : g.hp) - p.doorBot) * sc}"/><text x="${X(D) + 3}" y="${Y(g.hp - 40)}" class="dt" fill="#555">front</text>`;
@@ -446,20 +442,20 @@ function svgSection(g, where) {
     const hy = p.strip + 1, hz = H;
     s += sidePoly(g, X, Y, sc);
     const b0 = g.stBack;
-    s += `<path class="stn" d="M${X(b0)} ${Y(0)} L${X(b0 + STATION.d)} ${Y(0)} L${X(b0 + STATION.d)} ${Y(12)} L${X(b0 + 100)} ${Y(12)} L${X(b0 + 100)} ${Y(152)} L${X(b0 + 330)} ${Y(152)} L${X(b0 + 335)} ${Y(STATION.h)} L${X(b0)} ${Y(STATION.h)} Z"/>`;
-    s += `<rect x="${X(b0 + 99)}" y="${Y(ROBOT.h + 12)}" width="${ROBOT.d * sc}" height="${ROBOT.h * sc}" rx="4" fill="#fafafa" stroke="#888"/>`;
+    s += `<path class="stn" d="M${X(b0)} ${Y(0)} L${X(b0 + STATION.d)} ${Y(0)} L${X(b0 + STATION.d)} ${Y(12)} L${X(b0 + 100)} ${Y(12)} L${X(b0 + 100)} ${Y(152)} L${X(b0 + STATION.d)} ${Y(152)} L${X(b0 + STATION.d)} ${Y(STATION.h)} L${X(b0)} ${Y(STATION.h)} Z"/>`;
+    s += `<rect x="${X(b0 + STATION.dWithRobot - ROBOT.d)}" y="${Y(ROBOT.h + 12)}" width="${ROBOT.d * sc}" height="${ROBOT.h * sc}" rx="4" fill="#fafafa" stroke="#888"/>`;
     s += `<rect class="dr" x="${X(D - 18)}" y="${Y(g.hp - 2)}" width="${18 * sc}" height="${(g.hp - 2 - p.doorBot) * sc}"/>` + dimV(D + 50, 0, p.doorBot, `${p.doorBot}`);
     s += `<text x="${X(b0 + 200)}" y="${Y(330)}" text-anchor="middle" fill="#555">zbiorniki ↑</text><text x="${X(b0 + 280)}" y="${Y(60)}" text-anchor="middle" fill="#666">robot</text>`;
     if (p.strip > 0) s += `<rect class="oak" x="${X(0)}" y="${Y(H)}" width="${p.strip * sc}" height="${p.T * sc}"/>`;
     { const bk = g.parts.find((q) => q.id === 'BK'); s += `<rect class="pnl" x="${X(0)}" y="${Y(bk.z[1])}" width="${18 * sc}" height="${(bk.z[1] - bk.z[0]) * sc}"/>`; }
-    s += `<rect class="oak" x="${X(p.strip + 2)}" y="${Y(H)}" width="${(D - p.strip - 2) * sc}" height="${p.T * sc}" opacity=".35" stroke-dasharray="3 2"/>`;
+    s += `<rect class="oak" x="${X(p.strip + 2)}" y="${Y(H)}" width="${(D + p.over - p.strip - 2) * sc}" height="${p.T * sc}" opacity=".35" stroke-dasharray="3 2"/>`;
     // klapa otwarta
-    const L = D - p.strip - 2;
+    const L = D + p.over - p.strip - 1;
     const c = [[1, 0], [L, 0], [L, -p.T], [1, -p.T]].map(([dy, dz]) => [hy + dy * Math.cos(ang) - dz * Math.sin(ang), hz + dy * Math.sin(ang) + dz * Math.cos(ang)]);
     s += `<polygon class="oak" points="${c.map(([y, z]) => `${X(y)},${Y(z)}`).join(' ')}"/>`;
     s += `<circle cx="${X(hy)}" cy="${Y(hz)}" r="3" fill="#d1411f"/><text x="${X(hy) + 6}" y="${Y(hz) + 12}" class="dt">zawias</text>`;
     s += `<path d="M${X(D)} ${Y(H)} A ${(D - hy) * sc} ${(D - hy) * sc} 0 0 0 ${X(c[1][0])} ${Y(c[1][1])}" fill="none" stroke="#8b8f96" stroke-dasharray="4 3"/>`;
-    s += dimV(D + 30, 0, g.hp, `${g.hp}`) + dimV(D + 90, STATION.h, g.hp, `${g.hp - STATION.h}`) + dimH(0, g.stBack, 30, `${g.stBack}`) + dimH(g.stBack, g.stBack + STATION.dWithRobot, -30, `${STATION.dWithRobot}`) + dimH(0, p.strip + 1 + p.T, H + 380, `${p.strip + 1 + p.T}`);
+    s += dimV(D + 30, 0, g.hp, `${g.hp}`) + dimV(D + 90, STATION.h, g.hp, `${g.hp - STATION.h}`) + dimH(0, g.stBack, 30, `${g.stBack}`) + dimH(g.stBack, g.stBack + STATION.d, -30, `${STATION.d}`) + dimH(0, p.strip + 1 + p.T, H + 380, `${p.strip + 1 + p.T}`);
     s += `<text x="${X(D / 2 + 40)}" y="${Y(H + 470) + 10}" text-anchor="middle" font-weight="600">Przekrój przez stację (1) i klapę (2)</text>`;
   }
   return s + '</svg>';
@@ -475,7 +471,7 @@ function svgPlan(g) {
   s += `<rect x="${X(-60)}" y="${Y(d.y0)}" width="${60 * sc}" height="${(d.y1 - d.y0) * sc}" fill="#fff" stroke="#555"/>`;
   s += `<path d="M${X(0)} ${Y(d.y0)} L${X(d.y1 - d.y0)} ${Y(d.y0)} A ${(d.y1 - d.y0) * sc} ${(d.y1 - d.y0) * sc} 0 0 1 ${X(0)} ${Y(d.y1)}" fill="none" stroke="#8b8f96" stroke-dasharray="4 3"/>`;
   s += `<text x="${X(30)}" y="${Y(d.y1 + 60)}" fill="#666">drzwi – kierunek otwierania do sprawdzenia</text>`;
-  s += `<rect class="oak" x="${X(g.x0)}" y="${Y(0)}" width="${g.L * sc}" height="${p.D * sc}"/>`;
+  s += `<rect class="oak" x="${X(g.x0)}" y="${Y(0)}" width="${g.L * sc}" height="${(p.D + p.over) * sc}"/>`;
   const st = g.station;
   s += `<rect class="stn" x="${X(st.x[0])}" y="${Y(st.y[0])}" width="${STATION.w * sc}" height="${STATION.d * sc}" opacity=".8"/>`;
   s += `<circle cx="${X(g.robotDock.x)}" cy="${Y(g.robotDock.y)}" r="${ROBOT.w / 2 * sc}" fill="#fafafa" stroke="#888"/>`;
@@ -489,7 +485,7 @@ function svgPlan(g) {
   if (p.front === 'drop') s += `<text x="${X((g.x0 + g.xR) / 2)}" y="${Y(p.D + 330) + 8}" text-anchor="middle" fill="#666">otwarty front komory z butami</text>`;
   s += `<text x="${X(W / 2 + 250)}" y="${Y(p.D + 700)}" text-anchor="middle" fill="#666">przedpokój – wolna przestrzeń</text>`;
   s += `<text x="${X(W + 70)}" y="${Y(-90)}" fill="#666">→ wejście / korytarz</text>`;
-  s += `<line class="dm" x1="${X(-60)}" y1="${Y(p.D)}" x2="${X(-60)}" y2="${Y(d.y0)}"/><text x="${X(-55)}" y="${Y((p.D + d.y0) / 2) + 3}" class="dt">${d.y0 - p.D}</text>`;
+  s += `<line class="dm" x1="${X(-60)}" y1="${Y(p.D + p.over)}" x2="${X(-60)}" y2="${Y(d.y0)}"/><text x="${X(-55)}" y="${Y((p.D + p.over + d.y0) / 2) + 3}" class="dt">${d.y0 - p.D - p.over}</text>`;
   return s + '</svg>';
 }
 
@@ -514,7 +510,7 @@ function renderPanel() {
   $('steel').innerHTML = g.cut.steel.map((r) => `<tr><td>${r.name}<small>${r.note}</small></td><td>${r.len}</td><td>${r.n}</td></tr>`).join('');
   $('wallv').value = state.wall; $('lenv').value = state.len;
   $('varDesc').innerHTML = state.variant === 'A'
-    ? `<b>Stacja po lewej (jak na szkicu):</b> ławka od narożnika wewnętrznego, stacja w kącie przy drzwiach, sekcja z butami bliżej przejścia; przy narożniku zewnętrznym zostaje ${fmt(g.free)} mm wolnej ściany. Gniazdko jest za końcem ławki – kabel listwą kablową nad listwą przypodłogową i pod siedziskiem.`
+    ? `<b>Stacja po lewej (jak na szkicu):</b> ławka od narożnika wewnętrznego, stacja w kącie przy drzwiach, sekcja z butami bliżej przejścia; przy narożniku zewnętrznym zostaje ${fmt(g.free)} mm wolnej ściany. Gniazdko jest za końcem ławki – kabel biegnie nad listwą przypodłogową, przez podcięcie boku i pod plecami.`
     : `<b>Stacja po prawej (lustrzanie):</b> ławka od narożnika zewnętrznego, stacja tuż przy gniazdku (kabel kilkanaście cm, gniazdko za stacją – potrzebna płaska wtyczka kątowa). W kącie przy drzwiach zostaje ${fmt(g.free)} mm wolnej ściany.`;
 }
 
