@@ -54,7 +54,8 @@ Plik [`lista-formatek.csv`](lista-formatek.csv). Skrót:
 | Listwa nośna N (wnęka) | 680 × 40 × 20 | 1 | – |
 | Blat biurka dostawianego | 2000 × 700 × 38 | 1 | front + bok W |
 | Boki W i E biurka dostawianego | 660 × 702 × 30 | 2 | widoczne krawędzie |
-| Trawers tylny | 1940 × 150 × 18 | 1 | – |
+| Trawers tylny | 1940 × 260 × 18 | 1 | – |
+| Kątowniki biurka 40×40×5: 240 mm i 500 mm | – | 2 + 2 | stal, śruby M6 |
 | Wspornik blatu wg `../3d-builds/` | – | 4 | stal malowana proszkowo |
 | Kątownik półki wg `../3d-builds/` | – | 16 | stal malowana proszkowo |
 
@@ -86,7 +87,7 @@ Ceny i nośności podane wyżej trzeba potwierdzić u sprzedawcy, bo w źródła
 
 ## Blat ścienny: montaż
 - Blat wisi na wspornikach, jest głęboki (700 mm) i ludzie się o niego opierają. Dlatego wsporniki są spawane: płyta 100×10×400, ramię z profilu 40×40×4 i zastrzał do 300 mm od ściany, który zostawia miejsce na kolana.
-- 4 wsporniki co ok. 463 mm, każdy na **4 kotwach**. Zalecane kotwy chemiczne M10 z podkładkami, dobrane po próbnym otworze. DuoPower 10×50 to za mało (ok. 0,9–1,0 kN wyrywania na górną kotwę). Dolne otwory są teraz na 327 mm nad podłogą, w strefie przewodów: przed zamówieniem trzeba zdecydować o ich przeniesieniu wyżej.
+- 4 wsporniki co ok. 463 mm, każdy na **4 kotwach**. Zalecane kotwy chemiczne M10 z podkładkami, dobrane po próbnym otworze. DuoPower 10×50 to za mało (ok. 0,9–1,0 kN wyrywania na górną kotwę). Otwory Ø12 są na 677 i 487 mm nad podłogą, czyli powyżej typowej strefy poziomych przewodów (do ok. 450 mm). Mimo to przed wierceniem sprawdź ścianę detektorem i wyłącz obwód.
 - Wsporniki ustawione tak, żeby nie wiercić nad gniazdkiem G3 (ściana E, 348–433 mm od ściany N): przewód zwykle biegnie pionowo nad gniazdkiem. Sprawdź detektorem.
 - Północny koniec blatu leży na listwie nośnej przykręconej do ściany N we wnęce okna (mur od x = 2553 do narożnika). Blat przykręcony do listwy i wsporników od spodu.
 - Biurko dostawiane **nie jest** przykręcone do blatu ściennego. Wypoziomuj je stopkami na tę samą wysokość (740 mm) i dosuń ze szczeliną ok. 3 mm. Jeśli ma się nie przesuwać, wystarczą 2 łączniki pod blatem (np. płytki stalowe na wkręty), które da się odkręcić.

@@ -22,7 +22,7 @@ part "Kątownik półki" {
   web = extrude(web_plan, web_t, both: true)
   // Zaokrąglone narożniki z przodu, na wysokości głowy.
   tips = fillet(edges(near: [-reach, -width / 2, -thick / 2]) + edges(near: [-reach, width / 2, -thick / 2]), 10 mm)
-  // Trzy kotwy: dwie u góry, gdzie kątownik odrywa się od ściany, i jedna na dole.
+  // Trzy kotwy M8 z podkładkami: dwie u góry, gdzie kątownik odrywa się od ściany, i jedna na dole.
   anchors = hole(bar.left.near([-thick, 20 mm, -100 mm]), at: [[-thick, -18 mm, -35 mm], [-thick, 18 mm, -35 mm], [-thick, 0, -drop + 20 mm]], d: 9 mm)
   // Cztery wkręty w półkę od spodu.
   shelf_screws = hole(bar.bottom.near([-150 mm, 20 mm, -thick]), at: [[-reach + 40 mm, -18 mm, -thick], [-reach + 40 mm, 18 mm, -thick], [-90 mm, -18 mm, -thick], [-90 mm, 18 mm, -thick]], d: 4.5 mm)

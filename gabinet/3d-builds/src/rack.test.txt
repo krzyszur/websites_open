@@ -1,0 +1,54 @@
+{
+ "title": "Pchnięcie biurka",
+ "format": "5.160",
+ "target": 2,
+ "maxDeflection": "2 mm",
+ "body": "angle_rail_w",
+ "inputs": [
+  "300 N * main.desk_h / 2 / (angle_rail_w.length - 50 mm)"
+ ],
+ "partMaterial": "S235 steel",
+ "madeFor": {
+  "loads": "source=d1v6heoi2166136261;axis=z;parts=260ea,2,0 9nu77,3,0 acm94,7,2 ulzp6,4,0 x60tf,16,0 yy2cf,1,0;acm94:contact=0,40,0,0,0,40 -120,120,-120,-120,120,120 -40,0,-40,0,0,0;acm94:material=Laminated chipboard;300 N * main.desk_h / 2 / (angle_rail_w.length - 50 mm) @ main.desk_h:mm1:740 angle_rail_w.length:mm1:240 @ 300*main.desk_h/2/(angle_rail_w.length-50)=584.2105;acm94:layout=3420000,1099.7,1851.7,-545.7,-491.9,40,240,40;#=4lyp0z",
+  "touches": "0=0;1=1;1:acm94=1;2=1;2:acm94=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=1780105837;yield=235",
+  "answer": "source=d1v6heoi2166136261;axis=z;solid=87341345;strength=2506472245;up=[0,-1,0];asked=1435792202;seconds=3",
+  "edges": "imfmv4=x 0~0 0~0 near min:0 min:0,y -95~-95 -120~120 middle min0:-98.25 max0:-91.75,z -33~-33 -40~0 middle min0:-27.25 min:-40|side_holes hole [1,0,0] from [0,-98.25,-27.25] to [5,-91.75,-20.75] 0t7z-kx01-241-kidw-fmtm-@fleo;158h0cv=x 0~0 0~0 near min:0 min:0,y 95~95 -120~120 middle min0:91.75 max0:98.25,z -33~-33 -40~0 middle min0:-27.25 min:-40|side_holes hole [1,0,0] from [0,91.75,-27.25] to [5,98.25,-20.75] 0t7z-b6gb-241-kidw-mmlh-@mshq"
+ },
+ "partBox": [
+  [0,-120,-40],
+  [40,120,0]
+ ],
+ "partUp": [0,-1,0],
+ "down": [0,-1,0],
+ "clamps": [
+  {
+   "name": "Trawers",
+   "faces": [
+    "top_holes hole [0,0,-1] from [20.75,-83.25,-5] to [27.25,-76.75,0] 0t7z-kx01-241-8jep-5r48-@ylr0",
+    "top_holes hole [0,0,-1] from [20.75,-3.25,-5] to [27.25,3.25,0] 0t7z-nq4e-241-5r48-2mtz-@kg9v",
+    "top_holes hole [0,0,-1] from [20.75,76.75,-5] to [27.25,83.25,0] 0t7z-b6gb-241-8jep-2mtz-@os2i"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Śruby boku",
+   "faces": [
+    "bar flat [-1,0,0] from [0,-120,-40] to [0,120,0] 0t7z-lpm3-99-@ldqu"
+   ],
+   "spot": [0,"-95 mm","-33 mm"],
+   "force": ["-600 N",0,0],
+   "supports": false
+  },
+  {
+   "name": "Docisk boku",
+   "faces": [
+    "bar flat [-1,0,0] from [0,-120,-40] to [0,120,0] 0t7z-lpm3-99-@ldqu"
+   ],
+   "spot": [0,"95 mm","-33 mm"],
+   "force": ["600 N",0,0],
+   "supports": false
+  }
+ ]
+}

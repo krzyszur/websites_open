@@ -137,7 +137,7 @@ export const gabinetOpcja6 = defineFeature(function(context is Context, id is Id
             plk(context, id, n, "BIU-03 Blat biurka dostawianego " ~ dims(dLen, dD, topT), dX0, dX1, 0, dD, topZ0, DESK_TOP, OAK);
             plk(context, id, n, "BIU-04 Bok W biurka dostawianego " ~ dims(pT, dD - 40, topZ0), dX0, dX0 + pT, 20, dD - 20, 0, topZ0, WHITE);
             plk(context, id, n, "BIU-05 Bok E biurka dostawianego " ~ dims(pT, dD - 40, topZ0), dX1 - pT, dX1, 20, dD - 20, 0, topZ0, WHITE);
-            plk(context, id, n, "BIU-06 Trawers (blenda) tylny " ~ dims(dLen - 2 * pT, 18, 150), dX0 + pT, dX1 - pT, 40, 58, topZ0 - 150, topZ0, WHITE);
+            plk(context, id, n, "BIU-06 Trawers (blenda) tylny " ~ dims(dLen - 2 * pT, 18, 260), dX0 + pT, dX1 - pT, 40, 58, topZ0 - 260, topZ0, WHITE);
         }
         else
             plk(context, id, n, "REF-Biurko dostawiane ze sklepu " ~ dims(dLen, dD, DESK_TOP) ~ " (zakup)", dX0, dX1, 0, dD, 0, DESK_TOP, color(0.85, 0.82, 0.76, 0.6));

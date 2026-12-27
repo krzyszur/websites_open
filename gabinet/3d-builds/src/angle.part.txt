@@ -1,0 +1,19 @@
+partdown 3
+part "Kątownik łączący" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa, ultimate: 360 MPa)
+  color "#4a4d50"
+  made by saw then drill then coat
+  or made by laser then bend then coat
+  param length = 240 mm in 100..600 mm "Długość"
+  param leg = 40 mm in 30..60 mm "Ramię"
+  param thick = 5 mm in 3..6 mm "Grubość"
+  param count: count = 3 in 2..6 "Śruby na ramię"
+
+  // Kątownik walcowany 40 × 40 × 5. Ramiona przylegają do płaszczyzn X = 0 i Z = 0.
+  sketch section on xz { outline = polygon([[0, 0], [leg, 0], [leg, -thick], [thick, -thick], [thick, -leg], [0, -leg]]) }
+  bar = extrude(section, length, both: true)
+  // Śruby M6 na wylot przez płytę; w blat dębowy wkręty 6 × 30.
+  top_holes = hole(bar.top, at: row(from: [leg * 0.6, -length / 2 + 40 mm], to: [leg * 0.6, length / 2 - 40 mm], count: count), d: 6.5 mm)
+  side_holes = hole(bar.left, at: row(from: [-length / 2 + 25 mm, -leg * 0.6], to: [length / 2 - 25 mm, -leg * 0.6], count: count), d: 6.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

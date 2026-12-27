@@ -8,6 +8,7 @@ assembly "Biurko i półki, opcja 6" {
   param side_t = 30 mm in 18..40 mm "Biurko: grubość boków"
   param shelf_z = 1100 mm in 1000..1300 mm "Spód najniższej półki"
   param shelf_step = 350 mm in 300..380 mm "Rozstaw półek"
+  param rail_h = 260 mm in 150..280 mm "Biurko: wysokość trawersu"
   let desk_d = 700 mm
   let under = desk_h - top_t
   // Układ jak w Onshape: początek w narożniku SW pokoju, X na wschód, Y na północ, Z w górę.
@@ -49,9 +50,24 @@ assembly "Biurko i półki, opcja 6" {
   frame at_side_e = place(origin: [desk_x1 - side_t, room_d - desk_d + 20 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
   joint put_side_e = fixed(at_side_e, side_e.seat, same_way: true)
   // Trawers usztywnia biurko na boki.
-  use rail = part("panel.part", length: desk_len - 2 * side_t, depth: 150 mm, thick: 18 mm)
-  frame at_rail = place(origin: [desk_x0 + side_t, room_d - 40 mm, under - 150 mm], z: [0, -1, 0], x: [1, 0, 0])
+  // why: 260 zamiast 150 daje większe ramię śrubom, a kończy się nad grzejnikiem (400).
+  use rail = part("panel.part", length: desk_len - 2 * side_t, depth: rail_h, thick: 18 mm)
+  frame at_rail = place(origin: [desk_x0 + side_t, room_d - 40 mm, under - rail_h], z: [0, -1, 0], x: [1, 0, 0])
   joint put_rail = fixed(at_rail, rail.seat, same_way: true)
+
+  // Stalowe kątowniki: blat z bokami i trawers z bokami, na śruby M6 przelotowe.
+  use angle_top_w = part("angle.part", length: 500 mm, count: 4)
+  frame at_angle_top_w = place(origin: [desk_x0 + side_t, room_d - 360 mm, under], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_angle_top_w = fixed(at_angle_top_w, angle_top_w.seat, same_way: true)
+  use angle_top_e = part("angle.part", length: 500 mm, count: 4)
+  frame at_angle_top_e = place(origin: [desk_x1 - side_t, room_d - 360 mm, under], z: [0, 0, 1], x: [-1, 0, 0])
+  joint put_angle_top_e = fixed(at_angle_top_e, angle_top_e.seat, same_way: true)
+  use angle_rail_w = part("angle.part", length: rail_h - 20 mm)
+  frame at_angle_rail_w = place(origin: [desk_x0 + side_t, room_d - 58 mm, under - rail_h / 2], z: [0, 1, 0], x: [1, 0, 0])
+  joint put_angle_rail_w = fixed(at_angle_rail_w, angle_rail_w.seat, same_way: true)
+  use angle_rail_e = part("angle.part", length: rail_h - 20 mm)
+  frame at_angle_rail_e = place(origin: [desk_x1 - side_t, room_d - 58 mm, under - rail_h / 2], z: [0, 1, 0], x: [-1, 0, 0])
+  joint put_angle_rail_e = fixed(at_angle_rail_e, angle_rail_e.seat, same_way: true)
 
   // Cztery proste półki na ścianie E.
   use level1 = assembly("shelf_level.asm", end: wall_len)

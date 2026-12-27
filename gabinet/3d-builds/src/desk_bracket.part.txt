@@ -11,7 +11,8 @@ part "Wspornik blatu" {
   param tube = 40 mm in 30..50 mm "Profil ramienia"
   param wall = 4 mm in 2..5 mm "Ścianka profilu"
   param strut_reach = 300 mm in 200..450 mm "Zasięg zastrzału"
-  param anchor_d = 11 mm in 9..14 mm "Otwory kotew"
+  param anchor_d = 12 mm in 10..14 mm "Otwory kotew M10"
+  param anchor_low = 215 mm in 150..230 mm "Dolne kotwy pod blatem"
 
   // Płyta na ścianie. Ściana to płaszczyzna X = 0, spód blatu to Z = 0.
   sketch plate_plan on yz { outline = rect(plate_w, drop, center: [0, -drop / 2], corner: 6 mm) }
@@ -29,8 +30,9 @@ part "Wspornik blatu" {
   // Wnętrze profilu ramienia, z przodu zaślepione.
   sketch bore_plan on xz { outline = rect(reach - plate_t - wall, tube - 2 * wall, center: [-plate_t - (reach - plate_t - wall) / 2, -tube / 2]) }
   bore = cut(bore_plan, depth: tube - 2 * wall, both: true)
-  // Cztery otwory na kotwy, po bokach ramienia i zastrzału.
-  anchors = hole(plate.left, at: grid(center: [0, -drop / 2], count: [2, 2], step: [plate_w - 30 mm, drop - 50 mm]), d: anchor_d)
+  // Cztery otwory na kotwy chemiczne M10 z podkładkami.
+  // why: dolne otwory są 487 nad podłogą, powyżej strefy przewodów między gniazdkami (do ok. 450).
+  anchors = hole(plate.left, at: grid(center: [0, -(anchor_low + 25 mm) / 2], count: [2, 2], step: [plate_w - 30 mm, anchor_low - 25 mm]), d: anchor_d)
   // Wkręty do blatu wchodzą od spodu; większy otwór w dolnej ściance wpuszcza łeb.
   top_screws = hole(arm.bottom, at: [[-reach + 40 mm, 0], [-reach + 220 mm, 0], [-110 mm, 0]], d: 5.5 mm, counterbore_d: 11 mm, counterbore_depth: wall)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

@@ -7,6 +7,7 @@ Parametryczny model blatu ściennego, biurka dostawianego, półek i wsporników
 | `biurko-i-polki.step` | całość (import do Onshape, Fusion, FreeCAD) |
 | `wspornik-blatu.step` | wspornik blatu ściennego, 4 szt., dla ślusarza |
 | `katownik-polki.step` | kątownik półki, 16 szt., dla ślusarza |
+| `katownik-biurka.step` | kątownik trawers–bok biurka, 2 szt. (blat–bok: ten sam profil, 500 mm) |
 | `src/` | źródła modelu (Partdown), testy i scena „Try it” |
 
 ## Co jest w modelu
@@ -24,9 +25,10 @@ Test wytrzymałości (stal S235, granica plastyczności 235 MPa, wymagany wspó�
 
 To szacunki dla pojedynczej części pod stałym obciążeniem. **Nie obejmują kotew, spawów ani ściany.** Przed wykonaniem projekt powinna sprawdzić osoba z uprawnieniami.
 
-## Uwagi z przeglądu bezpieczeństwa (jeszcze niewprowadzone do modelu)
-1. **Dolne otwory wsporników blatu** wypadają na 327 mm nad podłogą, w strefie, w której zwykle biegną poziome przewody między gniazdkami. Propozycja: przenieść je na ok. 480 mm lub wyżej. Wiercić po wyłączeniu obwodu i sprawdzeniu detektorem.
-2. **Kotwy blatu**: ok. 0,9–1,0 kN wyrywania na każdą górną kotwę. DuoPower 10×50 to za mało. Propozycja: kotwy chemiczne M10 z podkładkami, dobrane po próbnym otworze (w pustaku z tuleją siatkową, w betonie komórkowym system z odpowiednim dopuszczeniem).
-3. **Otwory a śruby**: otwory Ø11 i Ø9 pasują do kotew M10 i M8 z podkładką. Łby wkrętów 6×70 i 5×50 mogą przez nie przejść.
-4. **Biurko dostawiane** może się składać na boki: połączenia boków z blatem i trawersem nie są jeszcze określone. Propozycja: stalowe kątowniki i konfirmaty albo gotowe biurko.
-5. Najwyższa półka (2150) tylko na lekkie rzeczy. Sięgać ze stołka, nie z blatu.
+## Zmiany po przeglądzie bezpieczeństwa (2026-12-27)
+1. **Otwory wsporników blatu** przeniesione z 327 na 487 mm nad podłogą, powyżej typowej strefy poziomych przewodów. Nadal trzeba użyć detektora i wyłączyć obwód przed wierceniem.
+2. **Kotwy blatu:** otwory Ø12 pod kotwy chemiczne M10 z podkładkami (ok. 0,9–1,0 kN wyrywania na górną kotwę). System dobrać po próbnym otworze: w pustaku z tuleją siatkową, w betonie komórkowym z odpowiednim dopuszczeniem.
+3. **Kotwy półek:** otwory Ø9 pod kotwy M8 z podkładkami, nie pod wkręty 5×50.
+4. **Biurko dostawiane:** trawers wyższy (260 zamiast 150 mm) i cztery stalowe kątowniki 40×40×5 na śruby M6 przelotowe. Test pchnięcia bokiem 300 N: współczynnik kątownika 2,13 przy wymaganym 2.
+
+Nadal ważne: najwyższa półka (2150) tylko na lekkie rzeczy, sięgać ze stołka, nie z blatu. Kotew, spawów, śrub ani ściany nie sprawdza żaden test.
