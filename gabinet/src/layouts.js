@@ -58,13 +58,13 @@ const sofaBed = (id, label, closed, open, extra = {}) => [
 ];
 
 // wspólne dla wszystkich układów: blat ścienny na wspornikach przy ścianie E (jak półka) + prostopadłe biurko dostawiane pod oknem,
-// półki L na kątownikach, kontener z szufladami na kółkach pod blatem ściennym
+// proste półki na kątownikach (tylko ściana E, 2026-12-27), kontener z szufladami na kółkach pod blatem ściennym
 const workzone = () => [
   desk('dm', 'Biurko dostawiane 200×70 pod oknem (na wymiar, prostopadle do blatu ściennego)', 0.737, 0.0, 2.00, 0.70, { panels: ['W', 'E'], monitor: { x: 1.60 } }),
   desk('dr', 'Blat ścienny 155×70 przy ścianie E – na 4 wspornikach, bez nóg (jak półka)', 2.74, 0.0, 0.70, 1.55, { panels: [], wallBrackets: 'E', pad: true }),
   { id: 'szu1', type: 'drawers', label: 'Kontener z szufladami na kółkach 43×58×60 pod blatem ściennym (przybory, papier A3)', x: 2.84, y: 0.95, w: 0.58, d: 0.43, h: 0.60, z0: 0.0, color: C.white, underDesk: true },
-  { id: 'lsh', type: 'lshelf', label: 'Półki w kształcie L na kątownikach (dokumenty + drukarka), skrócone, żeby zostawić miejsce na obrazki przy oknie', arms: [{ x: 3.00, y: 0.0, w: 0.44, d: 0.32 }, { x: 3.12, y: 0.32, w: 0.32, d: 1.23 }], z0: 1.10, h: 1.05, shelves: 4, printerShelf: true, color: C.white, docs: true },
-  { id: 'prn', type: 'printer', label: 'Drukarka 42×32×20 na półce', x: 3.01, y: 0.0, w: 0.42, d: 0.32, h: 0.20, z0: 1.12, color: 0x3a3d42, onShelf: true },
+  { id: 'lsh', type: 'lshelf', label: 'Proste półki 155×32 na kątownikach przy ścianie E (dokumenty + drukarka)', arms: [{ x: 3.12, y: 0.0, w: 0.32, d: 1.55 }], z0: 1.10, h: 1.05, shelves: 4, printerShelf: true, color: C.white, docs: true },
+  { id: 'prn', type: 'printer', label: 'Drukarka 42×32×20 na półce', x: 3.12, y: 0.08, w: 0.32, d: 0.42, h: 0.20, z0: 1.12, color: 0x3a3d42, onShelf: true },
   chair('c1', 1.45, 0.80),
   plantItem(),
   picture('pnl', 'N', 0.36, 0.40, 0.50, 1.30, 0),      // obrazek na lewo od okna (nad monsterą)
@@ -395,7 +395,7 @@ export function analyze(layout) {
   res.outlets = OUTLETS.map(o => ({ id: o.id, status: outletStatus(layout, o) }));
   // dokumenty
   let docs = 0;
-  for (const it of layout.items) if (it.docs) { if (it.type === 'lshelf') { const [A, B] = it.arms; docs += Math.floor(Math.max(A.w, A.d) / 0.08) * (it.shelves - (it.printerShelf ? 1 : 0)) + Math.floor(Math.max(B.w, B.d) / 0.08) * it.shelves; } else docs += Math.floor(Math.max(it.w, it.d) / 0.08) * (it.shelves - (it.printerShelf ? 1 : 0)); }
+  for (const it of layout.items) if (it.docs) { if (it.type === 'lshelf' && it.arms.length === 1) { const A = it.arms[0]; docs += Math.floor(A.d / 0.08) * it.shelves - (it.printerShelf ? Math.ceil(0.55 / 0.08) : 0); } else if (it.type === 'lshelf') { const [A, B] = it.arms; docs += Math.floor(Math.max(A.w, A.d) / 0.08) * (it.shelves - (it.printerShelf ? 1 : 0)) + Math.floor(Math.max(B.w, B.d) / 0.08) * it.shelves; } else docs += Math.floor(Math.max(it.w, it.d) / 0.08) * (it.shelves - (it.printerShelf ? 1 : 0)); }
   res.docs = docs;
   return res;
 }

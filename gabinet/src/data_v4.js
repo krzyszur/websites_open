@@ -51,7 +51,7 @@ function applyDeskVariant(L, variant) {
   return { ...L, items };
 }
 
-const LAYOUTS_V4 = [
+export const LAYOUTS_V4 = [
   // ===== ROZKŁADANA SOFA (kanapa z funkcją spania, jak na zdjęciu) =====
   {
     id: 1, bedType: 'sofa',

@@ -1,8 +1,10 @@
 # Gabinet – opcja 6 w Onshape (biurko + półki)
 
-Skrypt [`gabinet_opcja6.fs`](gabinet_opcja6.fs) (FeatureScript) buduje w Onshape bryły do przygotowania rysunków dla wykonawców biurka i półek. Układ to **opcja 6** z planera (wersja 5): łóżko stałe 140×200 przy ścianie zachodniej, wezgłowie na południu, biurko z dwóch części (blat ścienny przy ścianie E i biurko dostawiane pod oknem), półki w narożniku NE.
+Skrypt [`gabinet_opcja6.fs`](gabinet_opcja6.fs) (FeatureScript) buduje w Onshape bryły do przygotowania rysunków dla wykonawców biurka i półek. Układ to **opcja 6** z planera (wersja 5): łóżko stałe 140×200 przy ścianie zachodniej, wezgłowie na południu, biurko z dwóch części (blat ścienny przy ścianie E i biurko dostawiane pod oknem), proste półki na ścianie E.
 
-**Zmiana względem planera (2026-12-07):** półki to **proste deski na kątownikach**, nie deski w kształcie litery L. Na każdym poziomie są dwie deski: krótka na ścianie N wchodzi w narożnik, długa na ścianie E zaczyna się za nią (szczelina 2 mm).
+**Półki (2026-12-27):** jedna **prosta deska 1550 × 320 × 25 na poziom, tylko na ścianie E**. Bez półki na ścianie N i bez kształtu litery L. Planer 3D pokazuje to samo.
+
+**Wsporniki (2026-12-27):** płaskowniki 40×6 (blat) i 30×4 (półki) okazały się w teście za słabe. Obowiązują mocniejsze kształty z [`../3d-builds/`](../3d-builds/), gdzie są też pliki STEP dla ślusarza i uwagi bezpieczeństwa. Skrypt poniżej pokazuje je w uproszczeniu.
 
 **Zmiana biurka (2026-12-07):** zamiast jednego blatu L biurko składa się z dwóch niezależnych części:
 1. **Blat ścienny przy ścianie E** (1550 × 700 × 38), montowany jak półka: bez nóg, na 4 wspornikach stalowych na ścianie E, a północny koniec opiera się na listwie nośnej we wnęce okna (tam jest mur). Pod nim zostaje wolne miejsce na kontener z szufladami na kółkach.
@@ -22,9 +24,9 @@ Skryptu nie uruchamiałem w Onshape, bo w tej sesji nie miałem do niego dostęp
 | Prefiks | Co to jest |
 |---|---|
 | `BIU-` | biurko, do wykonania (blat ścienny, listwa nośna, blat i boki biurka dostawianego) |
-| `WSP-` | wsporniki blatu ściennego, do kupienia lub u ślusarza (model: płaskownik 40×6, ramię 300 × głębokość−60) |
+| `WSP-` | wsporniki blatu ściennego, od ślusarza (skrypt: uproszczone, płyta 100×10×400 + ramię 40×40; dokładnie w `../3d-builds/wspornik-blatu.step`) |
 | `POL-` | półki, do wykonania (deski) |
-| `KAT-` | kątowniki półek, do kupienia (model: płaskownik 30×4, ramię 200 × głębokość−30) |
+| `KAT-` | kątowniki półek, od ślusarza (skrypt: uproszczone, płaskownik 60×5 bez żebra; dokładnie w `../3d-builds/katownik-polki.step`) |
 | `REF-` | pokój i pozostałe meble, tylko jako odniesienie |
 
 Układ współrzędnych części (mm): początek w narożniku SW na poziomie podłogi, X na wschód, Y na północ (okno przy Y = 3580), Z w górę.
@@ -40,24 +42,23 @@ Układ współrzędnych części (mm): początek w narożniku SW na poziomie pod
 | Grubość boku biurka | 30 mm | jak w planerze |
 | Poziomy półek | 4 | spód najniższej na 1100 mm, rozstaw 350 mm → 1100 / 1450 / 1800 / 2150 |
 | Grubość / głębokość półki | 25 / 320 mm | |
-| Długość półki N | 440 mm | w wersji 5 skrócona, żeby zostawić miejsce na obrazek przy oknie |
-| Maks. rozstaw kątowników | 450 mm | wychodzą 2 kątowniki pod deską N i 4 pod deską E (co ok. 356 mm) |
+| Maks. rozstaw kątowników | 450 mm | wychodzą 4 kątowniki na półkę: 80 / 490 / 980 / 1470 mm od ściany N, poza pionem gniazdka G3 |
 
 ## Lista formatek (wartości domyślne)
 Plik [`lista-formatek.csv`](lista-formatek.csv). Skrót:
 
 | Element | Wymiar [mm] | Szt. | Obrzeże |
 |---|---|---|---|
-| Półka N | 440 × 320 × 25 | 4 | front + bok widoczny (od strony okna) |
-| Półka E | 1228 × 320 × 25 | 4 | front + koniec południowy |
+| Półka E (prosta) | 1550 × 320 × 25 | 4 | front + koniec południowy |
 | Blat ścienny | 1550 × 700 × 38 | 1 | front (zachodni) + koniec S |
 | Listwa nośna N (wnęka) | 680 × 40 × 20 | 1 | – |
 | Blat biurka dostawianego | 2000 × 700 × 38 | 1 | front + bok W |
 | Boki W i E biurka dostawianego | 660 × 702 × 30 | 2 | widoczne krawędzie |
 | Trawers tylny | 1940 × 150 × 18 | 1 | – |
-| Wspornik blatu 300 × 640, płaskownik 40×6 | – | 4 | stal malowana proszkowo |
+| Wspornik blatu wg `../3d-builds/` | – | 4 | stal malowana proszkowo |
+| Kątownik półki wg `../3d-builds/` | – | 16 | stal malowana proszkowo |
 
-Wymiary „na styk do ściany” (1550, 1228 itd.) przed zamówieniem trzeba potwierdzić pomiarem na miejscu. Ściany rzadko są proste i pod kątem prostym: zmierz w 2–3 miejscach i odejmij 3–5 mm luzu albo zamów z naddatkiem do dopasowania.
+Wymiary „na styk do ściany” (1550 itd.) przed zamówieniem trzeba potwierdzić pomiarem na miejscu. Ściany rzadko są proste i pod kątem prostym: zmierz w 2–3 miejscach i odejmij 3–5 mm luzu albo zamów z naddatkiem do dopasowania.
 
 ## Półki: zamówić gotowe czy stolarz?
 Proste deski można **zamówić online jako formatki na wymiar z okleiną**, bez stolarza. Wpisujesz wymiary, wybierasz dekor i krawędzie do oklejenia, termin to zwykle kilka dni.
@@ -72,20 +73,20 @@ Proste deski można **zamówić online jako formatki na wymiar z okleiną**, bez
 **Materiał półek:** płyta laminowana 25 mm (albo sklejka lub MDF 18 mm) z obrzeżem ABS 2 mm na froncie. Szacunek ugięcia dla płyty wiórowej 18 mm, rozpiętości 42 cm i 25 kg/m segregatorów daje ok. 0,3 mm (z pełzaniem ok. 0,6 mm), więc przy tym rozstawie kątowników deska się nie ugnie. 25 mm daje zapas i lepiej trzyma wkręty od spodu.
 
 ## Montaż, żeby wyglądało estetycznie
-- **Kątowniki z płaskownika stalowego 4–5 mm** (styl „loft”), malowane proszkowo na biało (znikają na białej ścianie) albo na czarno (świadomy akcent). Ramię poziome 280–300 mm przy półce 320 mm. Przykłady: [Leroy Merlin 4 mm, 290 mm](https://www.leroymerlin.pl/produkty/zestaw-2-wspornikow-polkowych-290-mm-wytrzymale-wsporniki-polkowe-wsporniki-polkowe-montowane-na-scianie-wytrzymale-wsporniki-polkowe-ze-srubami-98359626.html), [OBI 30 cm](https://www.obi.pl/p/7245905/wspornik-do-polki-30-cm-czarny-garderoba-metalowa). Nośności na sztukę producenci zwykle nie podają, więc zapytaj sprzedawcę.
+- **Kątowniki z płaskownika 60×5 z żebrem 5 mm** (styl „loft”) od ślusarza, malowane proszkowo na biało albo na czarno. Gotowe kątowniki z marketu bez żebra gną się pod segregatorami, chyba że sprzedawca poda wystarczającą nośność.
 - Wszystkie kątowniki **w tych samych pionach na 4 poziomach**. Linie wyznacz raz laserem albo poziomicą, a skrypt już je wyrównuje.
-- Deskę przykręć **od spodu** wkrętami 3,5×16–20 (krótszymi niż grubość deski), po 2 na kątownik. Z góry nie widać żadnych łbów.
-- **Kołki:** Fischer DuoPower 8×40 z wkrętem 5×50, po 2 na kątownik. Przy grubym tynku weź 8×65. W ścianie z dziurawej cegły lepsza jest kotwa chemiczna. Najpierw zrób próbny otwór, żeby poznać materiał ściany.
+- Deskę przykręć **od spodu** wkrętami 3,5×16–20 (krótszymi niż grubość deski), po 4 na kątownik. Z góry nie widać żadnych łbów.
+- **Kotwy:** po 3 na kątownik (2 u góry, 1 na dole). Otwory Ø9 są pod kotwy M8 z podkładką. Rodzaj kotwy dobierz po próbnym otworze, bo kołki 8×40 mają mały zapas w cegle dziurawce, a w betonie komórkowym są za słabe.
 - Przed wierceniem sprawdź detektorem przewody i rury. Uważaj szczególnie nad gniazdkami G2 (ściana N) i G3 (ściana E), które są w tym narożniku.
-- Na styku desek w narożniku zostaw szczelinę 2–3 mm. Poziomuj każdy poziom osobno, od najniższego.
+- Przy ścianie N zostaw 2–3 mm luzu. Poziomuj każdy poziom osobno, od najniższego.
 - Kątowniki ukryte (półka „wisząca”) odradzam przy głębokości 32 cm z segregatorami i drukarką. Wymagają deski ok. 40 mm, a lekkie wsporniki z marketów nie podają nośności.
 - Ciągły kątownik aluminiowy pod półką ([np. 40×40×4](https://www.leroymerlin.pl/produkty/katownik-aluminiowy-szczotkowany-40x40x4mm-40cm-alu-ciecie-na-wymiar-98704988.html)) to rezerwowy wariant: daje czystą linię, ale wygląda jak listwa.
 
 Ceny i nośności podane wyżej trzeba potwierdzić u sprzedawcy, bo w źródłach często ich brakowało.
 
 ## Blat ścienny: montaż
-- Blat wisi na wspornikach jak półka, ale jest dużo głębszy (700 mm) i ludzie się o niego opierają. Dlatego wsporniki są mocniejsze niż pod półkami: **płaskownik 40×6** (albo gotowe wsporniki do blatów 600 mm), ramię pionowe 300 mm, ramię poziome ok. 640 mm. Wsporniki ze spawanym zastrzałem (trójkąt) są sztywniejsze, ale bardziej widać je pod blatem.
-- 4 wsporniki co ok. 460 mm, każdy na **3 kołkach** (np. DuoPower 10×50 z wkrętem 6×70). W ścianie z dziurawej cegły kotwa chemiczna. Najpierw próbny otwór.
+- Blat wisi na wspornikach, jest głęboki (700 mm) i ludzie się o niego opierają. Dlatego wsporniki są spawane: płyta 100×10×400, ramię z profilu 40×40×4 i zastrzał do 300 mm od ściany, który zostawia miejsce na kolana.
+- 4 wsporniki co ok. 463 mm, każdy na **4 kotwach**. Zalecane kotwy chemiczne M10 z podkładkami, dobrane po próbnym otworze. DuoPower 10×50 to za mało (ok. 0,9–1,0 kN wyrywania na górną kotwę). Dolne otwory są teraz na 327 mm nad podłogą, w strefie przewodów: przed zamówieniem trzeba zdecydować o ich przeniesieniu wyżej.
 - Wsporniki ustawione tak, żeby nie wiercić nad gniazdkiem G3 (ściana E, 348–433 mm od ściany N): przewód zwykle biegnie pionowo nad gniazdkiem. Sprawdź detektorem.
 - Północny koniec blatu leży na listwie nośnej przykręconej do ściany N we wnęce okna (mur od x = 2553 do narożnika). Blat przykręcony do listwy i wsporników od spodu.
 - Biurko dostawiane **nie jest** przykręcone do blatu ściennego. Wypoziomuj je stopkami na tę samą wysokość (740 mm) i dosuń ze szczeliną ok. 3 mm. Jeśli ma się nie przesuwać, wystarczą 2 łączniki pod blatem (np. płytki stalowe na wkręty), które da się odkręcić.

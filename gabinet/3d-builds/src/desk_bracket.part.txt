@@ -1,0 +1,37 @@
+partdown 3
+part "Wspornik blatu" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa, ultimate: 360 MPa)
+  color "#4a4d50"
+  made by saw then drill then weld then coat
+  or made by laser then weld then coat
+  param reach = 640 mm in 400..740 mm "Wysięg ramienia"
+  param drop = 400 mm in 250..500 mm "Wysokość płyty ściennej"
+  param plate_w = 100 mm in 80..140 mm "Szerokość płyty ściennej"
+  param plate_t = 10 mm in 6..12 mm "Grubość płyty ściennej"
+  param tube = 40 mm in 30..50 mm "Profil ramienia"
+  param wall = 4 mm in 2..5 mm "Ścianka profilu"
+  param strut_reach = 300 mm in 200..450 mm "Zasięg zastrzału"
+  param anchor_d = 11 mm in 9..14 mm "Otwory kotew"
+
+  // Płyta na ścianie. Ściana to płaszczyzna X = 0, spód blatu to Z = 0.
+  sketch plate_plan on yz { outline = rect(plate_w, drop, center: [0, -drop / 2], corner: 6 mm) }
+  plate = extrude(plate_plan, plate_t, down: true)
+  // Zastrzał podpiera ramię blisko ściany, więc zostawia miejsce na kolana.
+  // why: bez zastrzału płyta ścienna gnie się pod ramieniem.
+  sketch strut_plan on xz { outline = stroke([[plate_t, -drop + 45 mm], [-strut_reach, -tube / 2]], width: 30 mm) }
+  strut = extrude(strut_plan, tube, both: true)
+  // Dół zastrzału ścięty równo z płytą.
+  strut_trim = cut(above: yz(0))
+  // Ramię z profilu zamkniętego 40 × 40 × 4 pod blatem.
+  // why: płaskownik 40 × 6 gnie się trwale przy oparciu się o blat.
+  sketch arm_plan on xz { outline = rect(reach, tube, center: [-reach / 2, -tube / 2]) }
+  arm = extrude(arm_plan, tube, both: true)
+  // Wnętrze profilu ramienia, z przodu zaślepione.
+  sketch bore_plan on xz { outline = rect(reach - plate_t - wall, tube - 2 * wall, center: [-plate_t - (reach - plate_t - wall) / 2, -tube / 2]) }
+  bore = cut(bore_plan, depth: tube - 2 * wall, both: true)
+  // Cztery otwory na kotwy, po bokach ramienia i zastrzału.
+  anchors = hole(plate.left, at: grid(center: [0, -drop / 2], count: [2, 2], step: [plate_w - 30 mm, drop - 50 mm]), d: anchor_d)
+  // Wkręty do blatu wchodzą od spodu; większy otwór w dolnej ściance wpuszcza łeb.
+  top_screws = hole(arm.bottom, at: [[-reach + 40 mm, 0], [-reach + 220 mm, 0], [-110 mm, 0]], d: 5.5 mm, counterbore_d: 11 mm, counterbore_depth: wall)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

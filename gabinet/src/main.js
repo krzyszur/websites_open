@@ -343,7 +343,25 @@ function sofaUnit(it, g, open) {
   inner.rotation.y = wallRot[back]; g.add(inner); g.position.set(it.x + it.w / 2, 0, it.y + it.d / 2);
 }
 
+// prosta półka na ścianie E: kątowniki z żebrem jak w modelu 3D Builds (3d-builds/)
+function straightShelfUnit(it, g) {
+  const A = it.arms[0]; const th = 0.025; const xw = A.x + A.w; const steel = 0x4a4d50;
+  let seed = 41; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < it.shelves; i++) {
+    const z = it.z0 + i * 0.35;
+    pbox(A.x, xw, A.y, A.y + A.d, z, z + th, it.color, g);
+    for (const by of [0.08, 0.49, (0.49 + A.d - 0.08) / 2, A.d - 0.08].map(v => A.y + v)) {
+      pbox(xw - 0.005, xw, by - 0.03, by + 0.03, z - 0.20, z, steel, g, { noEdge: true });
+      pbox(A.x + 0.03, xw, by - 0.03, by + 0.03, z - 0.005, z, steel, g, { noEdge: true });
+      for (let k = 0; k < 6; k++) pbox(xw - (k + 1) * 0.045, xw - k * 0.045, by - 0.0025, by + 0.0025, z - 0.11 + k * 0.017, z, steel, g, { noEdge: true });
+    }
+    const from = it.printerShelf && i === 0 ? 0.55 : 0.03;
+    for (let y = A.y + from; y < A.y + A.d - 0.07; y += 0.07) { if (rnd() < 0.1) continue; pbox(A.x + 0.02, xw - 0.02, y, y + 0.066, z + th, z + th + 0.31, pal[Math.floor(rnd() * pal.length)], g, { noEdge: true }); }
+  }
+}
+
 function lshelfUnit(it, g) {
+  if (it.arms.length === 1) return straightShelfUnit(it, g);
   const [A, B] = it.arms; const n = it.shelves; const th = 0.025; const stepZ = 0.35;
   let seed = 41; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < n; i++) {

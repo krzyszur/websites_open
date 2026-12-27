@@ -7,14 +7,14 @@ import(path : "onshape/std/common.fs", version : "2796.0");
 // Gabinet Leśmiana – układ „opcja 6” (wersja 5 planera):
 //   łóżko stałe 140×200 przy ścianie zachodniej (wezgłowie na południu),
 //   biurko = blat ścienny na wspornikach przy ścianie E (jak półka) + prostopadłe biurko dostawiane pod oknem,
-//   proste półki na kątownikach w narożniku NE.
+//   proste półki na kątownikach, tylko na ścianie E.
 //
 // Układ współrzędnych części (mm): początek = narożnik SW na poziomie podłogi,
 //   X → wschód (0..3440), Y → północ (0..3580, ściana z oknem przy Y = 3580), Z ↑ (sufit 2833).
 // Wewnątrz skryptu współrzędne podaje się jak w planerze: x od ściany W, y od ściany N (na południe).
 //
 // Nazwy części:  BIU-…  biurko (do wykonania),  POL-…  półki (do wykonania),
-//                KAT-…  kątowniki półek (zakup),  WSP-… wsporniki blatu ściennego (zakup),
+//                KAT-…  kątowniki półek (ślusarz),  WSP-… wsporniki blatu ściennego (ślusarz),
 //                REF-…  pokój i meble (tylko odniesienie, nie do wykonania).
 // Źródło wymiarów: krzyszur/websites_open, gabinet/src/layouts.js (ROOM, workzone(), układ id 6).
 // =====================================================================================
@@ -33,7 +33,6 @@ const SHELF_T = { (millimeter) : [12, 25, 50] } as LengthBoundSpec;
 const SHELF_D = { (millimeter) : [150, 320, 450] } as LengthBoundSpec;
 const SHELF_Z = { (millimeter) : [800, 1100, 2400] } as LengthBoundSpec;
 const SHELF_PITCH = { (millimeter) : [200, 350, 600] } as LengthBoundSpec;
-const N_LEN = { (millimeter) : [200, 440, 840] } as LengthBoundSpec;
 const SPACING = { (millimeter) : [200, 450, 900] } as LengthBoundSpec;
 const LEVELS = { (unitless) : [1, 4, 8] } as IntegerBoundSpec;
 const WALL_LEN = { (millimeter) : [800, 1550, 1800] } as LengthBoundSpec;
@@ -48,7 +47,7 @@ const RH = 2833;   // wysokość
 const DESK_TOP = 740;
 
 annotation { "Feature Type Name" : "Gabinet – opcja 6 (biurko + półki)",
-             "Feature Type Description" : "Blat ścienny na wspornikach + biurko dostawiane oraz proste półki na kątownikach w narożniku NE, z pokojem i meblami jako odniesienie." }
+             "Feature Type Description" : "Blat ścienny na wspornikach + biurko dostawiane oraz proste półki na kątownikach na ścianie E, z pokojem i meblami jako odniesienie." }
 export const gabinetOpcja6 = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -88,9 +87,6 @@ export const gabinetOpcja6 = defineFeature(function(context is Context, id is Id
         annotation { "Name" : "Głębokość półki" }
         isLength(definition.shelfD, SHELF_D);
 
-        annotation { "Name" : "Długość półki na ścianie N (od narożnika)" }
-        isLength(definition.nLen, N_LEN);
-
         annotation { "Name" : "Maks. rozstaw kątowników" }
         isLength(definition.maxSpacing, SPACING);
 
@@ -108,7 +104,6 @@ export const gabinetOpcja6 = defineFeature(function(context is Context, id is Id
         const sD = round(definition.shelfD / millimeter);
         const z0 = round(definition.shelfZ0 / millimeter);
         const pitch = round(definition.shelfPitch / millimeter);
-        const nLen = round(definition.nLen / millimeter);
         const maxSp = round(definition.maxSpacing / millimeter);
         const topZ0 = DESK_TOP - topT;
 
@@ -151,22 +146,14 @@ export const gabinetOpcja6 = defineFeature(function(context is Context, id is Id
         if (definition.showFurniture)
             plk(context, id, n, "REF-Kontener na kółkach 430×580×600 (zakup)", RW - 600, RW - 20, wLen - 600, wLen - 170, 0, 600, color(0.95, 0.94, 0.91, 0.6));
 
-        // ---------------- PÓŁKI (proste deski) ----------------
-        // deska N wchodzi w narożnik NE, deska E zaczyna się za nią ze szczeliną 2 mm
-        const gap = 2;
-        const eY0 = sD + gap;
-        const eY1 = wLen;                    // jak w planerze: do końca blatu ściennego
-        const nX0 = RW - nLen;
-        const nBr = brackets(nX0, RW, maxSp);
-        const eBr = brackets(eY0, eY1, maxSp);
+        // ---------------- PÓŁKI (proste deski, tylko ściana E) ----------------
+        // kątowniki omijają pion nad gniazdkiem G3 (348–433 mm od ściany N)
+        const eBr = concatenateArrays([[80], brackets(410, wLen, maxSp + 40)]);
         for (var i = 0; i < definition.levels; i += 1)
         {
             const zb = z0 + i * pitch;       // spód półki
             const lv = toString(i + 1);
-            plk(context, id, n, "POL-N" ~ lv ~ " Półka ściana N " ~ dims(nLen, sD, sT), nX0, RW, 0, sD, zb, zb + sT, WHITE);
-            plk(context, id, n, "POL-E" ~ lv ~ " Półka ściana E " ~ dims(eY1 - eY0, sD, sT), RW - sD, RW, eY0, eY1, zb, zb + sT, WHITE);
-            for (var k = 0; k < size(nBr); k += 1)
-                bracket(context, id, n, "KAT-N" ~ lv ~ "." ~ toString(k + 1), "N", nBr[k], zb, sD, STEEL);
+            plk(context, id, n, "POL-E" ~ lv ~ " Półka ściana E " ~ dims(wLen, sD, sT), RW - sD, RW, 0, wLen, zb, zb + sT, WHITE);
             for (var k = 0; k < size(eBr); k += 1)
                 bracket(context, id, n, "KAT-E" ~ lv ~ "." ~ toString(k + 1), "E", eBr[k], zb, sD, STEEL);
         }
@@ -204,7 +191,7 @@ export const gabinetOpcja6 = defineFeature(function(context is Context, id is Id
             plk(context, id, n, "REF-Szafka nocna 40×40×55", 1420, 1820, 3130, 3530, 0, 550, FURN);
             plk(context, id, n, "REF-Komoda 75×40×85 przy słupie", 2235, 2635, 1650, 2400, 0, 850, FURN);
             plk(context, id, n, "REF-Monstera Ø42 (obrys)", 90, 510, 90, 510, 0, 1200, color(0.18, 0.42, 0.23, 0.35));
-            plk(context, id, n, "REF-Drukarka 42×32×20", RW - 430, RW - 10, 0, 320, z0 + sT, z0 + sT + 200, color(0.23, 0.24, 0.26, 0.6));
+            plk(context, id, n, "REF-Drukarka 42×32×20", RW - 320, RW, 75, 495, z0 + sT, z0 + sT + 200, color(0.23, 0.24, 0.26, 0.6));
         }
     });
 
@@ -222,11 +209,12 @@ function plk(context is Context, id is Id, n is box, name is string, x0 is numbe
     setProperty(context, { "entities" : q, "propertyType" : PropertyType.APPEARANCE, "value" : col });
 }
 
-// kątownik z płaskownika 30×4: ramię pionowe 200 na ścianie + ramię poziome (głębokość półki − 30) pod półką
+// kątownik z płaskownika 60×5: ramię pionowe 200 na ścianie + ramię poziome (głębokość półki − 30) pod półką.
+// Uproszczenie: bez żebra na sztorc. Dokładny kształt: ../3d-builds/.
 function bracket(context is Context, id is Id, n is box, name is string, wall is string, c is number, zb is number, sD is number, col is Color)
 {
-    const w = 15;
-    const t = 4;
+    const w = 30;
+    const t = 5;
     const arm = sD - 30;
     if (wall == "N")
     {
@@ -240,14 +228,16 @@ function bracket(context is Context, id is Id, n is box, name is string, wall is
     }
 }
 
-// wspornik blatu ściennego z płaskownika 40×6: ramię pionowe 300 na ścianie E + ramię poziome (głębokość − 60) pod blatem
+// wspornik blatu ściennego: płyta 100×10×400 na ścianie E + ramię z profilu 40×40×4 (głębokość − 60) pod blatem.
+// Uproszczenie: ramię pełne, bez zastrzału i otworów. Dokładny kształt: ../3d-builds/.
 function deskBracket(context is Context, id is Id, n is box, name is string, c is number, zb is number, wD is number, col is Color)
 {
-    const w = 20;
-    const t = 6;
+    const w = 50;
+    const t = 10;
+    const armW = 20;
     const arm = wD - 60;
-    plk(context, id, n, name ~ " Wspornik blatu 300×" ~ toString(arm) ~ " (pion)", RW - t, RW, c - w, c + w, zb - 300, zb, col);
-    plk(context, id, n, name ~ " Wspornik blatu 300×" ~ toString(arm) ~ " (poziom)", RW - arm, RW - t, c - w, c + w, zb - t, zb, col);
+    plk(context, id, n, name ~ " Wspornik blatu 400×" ~ toString(arm) ~ " (płyta)", RW - t, RW, c - w, c + w, zb - 400, zb, col);
+    plk(context, id, n, name ~ " Wspornik blatu 400×" ~ toString(arm) ~ " (ramię)", RW - arm, RW - t, c - armW, c + armW, zb - 40, zb, col);
 }
 
 // rozmieszczenie kątowników: odsunięcie 80 mm od końców, równe odstępy nie większe niż maxSp

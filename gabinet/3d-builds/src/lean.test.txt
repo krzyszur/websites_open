@@ -1,0 +1,55 @@
+{
+ "title": "Oparcie o blat",
+ "format": "5.160",
+ "target": 2,
+ "maxDeflection": "5 mm",
+ "body": "desk_bracket4",
+ "inputs": [
+  "wall_top.depth",
+  "wall_top.mass",
+  "desk_bracket4.reach"
+ ],
+ "partMaterial": "S235 steel",
+ "madeFor": {
+  "loads": "source=d19698u62166136261;axis=z;parts=260ea,2,1 acm94,7,0 ulzp6,3,0 x60tf,16,0 yy2cf,1,0;260ea:contact=-640,0,-640,0 -50,50,-50,50 -400,0,0,0;260ea:material=Oak;wall_top.depth @ wall_top.depth:mm1:700 @ wall_top.depth=700;wall_top.mass @ wall_top.mass:g1:28854.92 @ wall_top.mass=28854.92;desk_bracket4.reach @ desk_bracket4.reach:mm1:640 @ desk_bracket4.reach=640;260ea:layout=2490000,709.1,-1026.5,907.5,19,640,100,400;making=iyvxux;weighed=914ypi,3xya6z;#=j59nxr",
+  "touches": "0=0;1=0;2=1;2:260ea=1",
+  "strength": "formed=weld;settings=1o5yncp;layers=;figures=1780105837;yield=235",
+  "answer": "source=d19698u62166136261;axis=z;solid=3936934478;strength=2506472245;up=[0,0,1];asked=1197306352;seconds=5",
+  "edges": "bggock=x -620~-620 -640~0 middle min0:-602.75 min:-640,y 0~0 -44~44 middle min0:-2.75 max0:2.75,z 0~0 0~0 near min:0 min:0|top_screws hole [0,0,-1] from [-602.75,-2.75,-4] to [-597.25,2.75,0] 0t7z-tpxp-228-lmk3-vq9w-@ok9s"
+ },
+ "partBox": [
+  [-640,-50,-400],
+  [0,50,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Kotwy",
+   "faces": [
+    "anchors hole [1,0,0] from [-10,-40.5,-30.5] to [0,-29.5,-19.5] 0t7z-c520-285-4epg-ak40-@fu9c",
+    "anchors hole [1,0,0] from [-10,29.5,-30.5] to [0,40.5,-19.5] 0t7z-kr0e-285-u54d-dizz-@37d3",
+    "anchors hole [1,0,0] from [-10,-40.5,-380.5] to [0,-29.5,-369.5] 0t7z-lbb2-285-dizz-u54d-@n4cu",
+    "anchors hole [1,0,0] from [-10,29.5,-380.5] to [0,40.5,-369.5] 0t7z-bkrc-285-ak40-4epg-@rzet"
+   ]
+  },
+  {
+   "name": "Ściana",
+   "faces": [
+    "strut_trim flat [1,0,0] from [0,-50,-400] to [0,50,0] 0t7z-lpm3-99-@cva5"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Człowiek",
+   "faces": [
+    "plate flat [0,0,1] from [-640,-44,0] to [0,44,0] 0t7z-lpm3-46-@icfm"
+   ],
+   "spot": ["-620 mm",0,0],
+   "force": [0,0,"-1000 N"],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Blat" {
+  material "Oak" (density: 700 kg/m3, modulus: 10 GPa, yield: 40 MPa, ultimate: 80 MPa)
+  color "#c9a06b"
+  made by saw then router then coat
+  or made by cnc_router then coat
+  param length = 1550 mm in 800..2020 mm "Długość"
+  param depth = 700 mm in 500..800 mm "Głębokość"
+  param thick = 38 mm in 25..60 mm "Grubość"
+
+  // Deska blatu: długość wzdłuż X, spód na Z = 0.
+  sketch plan on xy { outline = rect(length, depth, center: [length / 2, depth / 2]) }
+  board = extrude(plan, thick)
+  // Złamane krawędzie, żeby nie uwierały w przedramiona.
+  soft_edges = fillet(edges(board.top, board.sides), 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

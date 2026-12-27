@@ -1,0 +1,70 @@
+partdown 3
+assembly "Biurko i półki, opcja 6" {
+  param desk_h = 740 mm in 700..780 mm "Wysokość blatów"
+  param top_t = 38 mm in 28..50 mm "Grubość blatów"
+  param wall_len = 1550 mm in 1200..1600 mm "Blat ścienny: długość"
+  param wall_d = 700 mm in 600..800 mm "Blat ścienny: głębokość"
+  param desk_len = 2000 mm in 1400..2020 mm "Biurko: długość"
+  param side_t = 30 mm in 18..40 mm "Biurko: grubość boków"
+  param shelf_z = 1100 mm in 1000..1300 mm "Spód najniższej półki"
+  param shelf_step = 350 mm in 300..380 mm "Rozstaw półek"
+  let desk_d = 700 mm
+  let under = desk_h - top_t
+  // Układ jak w Onshape: początek w narożniku SW pokoju, X na wschód, Y na północ, Z w górę.
+  let room_w = 3440 mm
+  let room_d = 3580 mm
+  let desk_x1 = room_w - wall_d - 3 mm
+  let desk_x0 = desk_x1 - desk_len
+
+  // Blat ścienny przy ścianie E, na wspornikach.
+  use wall_top = part("worktop.part", length: wall_len, depth: wall_d, thick: top_t)
+  frame at_wall_top = place(origin: [room_w - wall_d, room_d, under], z: [0, 0, 1], x: [0, -1, 0])
+  joint put_wall_top = fixed(at_wall_top, wall_top.seat, same_way: true)
+  // Listwa na ścianie N podpiera północny koniec blatu.
+  use ledger = part("ledger.part", length: wall_d - 20 mm)
+  frame at_ledger = place(origin: [room_w - wall_d, room_d - 20 mm, under - 40 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_ledger = fixed(at_ledger, ledger.seat, same_way: true)
+  use desk_bracket1 = part("desk_bracket.part", reach: wall_d - 60 mm)
+  frame at_bracket1 = place(origin: [room_w, room_d - 80 mm - (wall_len - 160 mm) * 0 / 3, under], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_bracket1 = fixed(at_bracket1, desk_bracket1.seat, same_way: true)
+  use desk_bracket2 = part("desk_bracket.part", reach: wall_d - 60 mm)
+  frame at_bracket2 = place(origin: [room_w, room_d - 80 mm - (wall_len - 160 mm) * 1 / 3, under], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_bracket2 = fixed(at_bracket2, desk_bracket2.seat, same_way: true)
+  use desk_bracket3 = part("desk_bracket.part", reach: wall_d - 60 mm)
+  frame at_bracket3 = place(origin: [room_w, room_d - 80 mm - (wall_len - 160 mm) * 2 / 3, under], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_bracket3 = fixed(at_bracket3, desk_bracket3.seat, same_way: true)
+  use desk_bracket4 = part("desk_bracket.part", reach: wall_d - 60 mm)
+  frame at_bracket4 = place(origin: [room_w, room_d - 80 mm - (wall_len - 160 mm) * 3 / 3, under], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_bracket4 = fixed(at_bracket4, desk_bracket4.seat, same_way: true)
+
+  // Biurko dostawiane pod oknem, na własnych bokach.
+  use desk_top = part("worktop.part", length: desk_len, depth: desk_d, thick: top_t)
+  frame at_desk_top = place(origin: [desk_x0, room_d - desk_d, under], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_desk_top = fixed(at_desk_top, desk_top.seat, same_way: true)
+  // Boki stoją pionowo: szerokość formatki to wysokość boku.
+  use side_w = part("panel.part", length: desk_d - 40 mm, depth: under, thick: side_t)
+  frame at_side_w = place(origin: [desk_x0, room_d - desk_d + 20 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  joint put_side_w = fixed(at_side_w, side_w.seat, same_way: true)
+  use side_e = part("panel.part", length: desk_d - 40 mm, depth: under, thick: side_t)
+  frame at_side_e = place(origin: [desk_x1 - side_t, room_d - desk_d + 20 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  joint put_side_e = fixed(at_side_e, side_e.seat, same_way: true)
+  // Trawers usztywnia biurko na boki.
+  use rail = part("panel.part", length: desk_len - 2 * side_t, depth: 150 mm, thick: 18 mm)
+  frame at_rail = place(origin: [desk_x0 + side_t, room_d - 40 mm, under - 150 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint put_rail = fixed(at_rail, rail.seat, same_way: true)
+
+  // Cztery proste półki na ścianie E.
+  use level1 = assembly("shelf_level.asm", end: wall_len)
+  frame at_level1 = place(origin: [room_w, room_d, shelf_z + 0 * shelf_step], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_level1 = fixed(at_level1, level1.corner, same_way: true)
+  use level2 = assembly("shelf_level.asm", end: wall_len)
+  frame at_level2 = place(origin: [room_w, room_d, shelf_z + 1 * shelf_step], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_level2 = fixed(at_level2, level2.corner, same_way: true)
+  use level3 = assembly("shelf_level.asm", end: wall_len)
+  frame at_level3 = place(origin: [room_w, room_d, shelf_z + 2 * shelf_step], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_level3 = fixed(at_level3, level3.corner, same_way: true)
+  use level4 = assembly("shelf_level.asm", end: wall_len)
+  frame at_level4 = place(origin: [room_w, room_d, shelf_z + 3 * shelf_step], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_level4 = fixed(at_level4, level4.corner, same_way: true)
+  check no_collisions()
+}

@@ -1,0 +1,25 @@
+partdown 3
+assembly "Poziom półek" {
+  param end = 1550 mm in 800..1800 mm "Długość półki od ściany N"
+  param depth = 320 mm in 150..450 mm "Głębokość półki"
+  param thick = 25 mm in 18..40 mm "Grubość półki"
+  // Początek: narożnik NE, na spodzie półki. X rośnie na wschód, Y na północ.
+  // why: jedna prosta deska na ścianie E, bez półki na ścianie N. Decyzja właściciela.
+  use shelf_e = part("panel.part", length: end, depth: depth, thick: thick)
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_shelf_e = place(origin: [-depth, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  joint put_shelf_e = fixed(at_shelf_e, shelf_e.seat, same_way: true)
+  // why: kątowniki omijają pion nad gniazdkiem G3 (348-433 od ściany N).
+  use bracket_e1 = part("shelf_bracket.part", reach: depth - 30 mm)
+  frame at_e1 = place(origin: [0, -80 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_e1 = fixed(at_e1, bracket_e1.seat, same_way: true)
+  use bracket_e2 = part("shelf_bracket.part", reach: depth - 30 mm)
+  frame at_e2 = place(origin: [0, -490 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_e2 = fixed(at_e2, bracket_e2.seat, same_way: true)
+  use bracket_e3 = part("shelf_bracket.part", reach: depth - 30 mm)
+  frame at_e3 = place(origin: [0, -490 mm - (end - 570 mm) / 2, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_e3 = fixed(at_e3, bracket_e3.seat, same_way: true)
+  use bracket_e4 = part("shelf_bracket.part", reach: depth - 30 mm)
+  frame at_e4 = place(origin: [0, -end + 80 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint put_e4 = fixed(at_e4, bracket_e4.seat, same_way: true)
+}

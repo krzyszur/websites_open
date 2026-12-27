@@ -1,0 +1,17 @@
+partdown 3
+part "Płyta" {
+  material "Laminated chipboard" (density: 650 kg/m3, modulus: 2.3 GPa, yield: 7 MPa, ultimate: 11 MPa)
+  color "#f1efe8"
+  made by saw then "edge banding"
+  or made by cnc_router then "edge banding"
+  param length = 1228 mm in 100..2000 mm "Długość"
+  param depth = 320 mm in 20..720 mm "Szerokość"
+  param thick = 25 mm in 12..50 mm "Grubość"
+
+  // Prosta formatka z okleiną: długość wzdłuż X, spód na Z = 0.
+  sketch plan on xy { outline = rect(length, depth, center: [length / 2, depth / 2]) }
+  board = extrude(plan, thick)
+  // Fazka obrzeża ABS 2 mm.
+  banding = chamfer(edges(board.top, board.sides) + edges(board.bottom, board.sides), 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

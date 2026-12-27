@@ -1,11 +1,10 @@
 id;element;dlugosc_mm;szerokosc_mm;grubosc_mm;szt;material;obrzeze;uwagi
-POL-N;Półka ściana N (narożnik NE);440;320;25;4;płyta laminowana biała / sklejka;front 2 mm + bok od okna;wchodzi w narożnik
-POL-E;Półka ściana E;1228;320;25;4;płyta laminowana biała / sklejka;front 2 mm + koniec S;szczelina 2 mm do półki N
+POL-E;Półka ściana E (prosta);1550;320;25;4;płyta laminowana biała / sklejka;front 2 mm + koniec S;długość do ściany N potwierdzić na miejscu
 BIU-01;Blat ścienny przy ścianie E (na wspornikach);1550;700;38;1;blat dąb;front (W) + koniec S;długość do ściany N we wnęce potwierdzić na miejscu
 BIU-02;Listwa nośna ściana N (wnęka);680;40;20;1;drewno / płyta;;pod północnym końcem blatu ściennego
 BIU-03;Blat biurka dostawianego (wariant na wymiar);2000;700;38;1;blat dąb;front + bok W;od stolarza, albo biurko ze sklepu 1800-2000 x 700, wys. 740
 BIU-04;Bok W biurka dostawianego;702;660;30;1;płyta laminowana biała;widoczne;tylko wariant na wymiar
 BIU-05;Bok E biurka dostawianego;702;660;30;1;płyta laminowana biała;widoczne;tylko wariant na wymiar, styka się z blatem ściennym
 BIU-06;Trawers (blenda) tylny;1940;150;18;1;płyta laminowana biała;;usztywnia biurko dostawiane
-WSP;Wspornik blatu z płaskownika 40 x 6, 300 x 640;;;;4;stal malowana proszkowo;;pod blatem ściennym co ok. 460 mm (zakup lub ślusarz)
-KAT;Kątownik płaskownik 4-5 mm 200 x 290;;;;24;stal malowana proszkowo;;2 x N + 4 x E na każdym z 4 poziomów (zakup)
+WSP;Wspornik blatu: płyta 100 x 10 x 400 + ramię profil 40 x 40 x 4, dł. 640 + zastrzał 40 x 30 (w modelu pręt pełny);;;;4;stal S235 spawana, malowana proszkowo;;pod blatem ściennym co ok. 463 mm (ślusarz wg modelu 3D)
+KAT;Kątownik płaskownik 60 x 5, 200 x 290, z żebrem 5 mm (110 mm przy ścianie);;;;16;stal malowana proszkowo;;4 na każdym z 4 poziomów (ślusarz wg modelu 3D); 80 / 490 / 980 / 1470 mm od ściany N, z dala od pionu gniazdka G3

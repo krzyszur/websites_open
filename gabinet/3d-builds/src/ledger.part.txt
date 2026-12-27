@@ -1,0 +1,14 @@
+partdown 3
+part "Listwa nośna" {
+  material "Pine" (density: 500 kg/m3, modulus: 9 GPa, yield: 25 MPa, ultimate: 40 MPa)
+  color "#d9b88a"
+  made by saw then drill
+  or made by cnc_router
+  param length = 680 mm in 400..780 mm "Długość"
+  // Listwa 40 × 20 przykręcona do ściany N.
+  sketch plan on xy { outline = rect(length, 20 mm, center: [length / 2, 10 mm]) }
+  bar = extrude(plan, 40 mm)
+  // Kotwy w ścianie N.
+  anchors = hole(bar.front, at: row(from: [60 mm, 20 mm], to: [length - 60 mm, 20 mm], count: 4), d: 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

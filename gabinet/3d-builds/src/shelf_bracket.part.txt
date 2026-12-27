@@ -1,0 +1,30 @@
+partdown 3
+part "Kątownik półki" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa, ultimate: 360 MPa)
+  color "#4a4d50"
+  made by laser then bend then weld then coat
+  or made by saw then drill then bend then weld then coat
+  param reach = 290 mm in 150..400 mm "Wysięg"
+  param drop = 200 mm in 180..300 mm "Wysokość na ścianie"
+  param width = 60 mm in 50..80 mm "Szerokość płaskownika"
+  param thick = 5 mm in 4..8 mm "Grubość płaskownika"
+  param web_t = 5 mm in 4..8 mm "Grubość żebra"
+  // why: 110 mm zostawia ponad 200 mm na drukarkę pod żebrem.
+  param web_h = 110 mm in 60..120 mm "Wysokość żebra przy ścianie"
+
+  // Płaskownik gięty w L. Ściana to X = 0, spód półki to Z = 0.
+  // why: 5 mm grubości zostawia ok. 320 mm między poziomami na segregator A4.
+  sketch side_view on xz { outline = path([0, -drop], line([0, -2 * thick]), arc([-2 * thick, 0], center: [-2 * thick, -2 * thick], way: ccw), line([-reach, 0]), line([-reach, -thick]), line([-2 * thick, -thick]), arc([-thick, -2 * thick], center: [-2 * thick, -2 * thick], way: cw), line([-thick, -drop])) }
+  bar = extrude(side_view, width, both: true)
+  // Żebro na sztorc przenosi zginanie, a między segregatorami zajmuje tylko 5 mm.
+  // why: sam płaskownik gnie się pod segregatorami i ręką na krawędzi.
+  sketch web_plan on xz { outline = polygon([[-2 * thick, -thick / 2], [-reach + 12 mm, -thick / 2], [-reach + 12 mm, -thick - 8 mm], [-thick - 14 mm, -web_h], [-thick / 2, -web_h], [-thick / 2, -2 * thick]]) }
+  web = extrude(web_plan, web_t, both: true)
+  // Zaokrąglone narożniki z przodu, na wysokości głowy.
+  tips = fillet(edges(near: [-reach, -width / 2, -thick / 2]) + edges(near: [-reach, width / 2, -thick / 2]), 10 mm)
+  // Trzy kotwy: dwie u góry, gdzie kątownik odrywa się od ściany, i jedna na dole.
+  anchors = hole(bar.left.near([-thick, 20 mm, -100 mm]), at: [[-thick, -18 mm, -35 mm], [-thick, 18 mm, -35 mm], [-thick, 0, -drop + 20 mm]], d: 9 mm)
+  // Cztery wkręty w półkę od spodu.
+  shelf_screws = hole(bar.bottom.near([-150 mm, 20 mm, -thick]), at: [[-reach + 40 mm, -18 mm, -thick], [-reach + 40 mm, 18 mm, -thick], [-90 mm, -18 mm, -thick], [-90 mm, 18 mm, -thick]], d: 4.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
